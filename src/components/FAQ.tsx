@@ -11,12 +11,6 @@ const faqs = [
     answer: "We manufacture a wide range of RCC precast products including boundary walls, compound walls, precast room units, folding compound walls, decorative wall panels, and security wall systems. All products are customizable according to your project requirements."
   },
   {
-    id: 2,
-    category: "Quality",
-    question: "Are your products ISI certified and what quality standards do you follow?",
-    answer: "Yes, all our products are manufactured following ISI standards and we maintain ISO certification. We conduct rigorous quality testing including strength tests, durability tests, and compliance checks. Each product comes with quality certification and performance guarantee."
-  },
-  {
     id: 3,
     category: "Installation",
     question: "Do you provide installation services?",
@@ -26,19 +20,19 @@ const faqs = [
     id: 4,
     category: "Pricing",
     question: "How is the pricing calculated for custom projects?",
-    answer: "Pricing is calculated based on product type, dimensions, quantity, customization requirements, and delivery location. We provide detailed quotations after site assessment. Our prices are competitive and include material cost, manufacturing, and basic installation guidance."
+    answer: "Pricing is calculated based on product type, dimensions, quantity, customization requirements, and delivery location. We provide detailed quotations after site assessment."
   },
   {
     id: 5,
     category: "Delivery",
     question: "What are your delivery timelines and coverage areas?",
-    answer: "Standard products are delivered within 7-10 days, while custom products may take 15-20 days. We primarily serve Uttar Pradesh and surrounding states. Delivery time depends on quantity and location. We provide real-time tracking for all orders."
+    answer: "Standard products are delivered within 7-10 days, while custom products may take 15-20 days. We primarily serve Uttar Pradesh and surrounding states. Delivery time depends on quantity and location."
   },
   {
     id: 6,
     category: "Durability",
     question: "How long do RCC precast products last?",
-    answer: "Our RCC precast products are designed to last 50+ years with minimal maintenance. They are weather-resistant, earthquake-resistant, and suitable for all climatic conditions. We provide a 10-year structural warranty on all our products."
+    answer: "It depends on the ground, the footing, and how the wall or room is used. Tell us about your site and we will advise you on the right product and footing."
   },
   {
     id: 7,
@@ -62,19 +56,15 @@ const faqs = [
     id: 10,
     category: "Technical",
     question: "What is the load-bearing capacity of your walls?",
-    answer: "Load-bearing capacity varies by product type and specifications. Our boundary walls typically support 500-1000 kg/m², compound walls 800-1500 kg/m², and structural elements up to 2000 kg/m². We provide detailed technical specifications for each product."
+    answer: "Load-bearing capacity varies by product type and specifications. Tell us what the wall has to carry and we will advise you before you order."
   }
 ];
 
-const categories = ["All", "Products", "Quality", "Installation", "Pricing", "Delivery", "Durability", "Customization", "Payment", "Maintenance", "Technical"];
+const categories = ["All", "Products", "Installation", "Pricing", "Delivery", "Durability", "Customization", "Payment", "Maintenance", "Technical"];
 
 export function FAQ() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [openFAQ, setOpenFAQ] = useState<number | null>(null);
-
-  const filteredFAQs = selectedCategory === "All" 
-    ? faqs 
-    : faqs.filter(faq => faq.category === selectedCategory);
 
   const toggleFAQ = (id: number) => {
     setOpenFAQ(openFAQ === id ? null : id);
@@ -122,14 +112,18 @@ export function FAQ() {
 
         {/* FAQ List */}
         <div className="max-w-4xl mx-auto space-y-4">
-          {filteredFAQs.map((faq) => (
+          {/* Every question and answer stays in the page. Filtering and collapsing only hide them. */}
+          {faqs.map((faq) => (
             <Card 
               key={faq.id}
+              hidden={selectedCategory !== "All" && faq.category !== selectedCategory}
               className="bg-gradient-to-br from-slate-800/80 to-gray-800/80 backdrop-blur-sm border border-gray-700/50 hover:border-blue-500/50 transition-all duration-300 overflow-hidden"
             >
               <CardContent className="p-0">
                 <button
                   onClick={() => toggleFAQ(faq.id)}
+                  aria-expanded={openFAQ === faq.id}
+                  aria-controls={`faq-answer-${faq.id}`}
                   className="w-full p-6 text-left hover:bg-gray-700/30 transition-colors duration-300 flex items-center justify-between"
                 >
                   <div className="flex-1">
@@ -151,15 +145,13 @@ export function FAQ() {
                   </div>
                 </button>
                 
-                {openFAQ === faq.id && (
-                  <div className="px-6 pb-6">
-                    <div className="border-t border-gray-700 pt-4">
-                      <p className="text-gray-300 leading-relaxed">
-                        {faq.answer}
-                      </p>
-                    </div>
+                <div id={`faq-answer-${faq.id}`} hidden={openFAQ !== faq.id} className="px-6 pb-6">
+                  <div className="border-t border-gray-700 pt-4">
+                    <p className="text-gray-300 leading-relaxed">
+                      {faq.answer}
+                    </p>
                   </div>
-                )}
+                </div>
               </CardContent>
             </Card>
           ))}
