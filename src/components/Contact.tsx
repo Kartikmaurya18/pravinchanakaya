@@ -6,6 +6,7 @@ import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { Label } from './ui/label';
 import { sendContactEmail, normalisePhone, SEND_FAILED_MESSAGE } from '../utils/emailService';
+import { track } from '../utils/analytics';
 import { PHONE_MAIN, PHONE_SECOND, whatsappUrl } from '../config/contact';
 
 const PHONE_ERROR = 'Enter a 10-digit phone number';
@@ -74,6 +75,7 @@ export function Contact() {
       
       if (response.success) {
         setSubmitStatus({ type: 'success', message: response.message });
+        track('quote_request', { source: 'contact_form' });
         setFormData({ name: '', email: '', phone: '', message: '' });
       } else {
         setSubmitStatus({ type: 'error', message: response.message });
@@ -89,7 +91,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 bg-gradient-to-br from-slate-900 via-gray-900 to-black relative overflow-hidden">
+    <section id="contact" data-track="contact" className="py-20 bg-gradient-to-br from-slate-900 via-gray-900 to-black relative overflow-hidden">
       {/* Animated Background Elements */}
       <div className="absolute inset-0">
         <div className="absolute top-20 left-10 w-48 h-48 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 rounded-full blur-3xl animate-pulse"></div>

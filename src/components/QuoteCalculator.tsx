@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Calculator, FileText, Phone, Mail } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
@@ -6,6 +6,7 @@ import { Input } from './ui/input';
 import { Label } from './ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { Textarea } from './ui/textarea';
+import { track } from '../utils/analytics';
 import { PHONE_MAIN, whatsappUrl } from '../config/contact';
 import { formatRupees, priceLabel, products, PricedProduct, ProductKey } from '../config/prices';
 
@@ -43,6 +44,20 @@ export function QuoteCalculator() {
   const total = product && product.price !== null ? product.price * amount : null;
   const showSummary = product !== undefined && amount > 0;
 
+  // Waits until typing stops, so one calculation is one event
+  useEffect(() => {
+    if (!showSummary) return;
+    const timer = setTimeout(() => {
+      track('price_calculated', {
+        product: product.name,
+        size,
+        place: formData.location || 'not given',
+        price_shown: total !== null
+      });
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [showSummary, product, size, formData.location, total]);
+
   // Lines the customer left blank are dropped from the message
   const quoteMessage = [
     ['Product', product?.name],
@@ -61,7 +76,7 @@ export function QuoteCalculator() {
     .join('\n');
 
   return (
-    <section className="py-20 bg-gradient-to-br from-gray-900 via-slate-800 to-gray-900 relative overflow-hidden">
+    <section data-track="calculator" className="py-20 bg-gradient-to-br from-gray-900 via-slate-800 to-gray-900 relative overflow-hidden">
       {/* Animated Background Elements */}
       <div className="absolute inset-0">
         <div className="absolute top-20 right-10 w-48 h-48 bg-gradient-to-r from-green-500/15 to-emerald-500/15 rounded-full blur-3xl animate-pulse"></div>
@@ -273,7 +288,7 @@ export function QuoteCalculator() {
                     asChild
                     className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 transform hover:scale-105 transition-all duration-300 hover:shadow-lg hover:shadow-green-500/50"
                   >
-                    <a href={whatsappUrl(`Quote request\n${quoteMessage}`)} target="_blank" rel="noopener noreferrer">
+                    <a data-product={product.name} href={whatsappUrl(`Quote request\n${quoteMessage}`)} target="_blank" rel="noopener noreferrer">
                       Get price on WhatsApp
                     </a>
                   </Button>

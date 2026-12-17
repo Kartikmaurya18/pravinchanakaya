@@ -89,7 +89,7 @@ export function Products() {
   };
 
   return (
-    <section id="products" className="py-20 bg-gradient-to-br from-gray-900 via-slate-800 to-gray-900 relative overflow-hidden">
+    <section id="products" data-track="products" className="py-20 bg-gradient-to-br from-gray-900 via-slate-800 to-gray-900 relative overflow-hidden">
       {/* Animated Background Elements */}
       <div className="absolute inset-0">
         <div className="absolute top-20 left-10 w-40 h-40 bg-gradient-to-r from-orange-500/20 to-red-500/20 rounded-full blur-3xl animate-pulse"></div>
@@ -192,6 +192,7 @@ export function Products() {
                   >
                     <a
                       href={whatsappUrl(`Hi, I'm interested in ${product.name}. Please provide more details.`)}
+                      data-product={product.name}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
