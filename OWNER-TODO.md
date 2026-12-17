@@ -3,6 +3,30 @@
 Facts the website needs from the owner. Nothing on this list is published as a guess.
 To restore a removed item, send the fact and the document that supports it.
 
+## Before launch
+
+- [ ] Have a native speaker read the Hindi pages: `/hi/` and `/hi/boundary-wall-price/`. The text is in `src/content/`, under "HINDI COPY".
+- [ ] Read the privacy page, `/privacy/`, and confirm it matches how you handle enquiries.
+- [ ] Confirm the address and hours in section 4.
+- [ ] Send one test enquiry and check that the email arrives.
+- [ ] Give the Google Analytics ID (`VITE_GA_ID`).
+- [ ] Set up the enquiry sheet, if wanted (`docs/enquiry-sheet/README.md`).
+
+## Pages not built, and what each one needs
+
+| Page | Needed first |
+| --- | --- |
+| Varanasi and every other city page | A finished project there: place, length, height, date and photos |
+| Uttar Pradesh, Madhya Pradesh and Bihar pages | At least two city pages in that state |
+| Projects | Finished projects, with the customer's permission |
+| Folding wall | What this product is, and how it differs from the normal boundary wall |
+| Decorative panels | Real photos and sizes |
+| Fencing poles, paver blocks, pipes, tiles | Whether they are still made |
+| Contractors | Spec sheet, bulk terms, and who handles trade orders |
+| Dealers | Written dealer terms |
+| Quality | Certificates or test reports |
+| Guides | Your own numbers, photos and jobs to write from |
+
 ## 1. Prices
 
 Every product now shows "Ask for price". Prices go in one file, `src/config/prices.ts`.
@@ -10,11 +34,11 @@ Every product now shows "Ask for price". Prices go in one file, `src/config/pric
 | Product | Old card | Old calculator | Confirmed price |
 | --- | --- | --- | --- |
 | RCC Precast Boundary Wall | ₹120 per sq ft | ₹120 per sq ft | |
-| RCC Compound Wall | ₹120 per sq ft | ₹150 per sq ft | |
+| RCC Compound Wall (now part of the boundary wall page) | ₹120 per sq ft | ₹150 per sq ft | |
 | Precast Room Units | ₹120 per unit | ₹25,000 per unit | |
 | Folding Compound Wall | ₹120 per sq ft | ₹180 per sq ft | |
 | Decorative Wall Panels | ₹120 per sq ft | ₹200 per sq ft | |
-| Security Wall Systems | ₹120 per sq ft | ₹220 per sq ft | |
+| Security Wall Systems (now "Industrial and security wall") | ₹120 per sq ft | ₹220 per sq ft | |
 
 - [ ] The price of each product, by height, and what it includes: posts, footing, delivery, fitting, GST
 - [ ] Delivery charges. The calculator used ₹0 Varanasi, ₹500 Mirzapur, ₹800 Allahabad, ₹1,200 Gorakhpur, ₹1,500 Lucknow and ₹2,000 elsewhere. Removed.
@@ -36,6 +60,11 @@ Every product now shows "Ask for price". Prices go in one file, `src/config/pric
 | Earthquake-resistant, lasts 50+ years, suits all climates | FAQ | Engineer's signed statement |
 | Real-time tracking of orders | FAQ | Confirm that it exists |
 | Prices include material, manufacturing and basic installation guidance | FAQ | Confirm what the price includes |
+| Delivery in 7 to 10 days, or 15 to 20 days for custom products | FAQ | Confirm the real times |
+| "Leading manufacturer" | Home, About, footer | Something that shows it |
+| "Experienced Engineers", "our engineering team" | About, FAQ | Names and qualifications |
+| "Maximum Security", for "critical infrastructure" | Security Wall card | Confirm the specification |
+| Annual maintenance contracts and flexible payment terms | FAQ | The written terms |
 | Reply within 24 hours | Contact form message | Confirm who replies and how fast |
 
 ## 3. Testimonials removed
@@ -50,16 +79,14 @@ The whole section is gone, with the customer photos. Are these five people real 
 
 ## 4. Still on the site, not yet confirmed
 
-These were on the site before and were not on the removal list. Confirm or correct each one.
+These were on the site before and are still there. Confirm or correct each one. The address is left out of the data sent to Google until you confirm it.
 
 - [ ] Address: "Rupapur, Khochawa, G T Road, Varanasi". Google and the directories show Village Bhadehara, Kachhwa Road. Which is right, and is the PIN 221313 or 221307?
 - [ ] Opening hours: Monday to Saturday 9 am to 6 pm, Sunday by appointment. Google shows 7 am to 10 pm daily.
-- [ ] Are all six products still made? Are fencing poles, paver blocks, pipes or tiles also made?
-- [ ] Delivery in 7 to 10 days, or 15 to 20 days for custom products (FAQ)
-- [ ] "Leading manufacturer" (Home, About, footer)
-- [ ] "Experienced Engineers" (About) and "our engineering team" (FAQ)
-- [ ] "Maximum Security" and "critical infrastructure" on the Security Wall card
-- [ ] Annual maintenance contracts and flexible payment terms (FAQ)
+- [ ] Are all the products on the homepage still made? Are fencing poles, paver blocks, pipes or tiles also made?
+- [ ] You look at the site and give a quotation, and your own team delivers and fits the wall
+- [ ] You work in Uttar Pradesh and nearby areas. What is the farthest district you serve?
+- [ ] You can make sizes that are not standard
 - [ ] GST registered: the GST number, so it can be shown
 
 ## 5. Photos
@@ -68,5 +95,5 @@ Two stock photos were removed from the gallery ("Factory Production" and "Compou
 Two captions did not match their photos and were corrected: "Manufacturing Process" showed posts in a brick footing, and "Decorative Panels" showed precast rooms.
 
 - [ ] Real photos of the factory, finished walls and installation, with the place and date of each
-- [ ] A photo of a decorative panel. The Decorative Wall Panels card uses the same boundary wall photo as the gallery.
+- [ ] A photo of a decorative panel. There is none, so the product is listed without one.
 - [ ] Are the current photos of your own work? Several look computer-generated or heavily retouched.

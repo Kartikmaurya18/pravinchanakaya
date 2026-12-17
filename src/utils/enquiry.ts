@@ -25,6 +25,28 @@ export const normalisePhone = (value: string): string | null => {
   return null;
 };
 
+// Google Apps Script address from docs/enquiry-sheet. Enquiries are only emailed when this is not set.
+const SHEET_URL: string | undefined = import.meta.env.VITE_ENQUIRY_SHEET_URL;
+export const sheetEnabled = !!SHEET_URL;
+const SHEET_TIMEOUT_MS = 15000;
+
+async function saveToSheet(enquiry: Enquiry) {
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), SHEET_TIMEOUT_MS);
+  try {
+    // A plain text body avoids a CORS preflight, which Apps Script cannot answer
+    const response = await fetch(SHEET_URL!, {
+      method: 'POST',
+      body: JSON.stringify({ ...enquiry, page: window.location.pathname }),
+      signal: abort.signal
+    });
+    const result = await response.json();
+    if (!result.ok) throw new Error(`Enquiry sheet: ${result.error}`);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 const sendEmail = (enquiry: Enquiry) =>
   emailjs.send(
     emailjsConfig.serviceId,
@@ -48,11 +70,11 @@ const sendEmail = (enquiry: Enquiry) =>
 
 export async function sendEnquiry(form: Enquiry): Promise<{ ok: boolean; message: string }> {
   const enquiry = { ...form, phone: `+91 ${normalisePhone(form.phone)}` };
-  try {
-    await sendEmail(enquiry);
-    return { ok: true, message: SENT };
-  } catch (error) {
-    console.error('Enquiry not sent:', error);
-    return { ok: false, message: NOT_SENT };
+  const results = await Promise.allSettled([sendEmail(enquiry), ...(sheetEnabled ? [saveToSheet(enquiry)] : [])]);
+  for (const result of results) {
+    if (result.status === 'rejected') console.error('Enquiry not delivered by one route:', result.reason);
   }
+  // Reaching the business by either route is enough
+  const ok = results.some((result) => result.status === 'fulfilled');
+  return { ok, message: ok ? SENT : NOT_SENT };
 }

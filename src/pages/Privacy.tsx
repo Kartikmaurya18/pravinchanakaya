@@ -2,6 +2,7 @@ import React from 'react';
 import { BUSINESS_NAME, EMAILS } from '../config/business';
 import { PHONE_MAIN } from '../config/contact';
 import { analyticsEnabled } from '../utils/analytics';
+import { sheetEnabled } from '../utils/enquiry';
 
 export function Privacy() {
   return (
@@ -17,6 +18,7 @@ export function Privacy() {
           answer your enquiry and prepare your price.
         </p>
         <p>The message reaches our inbox through EmailJS, a service that sends emails for websites.</p>
+        {sheetEnabled && <p>We also keep a copy in a Google Sheet, so that no enquiry is lost.</p>}
 
         <h2>When you use the price calculator</h2>
         <p>
