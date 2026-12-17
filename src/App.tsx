@@ -13,7 +13,7 @@ export default function App({ page }: { page: Page }) {
       <a href="#main" className="skip-link">
         {t.skip}
       </a>
-      <Header path={page.path} />
+      <Header page={page} />
       <main id="main">
         {page.crumb && (
           <nav className="wrap breadcrumb" aria-label={t.breadcrumb}>

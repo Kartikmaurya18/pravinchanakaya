@@ -7,6 +7,17 @@ const escape = (text: string) =>
 const meta = (name: string, content: string) =>
   `<meta ${name.startsWith('og:') ? 'property' : 'name'}="${name}" content="${escape(content)}" />`;
 
+/** Tells Google that the English and Hindi versions are the same page. */
+function alternateLinks({ path, lang, alternate }: Page): string[] {
+  if (!alternate) return [];
+  const [en, hi] = lang === 'en' ? [path, alternate] : [alternate, path];
+  return [
+    ['en', en],
+    ['hi', hi],
+    ['x-default', en]
+  ].map(([code, target]) => `<link rel="alternate" hreflang="${code}" href="${SITE_URL}${target}" />`);
+}
+
 /** Everything in <head> that differs from page to page. */
 export function renderHead(page: Page): string {
   const url = SITE_URL + page.path;
@@ -14,6 +25,7 @@ export function renderHead(page: Page): string {
     `<title>${escape(page.title)}</title>`,
     meta('description', page.description),
     `<link rel="canonical" href="${url}" />`,
+    ...alternateLinks(page),
     meta('og:type', 'website'),
     meta('og:site_name', BUSINESS_NAME),
     meta('og:locale', page.lang === 'hi' ? 'hi_IN' : 'en_IN'),

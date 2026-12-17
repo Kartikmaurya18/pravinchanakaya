@@ -229,7 +229,7 @@ img {
 }
 
 .brand-name {
-  font-size: 20px;
+  font-size: clamp(17px, 4.8vw, 20px);
   font-weight: 700;
 }
 
@@ -258,6 +258,20 @@ img {
 .site-header nav a[aria-current='page'] {
   color: var(--brick);
   text-decoration: underline;
+}
+
+.nav-phone {
+  display: flex;
+  align-items: center;
+}
+
+.nav-phone .lang-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-weight: 700;
 }
 
 .nav-mobile summary {
@@ -778,14 +792,14 @@ address span {
 }
 
 @media (min-width: 900px) {
-  .nav-mobile {
+  .nav-phone {
     display: none;
   }
 
   .nav-desktop {
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 18px;
   }
 
   .hero {

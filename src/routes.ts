@@ -16,6 +16,8 @@ export interface Page {
   description: string;
   /** Name in the breadcrumb. Left out on the homepages. */
   crumb?: string;
+  /** The same page in the other language. */
+  alternate?: string;
   Component: ComponentType;
 }
 
@@ -26,6 +28,16 @@ export const pages: Page[] = [
     title: 'Precast RCC Boundary Walls in Varanasi | Chanakya Cement Products',
     description:
       'Chanakya Cement Products makes precast RCC boundary walls near Varanasi and fits them on your plot. Send the length and height on WhatsApp to get a price.',
+    alternate: '/hi/',
+    Component: Home
+  },
+  {
+    path: '/hi/',
+    lang: 'hi',
+    title: 'रेडीमेड बाउंड्री वॉल, वाराणसी | Chanakya Cement Products',
+    description:
+      'वाराणसी में बनी रेडीमेड आरसीसी बाउंड्री वॉल, आपके प्लॉट पर लगाकर। लंबाई और ऊँचाई WhatsApp पर भेजिए और रेट पूछिए।',
+    alternate: '/',
     Component: Home
   },
   {
@@ -62,6 +74,17 @@ export const pages: Page[] = [
     description:
       'Work out your boundary wall in square feet, see what changes the rate, and what to check before you compare prices. With an example for a 1,200 sq ft plot.',
     crumb: 'Boundary wall price',
+    alternate: '/hi/boundary-wall-price/',
+    Component: Price
+  },
+  {
+    path: '/hi/boundary-wall-price/',
+    lang: 'hi',
+    title: 'रेडीमेड बाउंड्री वॉल प्राइस: रेट कैसे तय होता है | Chanakya Cement',
+    description:
+      'अपनी बाउंड्री वॉल का वर्ग फीट खुद निकालिए, जानिए रेट किन बातों से बदलता है, और 1,200 वर्ग फीट प्लॉट का उदाहरण देखिए।',
+    crumb: 'बाउंड्री वॉल का रेट',
+    alternate: '/boundary-wall-price/',
     Component: Price
   },
   {
