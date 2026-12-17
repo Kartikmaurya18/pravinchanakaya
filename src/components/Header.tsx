@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Menu, X, Phone, Mail, FileText } from 'lucide-react';
 import { Button } from './ui/button';
+import { PHONE_MAIN, PHONE_SECOND } from '../config/contact';
 import React from 'react';
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -31,20 +32,20 @@ export function Header() {
         <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center text-sm">
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             <a 
-              href="tel:9151577755" 
+              href={PHONE_MAIN.href}
               className="flex items-center gap-2 hover:text-orange-400 transition-colors"
-              aria-label="Call us at 91515 77755"
+              aria-label={`Call us at ${PHONE_MAIN.label}`}
             >
               <Phone className="w-4 h-4 flex-shrink-0" />
-              <span className="whitespace-nowrap">9151577755</span>
+              <span className="whitespace-nowrap">{PHONE_MAIN.label}</span>
             </a>
             <a 
-              href="tel:8383048884" 
+              href={PHONE_SECOND.href}
               className="flex items-center gap-2 hover:text-orange-400 transition-colors"
-              aria-label="Call us at 8383 048884"
+              aria-label={`Call us at ${PHONE_SECOND.label}`}
             >
               <Phone className="w-4 h-4 flex-shrink-0" />
-              <span className="whitespace-nowrap">8383048884</span>
+              <span className="whitespace-nowrap">{PHONE_SECOND.label}</span>
             </a>
             <a 
               href="mailto:pravinbalda79@gmail.com" 

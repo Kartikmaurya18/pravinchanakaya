@@ -4,7 +4,7 @@ import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { Phone, Mail, ChevronLeft, ChevronRight } from 'lucide-react';
-import { whatsappUrl } from '../config/contact';
+import { PHONE_MAIN, whatsappUrl } from '../config/contact';
 // Import local image
 const img1 = new URL('../assets/images/img1.png', import.meta.url).href;
 const img2 = new URL('../assets/images/img2.png', import.meta.url).href;
@@ -238,11 +238,13 @@ export function Products() {
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Button 
-              onClick={() => window.open('tel:9151577755', '_blank')}
+              asChild
               className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 transform hover:scale-105 transition-all duration-300 hover:shadow-lg hover:shadow-green-500/50"
             >
-              <Phone className="w-4 h-4 mr-2" />
-              Call Now
+              <a href={PHONE_MAIN.href}>
+                <Phone className="w-4 h-4 mr-2" />
+                Call Now
+              </a>
             </Button>
             <Button 
               onClick={() => window.open('mailto:pravinbalda79@gmail.com', '_blank')}

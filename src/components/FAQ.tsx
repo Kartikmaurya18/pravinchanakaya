@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, HelpCircle } from 'lucide-react';
 import { Card, CardContent } from './ui/card';
+import { PHONE_MAIN } from '../config/contact';
 
 const faqs = [
   {
@@ -174,12 +175,12 @@ export function FAQ() {
               Can't find the answer you're looking for? Our team is here to help you with any specific questions about our products and services.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <button 
-                onClick={() => window.open('tel:9151577755', '_blank')}
+              <a
+                href={PHONE_MAIN.href}
                 className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white px-6 py-3 rounded-lg font-medium transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-green-500/50"
               >
                 Call Us Now
-              </button>
+              </a>
               <button 
                 onClick={() => {
                   const element = document.getElementById('contact');

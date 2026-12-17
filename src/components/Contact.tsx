@@ -6,7 +6,7 @@ import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { Label } from './ui/label';
 import { sendContactEmail, normalisePhone, SEND_FAILED_MESSAGE } from '../utils/emailService';
-import { whatsappUrl } from '../config/contact';
+import { PHONE_MAIN, PHONE_SECOND, whatsappUrl } from '../config/contact';
 
 const PHONE_ERROR = 'Enter a 10-digit phone number';
 
@@ -120,13 +120,13 @@ export function Contact() {
                     <div>
                       <h4 className="font-bold text-white mb-2">Phone Numbers</h4>
                       <p className="text-gray-300">
-                        <a href="tel:9151577755" className="hover:text-cyan-400 transition-colors duration-300">
-                          9151577755
+                        <a href={PHONE_MAIN.href} className="hover:text-cyan-400 transition-colors duration-300">
+                          {PHONE_MAIN.label}
                         </a>
                       </p>
                       <p className="text-gray-300">
-                        <a href="tel:8383048884" className="hover:text-cyan-400 transition-colors duration-300">
-                          8383048884
+                        <a href={PHONE_SECOND.href} className="hover:text-cyan-400 transition-colors duration-300">
+                          {PHONE_SECOND.label}
                         </a>
                       </p>
                     </div>
@@ -205,11 +205,13 @@ export function Contact() {
                 </a>
               </Button>
               <Button 
-                onClick={() => window.open('tel:9151577755', '_blank')}
+                asChild
                 className="bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white transform hover:scale-105 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/50"
               >
-                <Phone className="w-4 h-4 mr-2" />
-                Call Now
+                <a href={PHONE_MAIN.href}>
+                  <Phone className="w-4 h-4 mr-2" />
+                  Call Now
+                </a>
               </Button>
             </div>
           </div>

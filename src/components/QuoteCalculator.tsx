@@ -6,7 +6,7 @@ import { Input } from './ui/input';
 import { Label } from './ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { Textarea } from './ui/textarea';
-import { whatsappUrl } from '../config/contact';
+import { PHONE_MAIN, whatsappUrl } from '../config/contact';
 
 const productPrices = {
   'boundary-wall': { name: 'RCC Precast Boundary Wall', price: 120, unit: 'sq ft' },
@@ -366,11 +366,13 @@ ${formData.additionalRequirements}
                 </p>
                 <div className="grid grid-cols-2 gap-4">
                   <Button 
-                    onClick={() => window.open('tel:9151577755', '_blank')}
+                    asChild
                     className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white transform hover:scale-105 transition-all duration-300 hover:shadow-lg hover:shadow-green-500/50"
                   >
-                    <Phone className="w-4 h-4 mr-2" />
-                    Call Expert
+                    <a href={PHONE_MAIN.href}>
+                      <Phone className="w-4 h-4 mr-2" />
+                      Call Expert
+                    </a>
                   </Button>
                   <Button 
                     onClick={() => window.open('mailto:pravinbalda79@gmail.com', '_blank')}

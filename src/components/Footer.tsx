@@ -1,5 +1,6 @@
 import React from 'react';
 import { Phone, Mail, MapPin, FileText } from 'lucide-react';
+import { PHONE_MAIN, PHONE_SECOND } from '../config/contact';
   
 export function Footer() {
   const scrollToSection = (sectionId: string) => {
@@ -117,13 +118,13 @@ export function Footer() {
                 <Phone className="w-5 h-5 text-orange-400 mt-1 flex-shrink-0" />
                 <div className="text-gray-300 text-sm">
                   <p>
-                    <a href="tel:9151577755" className="hover:text-orange-400 transition-colors">
-                      9151577755
+                    <a href={PHONE_MAIN.href} className="hover:text-orange-400 transition-colors">
+                      {PHONE_MAIN.label}
                     </a>
                   </p>
                   <p>
-                    <a href="tel:8383048884" className="hover:text-orange-400 transition-colors">
-                      8383048884
+                    <a href={PHONE_SECOND.href} className="hover:text-orange-400 transition-colors">
+                      {PHONE_SECOND.label}
                     </a>
                   </p>
                 </div>
