@@ -28,7 +28,7 @@ export function Header() {
       isScrolled ? 'bg-gray-900/95 backdrop-blur-sm shadow-lg' : 'bg-gray-900'
     }`}>
       {/* Contact Info Bar */}
-      <div className="bg-gray-800 text-white py-2 px-4">
+      <div className="bg-gray-800 text-white px-4">
         <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center text-sm">
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             <a 
@@ -110,7 +110,10 @@ export function Header() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden"
+            className="md:hidden menu-button"
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
             {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -119,8 +122,8 @@ export function Header() {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden mt-4 pb-4">
-            <div className="flex flex-col space-y-4">
+          <div id="mobile-menu" className="md:hidden mt-4 pb-4">
+            <div className="flex flex-col">
               <button
                 onClick={() => scrollToSection('home')}
                 className="text-left hover:text-gray-300 transition-colors"
@@ -151,7 +154,7 @@ export function Header() {
               >
                 Contact
               </button>
-              <Button onClick={() => scrollToSection('contact')} className="bg-orange-600 hover:bg-orange-700 w-fit">
+              <Button onClick={() => scrollToSection('contact')} className="bg-orange-600 hover:bg-orange-700 w-fit mt-2">
                 Get Quote
               </Button>
             </div>

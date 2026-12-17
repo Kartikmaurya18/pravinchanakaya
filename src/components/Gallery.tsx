@@ -143,6 +143,7 @@ export function Gallery() {
               {/* Close Button */}
               <button
                 onClick={closeLightbox}
+                aria-label="Close photo"
                 className="absolute top-4 right-4 z-10 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full p-3 transition-all duration-300 hover:scale-110"
               >
                 <X className="w-6 h-6 text-white" />
@@ -151,12 +152,14 @@ export function Gallery() {
               {/* Navigation Buttons */}
               <button
                 onClick={() => navigateImage('prev')}
+                aria-label="Previous photo"
                 className="absolute left-4 top-1/2 transform -translate-y-1/2 z-10 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full p-3 transition-all duration-300 hover:scale-110"
               >
                 <ChevronLeft className="w-6 h-6 text-white" />
               </button>
               <button
                 onClick={() => navigateImage('next')}
+                aria-label="Next photo"
                 className="absolute right-4 top-1/2 transform -translate-y-1/2 z-10 bg-white/10 hover:bg-white/20 backdrop-blur-sm rounded-full p-3 transition-all duration-300 hover:scale-110"
               >
                 <ChevronRight className="w-6 h-6 text-white" />

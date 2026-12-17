@@ -134,3 +134,51 @@
     scroll-padding-bottom: var(--contact-bar-height);
   }
 }
+
+/* Tap targets: at least 44px. In px because the root font size drops to 14px on phones. */
+button,
+input,
+[role="combobox"],
+[role="option"],
+a[data-slot="button"] {
+  min-height: 44px;
+}
+
+button,
+a[data-slot="button"] {
+  min-width: 44px;
+}
+
+header a,
+a[href^="tel:"],
+a[href^="mailto:"] {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+footer button {
+  text-align: left;
+}
+
+/* Centres the icon on the first 44px link beside it */
+.footer-link-icon {
+  margin-top: 12px;
+}
+
+.menu-button,
+.slider-dot {
+  align-items: center;
+  justify-content: center;
+}
+
+.slider-dot {
+  display: flex;
+}
+
+@media (max-width: 767.98px) {
+  .menu-button {
+    display: flex;
+  }
+}

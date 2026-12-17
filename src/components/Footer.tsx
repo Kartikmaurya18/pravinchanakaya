@@ -40,7 +40,7 @@ export function Footer() {
           {/* Quick Links */}
           <div>
             <h4 className="text-lg font-bold mb-4">Quick Links</h4>
-            <ul className="space-y-3">
+            <ul>
               <li>
                 <button
                   onClick={() => scrollToSection('home')}
@@ -87,7 +87,7 @@ export function Footer() {
           {/* Products */}
           <div>
             <h4 className="text-lg font-bold mb-4">Our Products</h4>
-            <ul className="space-y-2">
+            <ul>
               {productsList.map((product, index) => (
                 <li key={index}>
                   <button
@@ -115,7 +115,7 @@ export function Footer() {
               </div>
 
               <div className="flex items-start gap-3">
-                <Phone className="w-5 h-5 text-orange-400 mt-1 flex-shrink-0" />
+                <Phone className="w-5 h-5 text-orange-400 footer-link-icon flex-shrink-0" />
                 <div className="text-gray-300 text-sm">
                   <p>
                     <a href={PHONE_MAIN.href} className="hover:text-orange-400 transition-colors">
@@ -131,7 +131,7 @@ export function Footer() {
               </div>
 
               <div className="flex items-start gap-3">
-                <Mail className="w-5 h-5 text-orange-400 mt-1 flex-shrink-0" />
+                <Mail className="w-5 h-5 text-orange-400 footer-link-icon flex-shrink-0" />
                 <div className="text-gray-300 text-sm">
                   <p>
                     <a href="mailto:pravinbalda79@gmail.com" className="hover:text-orange-400 transition-colors">

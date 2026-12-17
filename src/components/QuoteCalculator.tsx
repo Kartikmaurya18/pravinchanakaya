@@ -207,6 +207,8 @@ export function QuoteCalculator() {
                 <div className="space-y-4">
                   <Input
                     placeholder="Your Name"
+                    aria-label="Your name"
+                    autoComplete="name"
                     value={formData.customerName}
                     onChange={(e) => handleInputChange('customerName', e.target.value)}
                     className="bg-gray-800/50 border-gray-600 text-white"
@@ -214,12 +216,18 @@ export function QuoteCalculator() {
                   <div className="grid grid-cols-2 gap-4">
                     <Input
                       placeholder="Phone Number"
+                      aria-label="Phone number"
+                      type="tel"
+                      autoComplete="tel"
                       value={formData.customerPhone}
                       onChange={(e) => handleInputChange('customerPhone', e.target.value)}
                       className="bg-gray-800/50 border-gray-600 text-white"
                     />
                     <Input
                       placeholder="Email Address"
+                      aria-label="Email address (optional)"
+                      type="email"
+                      autoComplete="email"
                       value={formData.customerEmail}
                       onChange={(e) => handleInputChange('customerEmail', e.target.value)}
                       className="bg-gray-800/50 border-gray-600 text-white"
@@ -227,6 +235,7 @@ export function QuoteCalculator() {
                   </div>
                   <Textarea
                     placeholder="Additional requirements or specifications..."
+                    aria-label="Additional requirements"
                     value={formData.additionalRequirements}
                     onChange={(e) => handleInputChange('additionalRequirements', e.target.value)}
                     className="bg-gray-800/50 border-gray-600 text-white"

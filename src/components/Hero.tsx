@@ -123,15 +123,21 @@ const heroImages = [
       </div>
 
       {/* Slide Indicators */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex z-20">
         {heroImages.map((_, index) => (
           <button
             key={index}
             onClick={() => setCurrentImage(index)}
-            className={`w-3 h-3 rounded-full transition-colors ${
-              index === currentImage ? 'bg-orange-500' : 'bg-white/50'
-            }`}
-          />
+            className="slider-dot"
+            aria-label={`Show photo ${index + 1} of ${heroImages.length}`}
+            aria-current={index === currentImage}
+          >
+            <span
+              className={`w-3 h-3 rounded-full transition-colors ${
+                index === currentImage ? 'bg-orange-500' : 'bg-white/50'
+              }`}
+            />
+          </button>
         ))}
       </div>
     </section>

@@ -127,6 +127,7 @@ export function Products() {
                   {product.images && Array.isArray(product.images) && product.images.length > 1 && (
                     <>
                       <button
+                        aria-label={`Previous photo of ${product.name}`}
                         onClick={(e) => {
                           e.stopPropagation();
                           prevImage(product.id, product.images.length);
@@ -136,6 +137,7 @@ export function Products() {
                         <ChevronLeft className="w-4 h-4" />
                       </button>
                       <button
+                        aria-label={`Next photo of ${product.name}`}
                         onClick={(e) => {
                           e.stopPropagation();
                           nextImage(product.id, product.images.length);
