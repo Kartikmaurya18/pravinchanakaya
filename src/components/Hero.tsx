@@ -81,7 +81,7 @@ const heroImages = [img3, img12, img13, img10];
   };
 
   return (
-    <section id="home" className="relative h-screen overflow-hidden" {...handlers}>
+    <section id="home" className="relative hero-height overflow-hidden" {...handlers}>
       {/* Image Slideshow */}
       <div className="absolute inset-0">
         {heroImages.map((image, index) => (

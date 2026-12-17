@@ -10,6 +10,7 @@ import { QuoteCalculator } from './components/QuoteCalculator';
 import { FAQ } from './components/FAQ';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
+import { MobileContactBar } from './components/MobileContactBar';
 import { initCounters } from './utils/counter';
 
 // Add no-js class to HTML if JavaScript is disabled
@@ -38,7 +39,7 @@ export default function App() {
   }, []);
   
   return (
-    <div className="min-h-screen no-js">
+    <div className="min-h-screen no-js bg-gray-900 contact-bar-space">
       <Header />
       <main>
         <Hero />
@@ -52,6 +53,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <MobileContactBar />
     </div>
   );
 }

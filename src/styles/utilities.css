@@ -76,3 +76,61 @@
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * Call and WhatsApp bar, phones only.
+ * index.css is a precompiled Tailwind build, so classes it does not already
+ * contain have no effect. New styles go here as plain CSS.
+ */
+:root {
+  --contact-bar-height: 0px;
+}
+
+.contact-bar {
+  display: none;
+}
+
+/* Leaves room under the page so the bar never covers content */
+.contact-bar-space {
+  padding-bottom: var(--contact-bar-height);
+}
+
+.hero-height {
+  height: 100vh;
+  height: calc(100svh - var(--contact-bar-height));
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --contact-bar-height: calc(56px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .contact-bar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: var(--contact-bar-height);
+  }
+
+  .contact-bar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    font-size: 16px;
+  }
+
+  .contact-bar-whatsapp {
+    background: #15803d;
+  }
+
+  /* Stops focused fields from being scrolled behind the bar */
+  html {
+    scroll-padding-bottom: var(--contact-bar-height);
+  }
+}
