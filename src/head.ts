@@ -1,5 +1,6 @@
 import { BUSINESS_NAME, SITE_URL } from './config/business';
 import type { Page } from './routes';
+import { renderSchema } from './schema';
 
 const escape = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -36,6 +37,7 @@ export function renderHead(page: Page): string {
     meta('og:image:width', '1200'),
     meta('og:image:height', '630'),
     meta('og:image:alt', 'Precast RCC boundary wall'),
-    meta('twitter:card', 'summary_large_image')
+    meta('twitter:card', 'summary_large_image'),
+    renderSchema(page)
   ].join('\n    ');
 }

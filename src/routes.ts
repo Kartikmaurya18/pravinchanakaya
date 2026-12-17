@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import type { ProductKey } from './config/prices';
 import type { Lang } from './i18n';
 import { About } from './pages/About';
 import { BoundaryWall } from './pages/BoundaryWall';
@@ -18,6 +19,8 @@ export interface Page {
   crumb?: string;
   /** The same page in the other language. */
   alternate?: string;
+  /** Set on product pages, for the Product schema. */
+  product?: { key: ProductKey; photoName: string };
   Component: ComponentType;
 }
 
@@ -47,6 +50,7 @@ export const pages: Page[] = [
     description:
       'How a precast RCC boundary wall is built, where it is used, and what we need to give you a price. Also called a compound wall or readymade boundary wall.',
     crumb: 'Precast boundary wall',
+    product: { key: 'boundary-wall', photoName: 'img3' },
     Component: BoundaryWall
   },
   {
@@ -56,6 +60,7 @@ export const pages: Page[] = [
     description:
       'Long precast RCC boundary walls for factories, warehouses, schools and plotting schemes near Varanasi. What to send us and what to ask for in a quotation.',
     crumb: 'Industrial wall',
+    product: { key: 'industrial-wall', photoName: 'img9' },
     Component: IndustrialWall
   },
   {
@@ -65,6 +70,7 @@ export const pages: Page[] = [
     description:
       'Precast rooms for guards, storage, site offices and workers. See what changes the price of a precast room, and send us your size on WhatsApp.',
     crumb: 'Precast rooms',
+    product: { key: 'room-units', photoName: 'img10' },
     Component: PrecastRoom
   },
   {
