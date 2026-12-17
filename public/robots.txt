@@ -1,5 +1,5 @@
-# robots.txt for https://chanakyacement.com/
+# robots.txt for https://www.chanakyacement.com/
 User-agent: *
 Allow: /
 
-Sitemap: https://chanakyacement.com/sitemap.xml
+Sitemap: https://www.chanakyacement.com/sitemap.xml
