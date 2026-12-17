@@ -6,6 +6,7 @@ import { Input } from './ui/input';
 import { Label } from './ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { Textarea } from './ui/textarea';
+import { whatsappUrl } from '../config/contact';
 
 const productPrices = {
   'boundary-wall': { name: 'RCC Precast Boundary Wall', price: 120, unit: 'sq ft' },
@@ -119,8 +120,7 @@ Additional Requirements:
 ${formData.additionalRequirements}
     `.trim();
 
-    const phoneNumber = "9151577755";
-    window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank');
+    window.open(whatsappUrl(message), '_blank');
   };
 
   return (

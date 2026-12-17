@@ -6,6 +6,7 @@ import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { Label } from './ui/label';
 import { sendContactEmail, ContactFormData } from '../utils/emailService';
+import { whatsappUrl } from '../config/contact';
 
 export function Contact() {
   const [formData, setFormData] = useState({
@@ -198,11 +199,13 @@ export function Contact() {
             {/* Quick Contact Buttons */}
             <div className="mt-8 grid grid-cols-2 gap-4">
               <Button 
-                onClick={() => window.open('https://wa.me/9151577755', '_blank')}
+                asChild
                 className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 transform hover:scale-105 transition-all duration-300 hover:shadow-lg hover:shadow-green-500/50"
               >
-                <Phone className="w-4 h-4 mr-2" />
-                WhatsApp
+                <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
+                  <Phone className="w-4 h-4 mr-2" />
+                  WhatsApp
+                </a>
               </Button>
               <Button 
                 onClick={() => window.open('tel:9151577755', '_blank')}

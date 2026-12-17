@@ -4,6 +4,7 @@ import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { Phone, Mail, ChevronLeft, ChevronRight } from 'lucide-react';
+import { whatsappUrl } from '../config/contact';
 // Import local image
 const img1 = new URL('../assets/images/img1.png', import.meta.url).href;
 const img2 = new URL('../assets/images/img2.png', import.meta.url).href;
@@ -77,12 +78,6 @@ const products = [
 export function Products() {
   const [selectedProduct, setSelectedProduct] = useState<number | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState<{[key: number]: number}>({});
-
-  const handleEnquiry = (productName: string) => {
-    const phoneNumber = "9151577755";
-    const message = `Hi, I'm interested in ${productName}. Please provide more details.`;
-    window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank');
-  };
 
   const handleQuote = (productName: string) => {
     const element = document.getElementById('contact');
@@ -210,10 +205,16 @@ export function Products() {
 
                 <div className="flex gap-2">
                   <Button 
-                    onClick={() => handleEnquiry(product.name)}
+                    asChild
                     className="flex-1 bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 transform hover:scale-105 transition-all duration-300 hover:shadow-lg hover:shadow-orange-500/50"
                   >
-                    Enquiry
+                    <a
+                      href={whatsappUrl(`Hi, I'm interested in ${product.name}. Please provide more details.`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Enquiry
+                    </a>
                   </Button>
                   <Button 
                     onClick={() => handleQuote(product.name)}
