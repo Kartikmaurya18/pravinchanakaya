@@ -1,4 +1,5 @@
 import React from 'react';
+import { ArrowRight } from 'lucide-react';
 import { CallToAction, ContactButtons } from '../components/ContactButtons';
 import { Photo } from '../components/Photo';
 import { QuoteCalculator } from '../components/QuoteCalculator';
@@ -22,18 +23,20 @@ export function Home() {
 
   return (
     <>
-      <section className="hero" data-track="hero">
-        <div className="wrap hero-grid">
+      <section className="home-hero" data-track="hero">
+        <div className="wrap split">
+          <h1>{t.heading}</h1>
           <div>
-            <h1>{t.heading}</h1>
             <p className="lead">{t.intro}</p>
             <ContactButtons />
           </div>
-          <Photo name="img5" alt={t.heroAlt} sizes="(min-width: 900px) 560px, 100vw" eager />
         </div>
+        <Photo name="hero" alt={t.heroAlt} sizes="100vw" eager />
       </section>
 
-      <section className="section section-white" id="products" data-track="products">
+      <QuoteCalculator raised />
+
+      <section className="section" id="products" data-track="products">
         <div className="wrap">
           <h2>{t.productsHeading}</h2>
           <div className="cards">
@@ -45,49 +48,46 @@ export function Home() {
               if (!href || !card || !photoName) return null;
               return (
                 <article key={key} className="card">
-                  <Photo name={photoName} alt={card.alt} sizes="(min-width: 768px) 360px, 100vw" />
+                  <Photo name={photoName} alt={card.alt} sizes="(min-width: 900px) 700px, 100vw" />
                   <div className="card-body">
                     <h3>
                       <a href={href}>{item.name[lang]}</a>
                     </h3>
                     <p>{card.text}</p>
-                    <div className="card-end">
-                      <span className="card-price">
-                        {item.price === null ? t.askForPrice : `${formatRupees(item.price)} / ${item.unit}`}
-                      </span>
-                      <a href={href} className="button button-outline" aria-label={`${t.readMore}: ${item.name[lang]}`}>
-                        {t.readMore}
-                      </a>
-                    </div>
+                    <p className="card-end">
+                      {item.price === null ? t.askForPrice : `${formatRupees(item.price)} / ${item.unit}`}
+                      <ArrowRight aria-hidden="true" />
+                    </p>
                   </div>
                 </article>
               );
             })}
           </div>
-          <h3 className="also-heading">{t.alsoHeading}</h3>
-          <ul className="also">
-            {keys
-              .filter((key) => !productPages[key])
-              .map((key) => (
-                <li key={key}>
-                  <a
-                    href={whatsappUrl(s.askAbout(products[key].name[lang]))}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-product={key}
-                  >
-                    {products[key].name[lang]}: {t.askForPrice}
-                  </a>
-                </li>
-              ))}
-          </ul>
+          <div className="also">
+            <h3>{t.alsoHeading}</h3>
+            <ul>
+              {keys
+                .filter((key) => !productPages[key])
+                .map((key) => (
+                  <li key={key}>
+                    <a
+                      href={whatsappUrl(s.askAbout(products[key].name[lang]))}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-product={key}
+                    >
+                      {products[key].name[lang]}: {t.askForPrice}
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      <QuoteCalculator />
-
-      <section className="section section-white">
-        <div className="wrap">
+      <section className="work">
+        <Photo name={t.workPhoto.name} alt={t.workPhoto.alt} sizes="(min-width: 900px) 42vw, 100vw" />
+        <div className="work-text">
           <h2>{t.stepsHeading}</h2>
           <ol className="steps">
             {t.steps.map((step) => (
@@ -103,10 +103,10 @@ export function Home() {
       <section className="section" id="photos">
         <div className="wrap">
           <h2>{t.photosHeading}</h2>
-          <div className="photos">
+          <div className="photos photos-home">
             {t.photos.map((item) => (
               <figure key={item.name}>
-                <Photo name={item.name} alt={item.alt} sizes="(min-width: 768px) 270px, 50vw" />
+                <Photo name={item.name} alt={item.alt} sizes="(min-width: 768px) 560px, 100vw" />
                 <figcaption>{item.caption}</figcaption>
               </figure>
             ))}
@@ -114,7 +114,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="section section-white">
+      <section className="section section-concrete">
         <div className="wrap">
           <h2>{t.compareHeading}</h2>
           <table className="compare">
@@ -139,15 +139,17 @@ export function Home() {
       </section>
 
       <section className="section" data-track="faq">
-        <div className="wrap narrow">
+        <div className="wrap block">
           <h2>{t.faqHeading}</h2>
-          {/* details keeps every answer in the HTML, collapsed by design only */}
-          {t.faq.map(({ q, a }) => (
-            <details key={q} className="faq">
-              <summary>{q}</summary>
-              <p>{a}</p>
-            </details>
-          ))}
+          <div>
+            {/* details keeps every answer in the HTML, collapsed by design only */}
+            {t.faq.map(({ q, a }) => (
+              <details key={q} className="faq">
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 

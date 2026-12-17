@@ -4,29 +4,39 @@ import { CallToAction, ContactButtons } from './ContactButtons';
 import { Photo } from './Photo';
 import { QuoteCalculator } from './QuoteCalculator';
 
-interface ProductPageProps {
-  product: ProductKey;
+interface PageHeroProps {
   heading: string;
   intro: string;
-  hero: { name: string; alt: string };
-  children: React.ReactNode;
+  photo: { name: string; alt: string };
+  children?: React.ReactNode;
+}
+
+/** Top of an inner page: text on the left, photo running to the right edge of the screen. */
+export function PageHero({ heading, intro, photo, children }: PageHeroProps) {
+  return (
+    <section className="page-hero" data-track="hero">
+      <div className="page-hero-text">
+        <h1>{heading}</h1>
+        <p className="lead">{intro}</p>
+        {children}
+      </div>
+      <Photo {...photo} sizes="(min-width: 900px) 50vw, 100vw" eager />
+    </section>
+  );
+}
+
+interface ProductPageProps extends PageHeroProps {
+  product: ProductKey;
 }
 
 /** Shared frame for product pages. The page itself supplies the sections in the middle. */
-export function ProductPage({ product, heading, intro, hero, children }: ProductPageProps) {
+export function ProductPage({ product, children, ...hero }: ProductPageProps) {
   const name = products[product].name.en;
   return (
     <>
-      <section className="hero" data-track="hero">
-        <div className="wrap hero-grid">
-          <div>
-            <h1>{heading}</h1>
-            <p className="lead">{intro}</p>
-            <ContactButtons product={name} />
-          </div>
-          <Photo {...hero} sizes="(min-width: 900px) 560px, 100vw" eager />
-        </div>
-      </section>
+      <PageHero {...hero}>
+        <ContactButtons product={name} />
+      </PageHero>
       {children}
       <QuoteCalculator initialProduct={product} />
       <CallToAction product={name} />

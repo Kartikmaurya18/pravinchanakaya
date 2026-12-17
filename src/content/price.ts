@@ -5,7 +5,6 @@ const en = {
     'A boundary wall is priced by the square foot, which is length x height. The rate depends on the height, the distance and the ground. Send us your size and we will give you a price.',
   areaHeading: 'Work out your wall in square feet',
   areaText: 'Multiply the length of the wall by its height. This is what 100 feet of wall comes to:',
-  areaColumns: ['Wall height', 'Area of a 100 ft wall'],
   areaRows: [
     ['4 ft', '400 sq ft'],
     ['5 ft', '500 sq ft'],
@@ -40,7 +39,6 @@ const hi: PriceContent = {
     'बाउंड्री वॉल का रेट वर्ग फीट में होता है, यानी लंबाई x ऊँचाई। रेट ऊँचाई, दूरी और ज़मीन से बदलता है। साइज़ भेजिए, हम रेट बता देंगे।',
   areaHeading: 'अपनी दीवार का वर्ग फीट निकालिए',
   areaText: 'दीवार की लंबाई को ऊँचाई से गुणा कीजिए। 100 फीट लंबी दीवार का हिसाब यह है:',
-  areaColumns: ['दीवार की ऊँचाई', '100 फीट दीवार का नाप'],
   areaRows: [
     ['4 फीट', '400 वर्ग फीट'],
     ['5 फीट', '500 वर्ग फीट'],

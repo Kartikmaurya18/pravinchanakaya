@@ -96,4 +96,5 @@ Two captions did not match their photos and were corrected: "Manufacturing Proce
 
 - [ ] Real photos of the factory, finished walls and installation, with the place and date of each
 - [ ] A photo of a decorative panel. There is none, so the product is listed without one.
+- [ ] The photo of the corner wall (`img5.png`) is no longer used, because the Hindi letters on its board are garbled. Please send the original photo.
 - [ ] Are the current photos of your own work? Several look computer-generated or heavily retouched.

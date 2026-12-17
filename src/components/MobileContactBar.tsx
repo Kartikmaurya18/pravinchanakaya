@@ -1,7 +1,8 @@
 import React from 'react';
-import { MessageCircle, Phone } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import { PHONE_MAIN, whatsappUrl } from '../config/contact';
 import { useStrings } from '../i18n';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 /** Call and WhatsApp bar fixed to the bottom of the screen on phones. */
 export function MobileContactBar() {
@@ -18,7 +19,7 @@ export function MobileContactBar() {
         rel="noopener noreferrer"
         className="contact-bar-whatsapp"
       >
-        <MessageCircle aria-hidden="true" />
+        <WhatsAppIcon />
         {t.whatsapp}
       </a>
     </nav>

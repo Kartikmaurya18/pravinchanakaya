@@ -5,7 +5,7 @@ const en = {
   heading: 'Strong boundary walls, made in Varanasi and fitted on your plot',
   intro:
     'Precast RCC boundary walls for homes, farms, schools and factories. Tell us the length and height, and get a price on WhatsApp.',
-  heroAlt: 'Corner of a finished precast boundary wall around a plot',
+  heroAlt: 'Precast boundary wall with a wave-shaped top',
   productsHeading: 'What we make',
   products: {
     'boundary-wall': {
@@ -31,12 +31,12 @@ const en = {
     { title: 'We make the panels', text: 'Posts and panels are cast at our yard, not on your plot.' },
     { title: 'We bring and fit them', text: 'Our team delivers the wall and puts it up.' }
   ],
+  workPhoto: { name: 'img6', alt: 'Workers lifting a metal frame beside a precast wall' },
   photosHeading: 'Photos',
   photos: [
-    { name: 'img8', alt: 'Precast boundary wall with a wave-shaped top', caption: 'Wall with a wave-shaped top' },
-    { name: 'img12', alt: 'Precast posts standing in a brick footing', caption: 'Posts set in a brick footing' },
     { name: 'img4', alt: 'Precast boundary wall turning a corner', caption: 'Wall turning a corner' },
-    { name: 'img6', alt: 'Workers lifting a metal frame beside a precast wall', caption: 'Work beside a new wall' }
+    { name: 'img12', alt: 'Precast posts standing in a brick footing', caption: 'Posts set in a brick footing' },
+    { name: 'img2', alt: 'Precast building with a red roof and a precast wall beside it', caption: 'Precast building with a red roof' }
   ],
   compareHeading: 'Precast wall or brick wall?',
   comparePrecast: 'Precast wall',
@@ -79,7 +79,7 @@ const hi: HomeContent = {
   heading: 'वाराणसी में बनी मज़बूत बाउंड्री वॉल, आपके प्लॉट पर लगाकर',
   intro:
     'घर, खेत, स्कूल और फैक्ट्री के लिए रेडीमेड आरसीसी बाउंड्री वॉल। लंबाई और ऊँचाई बताइए, रेट WhatsApp पर मिल जाएगा।',
-  heroAlt: 'प्लॉट के चारों ओर लगी प्रीकास्ट बाउंड्री वॉल का कोना',
+  heroAlt: 'लहरदार ऊपरी किनारे वाली प्रीकास्ट दीवार',
   productsHeading: 'हम क्या बनाते हैं',
   products: {
     'boundary-wall': {
@@ -105,12 +105,12 @@ const hi: HomeContent = {
     { title: 'हम पैनल बनाते हैं', text: 'खंभे और पैनल हमारे यार्ड में ढलते हैं, आपके प्लॉट पर नहीं।' },
     { title: 'हम लाकर लगाते हैं', text: 'हमारी टीम सामान पहुँचाती है और दीवार खड़ी करती है।' }
   ],
+  workPhoto: { name: 'img6', alt: 'प्रीकास्ट दीवार के पास लोहे का फ्रेम उठाते मज़दूर' },
   photosHeading: 'फोटो',
   photos: [
-    { name: 'img8', alt: 'लहरदार ऊपरी किनारे वाली प्रीकास्ट दीवार', caption: 'लहरदार डिज़ाइन वाली दीवार' },
-    { name: 'img12', alt: 'ईंट की नींव में खड़े प्रीकास्ट खंभे', caption: 'ईंट की नींव में लगे खंभे' },
     { name: 'img4', alt: 'कोने पर मुड़ती प्रीकास्ट बाउंड्री वॉल', caption: 'कोने पर मुड़ती दीवार' },
-    { name: 'img6', alt: 'प्रीकास्ट दीवार के पास लोहे का फ्रेम उठाते मज़दूर', caption: 'नई दीवार के पास चलता काम' }
+    { name: 'img12', alt: 'ईंट की नींव में खड़े प्रीकास्ट खंभे', caption: 'ईंट की नींव में लगे खंभे' },
+    { name: 'img2', alt: 'लाल छत वाली प्रीकास्ट इमारत और पास में प्रीकास्ट दीवार', caption: 'लाल छत वाली प्रीकास्ट इमारत' }
   ],
   compareHeading: 'प्रीकास्ट दीवार या ईंट की दीवार?',
   comparePrecast: 'प्रीकास्ट दीवार',

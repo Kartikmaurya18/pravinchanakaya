@@ -1,15 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { MessageCircle } from 'lucide-react';
 import { whatsappUrl } from '../config/contact';
 import { formatRupees, products, PricedProduct, ProductKey } from '../config/prices';
 import { useLang, useStrings } from '../i18n';
 import { track } from '../utils/analytics';
+import { RoomDrawing, WallDrawing } from './Drawings';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface QuoteCalculatorProps {
   initialProduct?: ProductKey;
+  /** Lets the panel overlap the section above it. */
+  raised?: boolean;
 }
 
-export function QuoteCalculator({ initialProduct = 'boundary-wall' }: QuoteCalculatorProps) {
+export function QuoteCalculator({ initialProduct = 'boundary-wall', raised = false }: QuoteCalculatorProps) {
   const lang = useLang();
   const strings = useStrings();
   const t = strings.calc;
@@ -89,11 +92,12 @@ export function QuoteCalculator({ initialProduct = 'boundary-wall' }: QuoteCalcu
   );
 
   return (
-    <section className="section" id="quote" data-track="calculator">
+    <section className={raised ? 'raised' : 'section section-concrete'} id="quote" data-track="calculator">
       <div className="wrap">
-        <h2>{t.heading}</h2>
-        <p className="lead">{t.intro}</p>
-        <div className="calc">
+        <div className="panel">
+          <div className="panel-main">
+            <h2>{t.heading}</h2>
+            <p>{t.intro}</p>
           <form className="calc-form" onSubmit={(event) => event.preventDefault()}>
             <label className="field field-wide">
               <span>{t.product}</span>
@@ -124,13 +128,24 @@ export function QuoteCalculator({ initialProduct = 'boundary-wall' }: QuoteCalcu
               <input name="name" type="text" autoComplete="name" value={form.name} onChange={set} />
             </label>
           </form>
+          </div>
+          <div className="panel-side">
+            {isWall ? (
+              <WallDrawing
+                height={Math.max(0, parseFloat(form.height) || 0)}
+                length={Math.max(0, parseFloat(form.length) || 0)}
+                gate={form.gate === t.yes}
+                label={t.summary}
+              />
+            ) : (
+              <RoomDrawing count={amount} label={t.roomSummary} />
+            )}
+            <p className="draw-note">{t.drawing}</p>
           <div className="calc-result" aria-live="polite">
-            <h3>{isWall ? t.summary : t.roomSummary}</h3>
             {ready ? (
               <>
-                <p>{product.name[lang]}</p>
                 <p className="calc-size">{size}</p>
-                <p className="calc-price">{total === null ? t.askForPrice : formatRupees(total)}</p>
+                {total !== null && <p className="calc-price">{formatRupees(total)}</p>}
                 {total !== null && <p>{t.estimateNote}</p>}
                 <a
                   href={whatsappUrl(`${t.messageTitle}\n${message}`)}
@@ -139,13 +154,14 @@ export function QuoteCalculator({ initialProduct = 'boundary-wall' }: QuoteCalcu
                   className="button button-whatsapp"
                   data-product={form.product}
                 >
-                  <MessageCircle aria-hidden="true" />
+                  <WhatsAppIcon />
                   {strings.getPrice}
                 </a>
               </>
             ) : (
               <p>{t.empty}</p>
             )}
+          </div>
           </div>
         </div>
       </div>

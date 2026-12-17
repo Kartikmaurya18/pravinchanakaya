@@ -1,5 +1,7 @@
 import React from 'react';
+import { Block } from '../components/Block';
 import { CallToAction } from '../components/ContactButtons';
+import { PlotDrawing } from '../components/Drawings';
 import { QuoteCalculator } from '../components/QuoteCalculator';
 import { price } from '../content/price';
 import { useLang } from '../i18n';
@@ -8,62 +10,62 @@ export function Price() {
   const t = price[useLang()];
   return (
     <>
-      <section className="hero hero-text">
-        <div className="wrap narrow">
+      <section className="page-head page-head-tall">
+        <div className="wrap split">
           <h1>{t.heading}</h1>
           <p className="lead">{t.intro}</p>
         </div>
       </section>
-      <QuoteCalculator />
-      <section className="section section-white">
-        <div className="wrap narrow">
+      <QuoteCalculator raised />
+      <section className="section">
+        <div className="wrap">
           <h2>{t.areaHeading}</h2>
-          <p>{t.areaText}</p>
-          <table>
-            <thead>
-              <tr>
-                {t.areaColumns.map((label) => (
-                  <th key={label} scope="col">
-                    {label}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {t.areaRows.map(([height, area]) => (
-                <tr key={height}>
-                  <td>{height}</td>
-                  <td>{area}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <h2>{t.exampleHeading}</h2>
-          <ol>
-            {t.example.map((step) => (
-              <li key={step}>{step}</li>
+          <p className="lead">{t.areaText}</p>
+          <ul className="heights">
+            {t.areaRows.map(([height, area]) => (
+              // Each block is drawn as tall as its wall, so the four can be compared
+              <li key={height} style={{ '--ft': parseInt(height, 10) } as React.CSSProperties}>
+                <span className="heights-wall">
+                  <b>{height}</b>
+                </span>
+                <span className="heights-area">{area}</span>
+              </li>
             ))}
-          </ol>
+          </ul>
+        </div>
+      </section>
+      <section className="section section-concrete">
+        <div className="wrap example">
+          <PlotDrawing label={t.example[0]} />
+          <div>
+            <h2>{t.exampleHeading}</h2>
+            <ol>
+              {t.example.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
       <section className="section">
-        <div className="wrap narrow">
+        <div className="wrap">
           <h2>{t.changesHeading}</h2>
-          <dl>
+          <dl className="reasons">
             {t.changes.map(({ title, text }) => (
-              <React.Fragment key={title}>
+              <div key={title}>
                 <dt>{title}</dt>
                 <dd>{text}</dd>
-              </React.Fragment>
+              </div>
             ))}
           </dl>
-          <h2>{t.checkHeading}</h2>
-          <p>{t.checkText}</p>
-          <ul>
-            {t.check.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+          <Block heading={t.checkHeading}>
+            <p>{t.checkText}</p>
+            <ul className="ticks">
+              {t.check.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </Block>
         </div>
       </section>
       <CallToAction />

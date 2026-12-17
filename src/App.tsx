@@ -16,11 +16,13 @@ export default function App({ page }: { page: Page }) {
       <Header page={page} />
       <main id="main">
         {page.crumb && (
-          <nav className="wrap breadcrumb" aria-label={t.breadcrumb}>
-            <a href={t.homeHref}>{t.home}</a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">{page.crumb}</span>
-          </nav>
+          <div className="crumbs">
+            <nav className="wrap breadcrumb" aria-label={t.breadcrumb}>
+              <a href={t.homeHref}>{t.home}</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{page.crumb}</span>
+            </nav>
+          </div>
         )}
         <page.Component />
       </main>

@@ -3,7 +3,7 @@ import { ContactButtons } from '../components/ContactButtons';
 
 export function NotFound() {
   return (
-    <section className="section" data-track="not_found">
+    <section className="page-head page-head-tall" data-track="not_found">
       <div className="wrap">
         <h1>This page does not exist</h1>
         <p className="lead">

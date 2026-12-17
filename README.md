@@ -38,6 +38,8 @@ Add a city page only for a place with a finished project (see `OWNER-TODO.md`).
 
 Put WebP copies in `src/assets/images/webp/`, named `name-400.webp`, `name-800.webp` and `name-1200.webp`, each under 150 KB. Then use `<Photo name="name" ... />`.
 
+The photo on the homepage's first screen is the `hero-*.webp` set. Its plain blue sky blends into `--sky` in `src/styles/site.css`, so change both together.
+
 ## Settings
 
 Set these in Vercel under Project Settings > Environment Variables. Both are optional.

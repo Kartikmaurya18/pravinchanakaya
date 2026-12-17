@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { Menu, Phone } from 'lucide-react';
+import logo from '../assets/images/logo.webp';
 import { BUSINESS_NAME } from '../config/business';
 import { PHONE_MAIN } from '../config/contact';
 import { useStrings } from '../i18n';
@@ -26,8 +27,11 @@ export function Header({ page }: { page: Page }) {
     <header className="site-header" data-track="header">
       <div className="wrap site-header-row">
         <a href={t.homeHref} className="brand">
-          <span className="brand-name">{BUSINESS_NAME}</span>
-          <span className="brand-tagline">{t.tagline}</span>
+          <img src={logo} alt="" width={48} height={48} />
+          <span>
+            <span className="brand-name">{BUSINESS_NAME}</span>
+            <span className="brand-tagline">{t.tagline}</span>
+          </span>
         </a>
         <nav className="nav-desktop" aria-label={t.menu}>
           {links}

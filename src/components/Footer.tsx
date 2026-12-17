@@ -4,6 +4,7 @@ import { PHONE_MAIN, PHONE_SECOND } from '../config/contact';
 import { products, ProductKey } from '../config/prices';
 import { productPages } from '../config/productPages';
 import { useLang, useStrings } from '../i18n';
+import { WallEnd } from './Drawings';
 
 export function Footer() {
   const t = useStrings();
@@ -11,6 +12,7 @@ export function Footer() {
 
   return (
     <footer className="site-footer" data-track="footer">
+      <WallEnd />
       <div className="wrap footer-grid">
         <div>
           <p className="footer-name">{BUSINESS_NAME}</p>
