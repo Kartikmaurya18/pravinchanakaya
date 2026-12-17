@@ -5,15 +5,16 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { Label } from './ui/label';
-import { sendContactEmail, ContactFormData } from '../utils/emailService';
+import { sendContactEmail, normalisePhone, SEND_FAILED_MESSAGE } from '../utils/emailService';
 import { whatsappUrl } from '../config/contact';
+
+const PHONE_ERROR = 'Enter a 10-digit phone number';
 
 export function Contact() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    subject: '',
     message: ''
   });
   const [errors, setErrors] = useState<{ email?: string; phone?: string }>({});
@@ -30,16 +31,12 @@ export function Contact() {
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name } = e.target;
-    let { value } = e.target;
+    const { name, value } = e.target;
 
     if (name === 'phone') {
-      // Keep only digits and limit to 10
-      const digitsOnly = value.replace(/\D/g, '').slice(0, 10);
-      value = digitsOnly;
       setErrors(prev => ({
         ...prev,
-        phone: digitsOnly.length === 0 || digitsOnly.length === 10 ? undefined : 'Phone number must be exactly 10 digits'
+        phone: value.length === 0 || normalisePhone(value) ? undefined : PHONE_ERROR
       }));
     }
 
@@ -58,11 +55,11 @@ export function Contact() {
     setIsSubmitting(true);
     setSubmitStatus({ type: null, message: '' });
     // Final client-side validation before submit
-    const phoneValid = /^\d{10}$/.test(formData.phone);
-    const emailValid = validateEmail(formData.email);
+    const phoneValid = normalisePhone(formData.phone) !== null;
+    const emailValid = formData.email === '' || validateEmail(formData.email);
 
     const newErrors: { email?: string; phone?: string } = {};
-    if (!phoneValid) newErrors.phone = 'Phone number must be exactly 10 digits';
+    if (!phoneValid) newErrors.phone = PHONE_ERROR;
     if (!emailValid) newErrors.email = 'Please enter a valid email address';
     setErrors(prev => ({ ...prev, ...newErrors }));
 
@@ -73,18 +70,18 @@ export function Contact() {
     }
     
     try {
-      const response = await sendContactEmail(formData as ContactFormData);
+      const response = await sendContactEmail(formData);
       
       if (response.success) {
         setSubmitStatus({ type: 'success', message: response.message });
-        setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
+        setFormData({ name: '', email: '', phone: '', message: '' });
       } else {
         setSubmitStatus({ type: 'error', message: response.message });
       }
     } catch (error) {
       setSubmitStatus({ 
         type: 'error', 
-        message: '❌ Sorry, there was an issue sending your message. Please try contacting us directly:\n📞 Call: 91515 77755 / 8383 048884\n📧 Email: pravinbalda79@gmail.com' 
+        message: SEND_FAILED_MESSAGE
       });
     } finally {
       setIsSubmitting(false);
@@ -245,16 +242,12 @@ export function Contact() {
                         id="phone"
                         name="phone"
                         type="tel"
-                        inputMode="numeric"
-                        pattern="\\d{10}"
-                        minLength={10}
-                        maxLength={10}
+                        autoComplete="tel"
                         required
                         value={formData.phone}
                         onChange={handleInputChange}
                         placeholder="Your phone number"
                         aria-invalid={!!errors.phone}
-                        title="Enter exactly 10 digits"
                         className={`bg-gray-800/50 text-white placeholder-gray-400 focus:border-cyan-500 focus:ring-cyan-500 transition-colors duration-300 ${errors.phone ? 'border-red-500/70' : 'border-gray-600'}`}
                       />
                       {errors.phone && (
@@ -264,13 +257,12 @@ export function Contact() {
                   </div>
 
                   <div>
-                    <Label htmlFor="email" className="text-gray-300">Email Address *</Label>
+                    <Label htmlFor="email" className="text-gray-300">Email Address (optional)</Label>
                     <Input
                       id="email"
                       name="email"
                       type="email"
-                      pattern="[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}"
-                      required
+                      autoComplete="email"
                       value={formData.email}
                       onChange={handleInputChange}
                       placeholder="Your email address"
@@ -298,7 +290,7 @@ export function Contact() {
 
                   {/* Status Message */}
                   {submitStatus.type && (
-                    <div className={`p-4 rounded-lg border ${
+                    <div role={submitStatus.type === 'error' ? 'alert' : 'status'} className={`p-4 rounded-lg border ${
                       submitStatus.type === 'success' 
                         ? 'bg-green-900/20 border-green-500/50 text-green-300' 
                         : 'bg-red-900/20 border-red-500/50 text-red-300'

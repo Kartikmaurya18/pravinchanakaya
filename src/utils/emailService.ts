@@ -3,39 +3,53 @@ import { emailjsConfig } from '../config/emailjs';
 
 export interface ContactFormData {
   name: string;
-  email: string;
   phone: string;
-  subject: string;
   message: string;
+  email?: string;
+  subject?: string;
 }
+
+/**
+ * Returns the 10-digit Indian number, or null if it is not one.
+ * Accepts the +91, 91 and 0 prefixes that phones add when they autofill.
+ */
+export const normalisePhone = (value: string): string | null => {
+  const digits = value.replace(/\D/g, '');
+  if (digits.length === 10) return digits;
+  if (digits.length === 12 && digits.startsWith('91')) return digits.slice(2);
+  if (digits.length === 11 && digits.startsWith('0')) return digits.slice(1);
+  return null;
+};
 
 export interface EmailServiceResponse {
   success: boolean;
   message: string;
 }
 
+export const SEND_FAILED_MESSAGE =
+  'Sorry, your message was not sent. Please call or WhatsApp us on 91515 77755, or email pravinbalda79@gmail.com.';
+
 export const sendContactEmail = async (formData: ContactFormData): Promise<EmailServiceResponse> => {
   try {
     // Validate required fields
-    if (!formData.name || !formData.email || !formData.phone || !formData.subject || !formData.message) {
+    if (!formData.name || !formData.phone || !formData.message) {
       return {
         success: false,
-        message: 'Please fill in all required fields.'
+        message: 'Please fill in your name, phone number and message.'
       };
     }
 
-    // Validate email format
+    // Email is optional, so check its format only when one is given
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
+    if (formData.email && !emailRegex.test(formData.email)) {
       return {
         success: false,
         message: 'Please enter a valid email address.'
       };
     }
 
-    // Validate phone number (basic validation)
-    const phoneRegex = /^[\d\s\+\-\(\)]{10,}$/;
-    if (!phoneRegex.test(formData.phone)) {
+    const phone = normalisePhone(formData.phone);
+    if (!phone) {
       return {
         success: false,
         message: 'Please enter a valid phone number.'
@@ -45,10 +59,10 @@ export const sendContactEmail = async (formData: ContactFormData): Promise<Email
     // Prepare email template parameters
     const templateParams = {
       from_name: formData.name,
-      from_email: formData.email,
-      reply_to: formData.email,
-      phone: formData.phone,
-      subject: formData.subject,
+      from_email: formData.email || 'Not given',
+      reply_to: formData.email || '',
+      phone: `+91 ${phone}`,
+      subject: formData.subject || 'Website enquiry',
       message: formData.message,
       inquiry_type: 'Contact Form Submission',
       timestamp: new Date().toLocaleString('en-IN', {
@@ -73,7 +87,7 @@ export const sendContactEmail = async (formData: ContactFormData): Promise<Email
     if (response.status === 200) {
       return {
         success: true,
-        message: '✅ Thank you for your inquiry! We will get back to you within 24 hours.'
+        message: 'Thank you. Your message has been sent. We will contact you on the phone number you gave.'
       };
     } else {
       throw new Error('Failed to send email');
@@ -84,7 +98,7 @@ export const sendContactEmail = async (formData: ContactFormData): Promise<Email
     
     return {
       success: false,
-      message: `❌ Sorry, there was an issue sending your message. Please try contacting us directly:\n📞 Call: 91515 77755 / 8383 048884\n📧 Email: pravinbalda79@gmail.com\n💬 WhatsApp: Click the WhatsApp button below`
+      message: SEND_FAILED_MESSAGE
     };
   }
 };
