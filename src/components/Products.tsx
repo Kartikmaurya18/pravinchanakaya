@@ -5,6 +5,7 @@ import { Badge } from './ui/badge';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { Phone, Mail, ChevronLeft, ChevronRight } from 'lucide-react';
 import { PHONE_MAIN, whatsappUrl } from '../config/contact';
+import { priceLabel, products as productInfo } from '../config/prices';
 // Import local image
 const img1 = new URL('../assets/images/img1.png', import.meta.url).href;
 const img2 = new URL('../assets/images/img2.png', import.meta.url).href;
@@ -16,30 +17,24 @@ const img7 = new URL('../assets/images/img7.png', import.meta.url).href;
 const img8 = new URL('../assets/images/img8.png', import.meta.url).href;
 const img9 = new URL('../assets/images/img9.png', import.meta.url).href;
 
-const products = [
+const productCards = [
   {
     id: 1,
-    name: "RCC Precast Boundary Wall",
-    price: "₹120",
-    unit: "per sq ft",
+    ...productInfo['boundary-wall'],
     image: img3,
     description: "High-quality precast boundary walls for residential and commercial properties",
     features: ["Durable Construction", "Weather Resistant", "Easy Installation", "Low Maintenance"]
   },
   {
     id: 2,
-    name: "RCC Compound Wall",
-    price: "₹120",
-    unit: "per sq ft",
+    ...productInfo['compound-wall'],
     image:img4,
     description: "Robust compound walls providing security and aesthetic appeal",
     features: ["High Security", "Attractive Design", "Quick Setup", "Cost Effective"]
   },
   {
     id: 3,
-    name: "Precast Room Units",
-    price: "₹120",
-    unit: "per unit",
+    ...productInfo['room-units'],
     images: [
       img1,
     ],
@@ -48,27 +43,21 @@ const products = [
   },
   {
     id: 4,
-    name: "Folding Compound Wall",
-    price: "₹120",
-    unit: "per sq ft",
+    ...productInfo['folding-wall'],
     image: img8,
     description: "Innovative folding walls for flexible space management",
     features: ["Flexible Design", "Space Efficient", "Modern Look", "Easy Operation"]
   },
   {
     id: 5,
-    name: "Decorative Wall Panels",
-    price: "₹120",
-    unit: "per sq ft",
+    ...productInfo['decorative-panels'],
     image: img7,
     description: "Aesthetic decorative panels for interior and exterior applications",
     features: ["Decorative Finish", "Multiple Patterns", "Interior/Exterior", "Premium Quality"]
   },
   {
     id: 6,
-    name: "Security Wall Systems",
-    price: "₹120",
-    unit: "per sq ft",
+    ...productInfo['security-walls'],
     image: img9,
     description: "High-security wall systems for critical infrastructure and facilities",
     features: ["Maximum Security", "Reinforced Design", "Professional Grade", "Long Lasting"]
@@ -126,7 +115,7 @@ export function Products() {
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {products.map((product) => (
+          {productCards.map((product) => (
             <Card 
               key={product.id} 
               className="group hover:shadow-2xl hover:shadow-orange-500/25 transition-all duration-500 transform hover:-translate-y-4 hover:scale-105 bg-gradient-to-br from-slate-800/50 to-gray-800/50 backdrop-blur-sm border border-gray-700/50 hover:border-orange-500/50 overflow-hidden"
@@ -183,7 +172,7 @@ export function Products() {
                   
                   <div className="absolute top-4 right-4">
                     <Badge className="bg-gradient-to-r from-orange-600 to-red-600 text-white shadow-lg transform group-hover:scale-110 transition-transform duration-300">
-                      {product.price} {product.unit}
+                      {priceLabel(product)}
                     </Badge>
                   </div>
                 </div>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Calculator, FileText, Phone, Mail } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
@@ -7,24 +7,9 @@ import { Label } from './ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
 import { Textarea } from './ui/textarea';
 import { PHONE_MAIN, whatsappUrl } from '../config/contact';
+import { formatRupees, priceLabel, products, PricedProduct, ProductKey } from '../config/prices';
 
-const productPrices = {
-  'boundary-wall': { name: 'RCC Precast Boundary Wall', price: 120, unit: 'sq ft' },
-  'compound-wall': { name: 'RCC Compound Wall', price: 150, unit: 'sq ft' },
-  'room-units': { name: 'Precast Room Units', price: 25000, unit: 'unit' },
-  'folding-wall': { name: 'Folding Compound Wall', price: 180, unit: 'sq ft' },
-  'decorative-panels': { name: 'Decorative Wall Panels', price: 200, unit: 'sq ft' },
-  'security-walls': { name: 'Security Wall Systems', price: 220, unit: 'sq ft' }
-};
-
-const locations = {
-  'varanasi': { name: 'Varanasi', deliveryCharge: 0 },
-  'mirzapur': { name: 'Mirzapur', deliveryCharge: 500 },
-  'allahabad': { name: 'Allahabad', deliveryCharge: 800 },
-  'gorakhpur': { name: 'Gorakhpur', deliveryCharge: 1200 },
-  'lucknow': { name: 'Lucknow', deliveryCharge: 1500 },
-  'other': { name: 'Other Location', deliveryCharge: 2000 }
-};
+const locations = ['Varanasi', 'Mirzapur', 'Allahabad', 'Gorakhpur', 'Lucknow', 'Other Location'];
 
 export function QuoteCalculator() {
   const [formData, setFormData] = useState({
@@ -32,96 +17,48 @@ export function QuoteCalculator() {
     quantity: '',
     location: '',
     height: '',
-    width: '',
-    installationRequired: 'no',
-    urgentDelivery: 'no',
+    length: '',
+    installationRequired: '',
+    urgentDelivery: '',
     customerName: '',
     customerPhone: '',
     customerEmail: '',
     additionalRequirements: ''
   });
 
-  const [estimate, setEstimate] = useState({
-    materialCost: 0,
-    deliveryCharge: 0,
-    installationCharge: 0,
-    urgencyCharge: 0,
-    total: 0
-  });
-
-  const [showEstimate, setShowEstimate] = useState(false);
-
-  useEffect(() => {
-    calculateEstimate();
-  }, [formData]);
-
-  const calculateEstimate = () => {
-    if (!formData.productType || !formData.quantity) {
-      setShowEstimate(false);
-      return;
-    }
-
-    const product = productPrices[formData.productType as keyof typeof productPrices];
-    const location = locations[formData.location as keyof typeof locations];
-    
-    if (!product) return;
-
-    let quantity = parseFloat(formData.quantity) || 0;
-    
-    // For area-based products, calculate area
-    if (product.unit === 'sq ft' && formData.height && formData.width) {
-      const height = parseFloat(formData.height) || 0;
-      const width = parseFloat(formData.width) || 0;
-      quantity = height * width;
-    }
-
-    const materialCost = product.price * quantity;
-    const deliveryCharge = location ? location.deliveryCharge : 0;
-    const installationCharge = formData.installationRequired === 'yes' ? materialCost * 0.15 : 0;
-    const urgencyCharge = formData.urgentDelivery === 'yes' ? materialCost * 0.1 : 0;
-    const total = materialCost + deliveryCharge + installationCharge + urgencyCharge;
-
-    setEstimate({
-      materialCost,
-      deliveryCharge,
-      installationCharge,
-      urgencyCharge,
-      total
-    });
-
-    setShowEstimate(true);
-  };
-
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
-  const sendQuoteRequest = () => {
-    const product = productPrices[formData.productType as keyof typeof productPrices];
-    const message = `
-Quote Request - ${product?.name}
+  const product: PricedProduct | undefined = products[formData.productType as ProductKey];
+  const isWall = product?.unit === 'sq ft';
 
-Customer Details:
-Name: ${formData.customerName}
-Phone: ${formData.customerPhone}
-Email: ${formData.customerEmail}
+  // Walls are measured by height x length, rooms by number of units
+  const amount = isWall
+    ? (parseFloat(formData.height) || 0) * (parseFloat(formData.length) || 0)
+    : parseFloat(formData.quantity) || 0;
+  const size = isWall
+    ? `${formData.height} ft high x ${formData.length} ft long = ${amount.toLocaleString('en-IN')} sq ft`
+    : `${amount} ${amount === 1 ? 'unit' : 'units'}`;
+  const total = product && product.price !== null ? product.price * amount : null;
+  const showSummary = product !== undefined && amount > 0;
 
-Project Details:
-Product: ${product?.name}
-Quantity: ${formData.quantity} ${product?.unit}
-${formData.height && formData.width ? `Dimensions: ${formData.height}ft x ${formData.width}ft` : ''}
-Location: ${locations[formData.location as keyof typeof locations]?.name}
-Installation Required: ${formData.installationRequired}
-Urgent Delivery: ${formData.urgentDelivery}
-
-Estimated Total: ₹${estimate.total.toLocaleString()}
-
-Additional Requirements:
-${formData.additionalRequirements}
-    `.trim();
-
-    window.open(whatsappUrl(message), '_blank');
-  };
+  // Lines the customer left blank are dropped from the message
+  const quoteMessage = [
+    ['Product', product?.name],
+    ['Size', size],
+    ['Place', formData.location],
+    ['Installation needed', formData.installationRequired],
+    ['Urgent delivery', formData.urgentDelivery],
+    ['Estimate shown on website', total === null ? '' : formatRupees(total)],
+    ['Name', formData.customerName],
+    ['Phone', formData.customerPhone],
+    ['Email', formData.customerEmail],
+    ['Other requirements', formData.additionalRequirements]
+  ]
+    .filter(([, value]) => value)
+    .map(([label, value]) => `${label}: ${value}`)
+    .join('\n');
 
   return (
     <section className="py-20 bg-gradient-to-br from-gray-900 via-slate-800 to-gray-900 relative overflow-hidden">
@@ -139,10 +76,10 @@ ${formData.additionalRequirements}
             <span className="text-green-300 font-medium">Quote Calculator</span>
           </div>
           <h2 className="text-4xl font-bold bg-gradient-to-r from-white via-green-200 to-emerald-200 bg-clip-text text-transparent mb-6">
-            Get Instant Quote
+            Get a Quote
           </h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            Calculate estimated costs for your RCC precast project instantly. Get detailed pricing breakdown and request official quotation.
+            Choose a product, enter the size, and send us the details on WhatsApp to get a price.
           </p>
         </div>
 
@@ -160,13 +97,13 @@ ${formData.additionalRequirements}
               <div>
                 <Label htmlFor="productType" className="text-gray-300">Product Type *</Label>
                 <Select onValueChange={(value) => handleInputChange('productType', value)}>
-                  <SelectTrigger className="bg-gray-800/50 border-gray-600 text-white">
+                  <SelectTrigger id="productType" className="bg-gray-800/50 border-gray-600 text-white">
                     <SelectValue placeholder="Select product type" />
                   </SelectTrigger>
                   <SelectContent>
-                    {Object.entries(productPrices).map(([key, product]) => (
+                    {Object.entries(products).map(([key, item]) => (
                       <SelectItem key={key} value={key}>
-                        {product.name} - ₹{product.price}/{product.unit}
+                        {item.name} - {priceLabel(item)}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -174,13 +111,14 @@ ${formData.additionalRequirements}
               </div>
 
               {/* Dimensions for area-based products */}
-              {formData.productType && productPrices[formData.productType as keyof typeof productPrices]?.unit === 'sq ft' && (
+              {isWall && (
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label htmlFor="height" className="text-gray-300">Height (ft)</Label>
+                    <Label htmlFor="height" className="text-gray-300">Height (ft) *</Label>
                     <Input
                       id="height"
                       type="number"
+                      min="0"
                       value={formData.height}
                       onChange={(e) => handleInputChange('height', e.target.value)}
                       placeholder="Height in feet"
@@ -188,13 +126,14 @@ ${formData.additionalRequirements}
                     />
                   </div>
                   <div>
-                    <Label htmlFor="width" className="text-gray-300">Width (ft)</Label>
+                    <Label htmlFor="length" className="text-gray-300">Length (ft) *</Label>
                     <Input
-                      id="width"
+                      id="length"
                       type="number"
-                      value={formData.width}
-                      onChange={(e) => handleInputChange('width', e.target.value)}
-                      placeholder="Width in feet"
+                      min="0"
+                      value={formData.length}
+                      onChange={(e) => handleInputChange('length', e.target.value)}
+                      placeholder="Length in feet"
                       className="bg-gray-800/50 border-gray-600 text-white"
                     />
                   </div>
@@ -202,12 +141,13 @@ ${formData.additionalRequirements}
               )}
 
               {/* Quantity for unit-based products */}
-              {formData.productType && productPrices[formData.productType as keyof typeof productPrices]?.unit === 'unit' && (
+              {product?.unit === 'unit' && (
                 <div>
                   <Label htmlFor="quantity" className="text-gray-300">Quantity (units) *</Label>
                   <Input
                     id="quantity"
                     type="number"
+                    min="0"
                     value={formData.quantity}
                     onChange={(e) => handleInputChange('quantity', e.target.value)}
                     placeholder="Number of units"
@@ -218,15 +158,15 @@ ${formData.additionalRequirements}
 
               {/* Location */}
               <div>
-                <Label htmlFor="location" className="text-gray-300">Delivery Location *</Label>
+                <Label htmlFor="location" className="text-gray-300">Delivery Location</Label>
                 <Select onValueChange={(value) => handleInputChange('location', value)}>
-                  <SelectTrigger className="bg-gray-800/50 border-gray-600 text-white">
+                  <SelectTrigger id="location" className="bg-gray-800/50 border-gray-600 text-white">
                     <SelectValue placeholder="Select location" />
                   </SelectTrigger>
                   <SelectContent>
-                    {Object.entries(locations).map(([key, location]) => (
-                      <SelectItem key={key} value={key}>
-                        {location.name} {location.deliveryCharge > 0 && `(+₹${location.deliveryCharge})`}
+                    {locations.map((location) => (
+                      <SelectItem key={location} value={location}>
+                        {location}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -236,26 +176,26 @@ ${formData.additionalRequirements}
               {/* Installation & Urgent Delivery */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="installation" className="text-gray-300">Installation Required</Label>
+                  <Label htmlFor="installationRequired" className="text-gray-300">Installation Required</Label>
                   <Select onValueChange={(value) => handleInputChange('installationRequired', value)}>
-                    <SelectTrigger className="bg-gray-800/50 border-gray-600 text-white">
+                    <SelectTrigger id="installationRequired" className="bg-gray-800/50 border-gray-600 text-white">
                       <SelectValue placeholder="Select option" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="no">No (+₹0)</SelectItem>
-                      <SelectItem value="yes">Yes (+15%)</SelectItem>
+                      <SelectItem value="no">No</SelectItem>
+                      <SelectItem value="yes">Yes</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
                 <div>
                   <Label htmlFor="urgentDelivery" className="text-gray-300">Urgent Delivery</Label>
                   <Select onValueChange={(value) => handleInputChange('urgentDelivery', value)}>
-                    <SelectTrigger className="bg-gray-800/50 border-gray-600 text-white">
+                    <SelectTrigger id="urgentDelivery" className="bg-gray-800/50 border-gray-600 text-white">
                       <SelectValue placeholder="Select option" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="no">Standard (+₹0)</SelectItem>
-                      <SelectItem value="yes">Urgent (+10%)</SelectItem>
+                      <SelectItem value="no">No</SelectItem>
+                      <SelectItem value="yes">Yes</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -299,60 +239,35 @@ ${formData.additionalRequirements}
 
           {/* Estimate Display */}
           <div className="space-y-8">
-            {showEstimate && (
+            {showSummary && (
               <Card className="bg-gradient-to-br from-green-800/30 to-emerald-800/30 backdrop-blur-sm border border-green-700/50 shadow-2xl">
                 <CardHeader>
                   <CardTitle className="text-white flex items-center gap-2">
                     <FileText className="w-6 h-6 text-green-400" />
-                    Cost Estimate
+                    Your Quote Request
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="space-y-3">
-                    <div className="flex justify-between items-center">
-                      <span className="text-gray-300">Material Cost:</span>
-                      <span className="text-white font-medium">₹{estimate.materialCost.toLocaleString()}</span>
-                    </div>
-                    {estimate.deliveryCharge > 0 && (
-                      <div className="flex justify-between items-center">
-                        <span className="text-gray-300">Delivery Charge:</span>
-                        <span className="text-white font-medium">₹{estimate.deliveryCharge.toLocaleString()}</span>
-                      </div>
-                    )}
-                    {estimate.installationCharge > 0 && (
-                      <div className="flex justify-between items-center">
-                        <span className="text-gray-300">Installation (15%):</span>
-                        <span className="text-white font-medium">₹{estimate.installationCharge.toLocaleString()}</span>
-                      </div>
-                    )}
-                    {estimate.urgencyCharge > 0 && (
-                      <div className="flex justify-between items-center">
-                        <span className="text-gray-300">Urgent Delivery (10%):</span>
-                        <span className="text-white font-medium">₹{estimate.urgencyCharge.toLocaleString()}</span>
-                      </div>
-                    )}
-                    <div className="border-t border-gray-700 pt-3">
-                      <div className="flex justify-between items-center">
-                        <span className="text-xl font-bold text-white">Total Estimate:</span>
-                        <span className="text-2xl font-bold text-green-400">₹{estimate.total.toLocaleString()}</span>
-                      </div>
-                    </div>
+                  <p className="text-gray-300">{product.name}</p>
+                  <p className="text-white font-medium">{size}</p>
+                  <div className="border-t border-gray-700 pt-3">
+                    <span className="text-2xl font-bold text-green-400">
+                      {total === null ? priceLabel(product) : formatRupees(total)}
+                    </span>
                   </div>
-
-                  <div className="bg-blue-600/20 rounded-lg p-4 mt-6">
+                  {total !== null && (
                     <p className="text-blue-300 text-sm">
-                      * This is an estimated cost. Final pricing may vary based on specific requirements, site conditions, and current material rates.
+                      Estimate for the product only. Delivery and installation are quoted separately.
                     </p>
-                  </div>
-
-                  {formData.customerName && formData.customerPhone && (
-                    <Button 
-                      onClick={sendQuoteRequest}
-                      className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 transform hover:scale-105 transition-all duration-300 hover:shadow-lg hover:shadow-green-500/50"
-                    >
-                      Request Official Quote
-                    </Button>
                   )}
+                  <Button
+                    asChild
+                    className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 transform hover:scale-105 transition-all duration-300 hover:shadow-lg hover:shadow-green-500/50"
+                  >
+                    <a href={whatsappUrl(`Quote request\n${quoteMessage}`)} target="_blank" rel="noopener noreferrer">
+                      Get price on WhatsApp
+                    </a>
+                  </Button>
                 </CardContent>
               </Card>
             )}
