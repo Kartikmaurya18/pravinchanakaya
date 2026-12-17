@@ -5,30 +5,21 @@ import { Badge } from './ui/badge';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { Phone, Mail, ChevronLeft, ChevronRight } from 'lucide-react';
 import { PHONE_MAIN, whatsappUrl } from '../config/contact';
+import { photo } from '../config/photos';
 import { priceLabel, products as productInfo } from '../config/prices';
-// Import local image
-const img1 = new URL('../assets/images/img1.png', import.meta.url).href;
-const img2 = new URL('../assets/images/img2.png', import.meta.url).href;
-const img3 = new URL('../assets/images/img3.png', import.meta.url).href;
-const img4 = new URL('../assets/images/img4.png', import.meta.url).href;
-const img5 = new URL('../assets/images/img5.png', import.meta.url).href;
-const img6 = new URL('../assets/images/img6.png', import.meta.url).href;
-const img7 = new URL('../assets/images/img7.png', import.meta.url).href;
-const img8 = new URL('../assets/images/img8.png', import.meta.url).href;
-const img9 = new URL('../assets/images/img9.png', import.meta.url).href;
 
 const productCards = [
   {
     id: 1,
     ...productInfo['boundary-wall'],
-    image: img3,
+    image: photo('img3'),
     description: "High-quality precast boundary walls for residential and commercial properties",
     features: ["Durable Construction", "Weather Resistant", "Easy Installation", "Low Maintenance"]
   },
   {
     id: 2,
     ...productInfo['compound-wall'],
-    image:img4,
+    image: photo('img4'),
     description: "Robust compound walls providing security and aesthetic appeal",
     features: ["High Security", "Attractive Design", "Quick Setup", "Cost Effective"]
   },
@@ -36,7 +27,7 @@ const productCards = [
     id: 3,
     ...productInfo['room-units'],
     images: [
-      img1,
+      photo('img1'),
     ],
     description: "Complete modular room units for quick construction solutions",
     features: ["Modular Design", "Complete Units", "Fast Construction", "Quality Assured"]
@@ -44,21 +35,21 @@ const productCards = [
   {
     id: 4,
     ...productInfo['folding-wall'],
-    image: img8,
+    image: photo('img8'),
     description: "Innovative folding walls for flexible space management",
     features: ["Flexible Design", "Space Efficient", "Modern Look", "Easy Operation"]
   },
   {
     id: 5,
     ...productInfo['decorative-panels'],
-    image: img7,
+    image: photo('img5'),
     description: "Aesthetic decorative panels for interior and exterior applications",
     features: ["Decorative Finish", "Multiple Patterns", "Interior/Exterior", "Premium Quality"]
   },
   {
     id: 6,
     ...productInfo['security-walls'],
-    image: img9,
+    image: photo('img9'),
     description: "High-security wall systems for critical infrastructure and facilities",
     features: ["Maximum Security", "Reinforced Design", "Professional Grade", "Long Lasting"]
   }
@@ -123,7 +114,7 @@ export function Products() {
               <CardHeader className="p-0">
                 <div className="relative overflow-hidden">
                   <ImageWithFallback
-                    src={getCurrentImage(product)}
+                    {...getCurrentImage(product)}
                     alt={product.name}
                     loading="lazy"
                     decoding="async"

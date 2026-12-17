@@ -3,15 +3,16 @@ import { useState, useEffect } from 'react';
     import { Button } from './ui/button';
     import { ImageWithFallback } from './figma/ImageWithFallback';
     import { useSwipeable } from 'react-swipeable';
+    import { photo } from '../config/photos';
     import React from 'react';
     import { useRef } from 'react';
 
-const img12 = new URL('../assets/images/img12.png', import.meta.url).href;
-const img13 = new URL('../assets/images/img13.png', import.meta.url).href;
-const img3 = new URL('../assets/images/img3.png', import.meta.url).href;
-const img10 = new URL('../assets/images/img10.png', import.meta.url).href;
-
-const heroImages = [img3, img12, img13, img10];
+const heroImages = [
+  { ...photo('img3'), alt: 'Precast boundary wall along a green field' },
+  { ...photo('img12'), alt: 'Precast posts set in a brick footing for a boundary wall' },
+  { ...photo('img13'), alt: 'Chanakya Cement Products sign made from precast wall panels' },
+  { ...photo('img10'), alt: 'Precast rooms with doors and windows' }
+];
 
   export function Hero() {
     const [currentImage, setCurrentImage] = useState(0);
@@ -59,10 +60,12 @@ const heroImages = [img3, img12, img13, img10];
             }`}
           >
             <ImageWithFallback
-              src={image}
-              alt={`Cement product ${index + 1}`}
+              src={image.src}
+              srcSet={image.srcSet}
+              alt={image.alt}
               loading={index === 0 ? 'eager' : 'lazy'}
-              fetchPriority={index === 0 ? 'high' as any : 'auto' as any}
+              // React 18 only passes this attribute through in lowercase
+              {...{ fetchpriority: index === 0 ? 'high' : 'auto' }}
               decoding="async"
               sizes="100vw"
               className="w-full h-full object-cover"

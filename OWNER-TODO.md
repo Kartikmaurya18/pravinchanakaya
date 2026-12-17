@@ -61,3 +61,12 @@ These were on the site before and were not on the removal list. Confirm or corre
 - [ ] "Maximum Security" and "critical infrastructure" on the Security Wall card
 - [ ] Annual maintenance contracts and flexible payment terms (FAQ)
 - [ ] GST registered: the GST number, so it can be shown
+
+## 5. Photos
+
+Two stock photos were removed from the gallery ("Factory Production" and "Compound Wall Installation").
+Two captions did not match their photos and were corrected: "Manufacturing Process" showed posts in a brick footing, and "Decorative Panels" showed precast rooms.
+
+- [ ] Real photos of the factory, finished walls and installation, with the place and date of each
+- [ ] A photo of a decorative panel. The Decorative Wall Panels card uses the same boundary wall photo as the gallery.
+- [ ] Are the current photos of your own work? Several look computer-generated or heavily retouched.

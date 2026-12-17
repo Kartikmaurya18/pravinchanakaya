@@ -3,52 +3,36 @@ import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { Button } from './ui/button';
 import React from 'react';
-const img10 = new URL('../assets/images/img10.png', import.meta.url).href;
-const img2 = new URL('../assets/images/img2.png', import.meta.url).href;
-const img5 = new URL('../assets/images/img5.png', import.meta.url).href;
-const img12 = new URL('../assets/images/img12.png', import.meta.url).href;
-const img8 = new URL('../assets/images/img8.png', import.meta.url).href;
+import { photo } from '../config/photos';
 
 const galleryImages = [
   {
     id: 1,
-    src:img8,
-    title: "Precast Wall Construction",
-    category: "Construction"
+    ...photo('img8'),
+    title: "Precast Boundary Wall",
+    category: "Walls"
   },
   {
     id: 2,
-    src:img12,
-    title: "Manufacturing Process",
-    category: "Manufacturing"
-  },
-  {
-    id: 3,
-    src: "https://images.unsplash.com/photo-1568621422837-a343133e2bb9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjZW1lbnQlMjBmYWN0b3J5JTIwcHJvZHVjdGlvbnxlbnwxfHx8fDE3NTYxMjU5MjJ8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-    title: "Factory Production",
-    category: "Manufacturing"
+    ...photo('img12'),
+    title: "Posts Set in a Brick Footing",
+    category: "Installation"
   },
   {
     id: 4,
-    src:img5,
-    title: "Boundary Wall Project",
-    category: "Projects"
-  },
-  {
-    id: 5,
-    src: "https://images.unsplash.com/photo-1724210295814-9a857e03b424?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb25jcmV0ZSUyMGNvbXBvdW5kJTIwd2FsbCUyMGNvbnN0cnVjdGlvbnxlbnwxfHx8fDE3NTYxMjU5MjB8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-    title: "Compound Wall Installation",
-    category: "Projects"
+    ...photo('img5'),
+    title: "Boundary Wall Corner",
+    category: "Walls"
   },
   {
     id: 6,
-    src: img10,
-    title: "Decorative Panels",
-    category: "Products"
+    ...photo('img10'),
+    title: "Precast Rooms",
+    category: "Rooms"
   }
 ];
 
-const categories = ["All", "Manufacturing", "Projects", "Products", "Construction"];
+const categories = ["All", "Walls", "Installation", "Rooms"];
 
 export function Gallery() {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -98,7 +82,7 @@ export function Gallery() {
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent mb-6">Our Gallery</h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto mb-8">
-            Explore our manufacturing processes, completed projects, and product installations
+            Photos of boundary walls, installation work, and precast rooms
           </p>
 
           {/* Category Filter */}
@@ -130,6 +114,10 @@ export function Gallery() {
             >
               <ImageWithFallback
                 src={image.src}
+                srcSet={image.srcSet}
+                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                loading="lazy"
+                decoding="async"
                 alt={image.title}
                 className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110"
               />
@@ -177,6 +165,8 @@ export function Gallery() {
               {/* Image */}
               <ImageWithFallback
                 src={selectedImageData.src}
+                srcSet={selectedImageData.srcSet}
+                sizes="(min-width: 896px) 896px, 100vw"
                 alt={selectedImageData.title}
                 className="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl"
               />
