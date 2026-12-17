@@ -1,7 +1,8 @@
 {
-    "buildCommand": "npm run build",
-    "outputDirectory": "dist",
-    "installCommand": "npm ci",
-    "framework": "vite",
-    "regions": ["iad1"]
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "installCommand": "npm ci",
+  "framework": "vite",
+  "regions": ["iad1"],
+  "trailingSlash": true
 }

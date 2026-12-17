@@ -1,4 +1,5 @@
 import { BUSINESS_NAME, SITE_URL } from './config/business';
+import { notFoundPage } from './routes';
 import type { Page } from './routes';
 import { renderSchema } from './schema';
 
@@ -21,6 +22,10 @@ function alternateLinks({ path, lang, alternate }: Page): string[] {
 
 /** Everything in <head> that differs from page to page. */
 export function renderHead(page: Page): string {
+  if (page === notFoundPage) {
+    return `<title>${escape(page.title)}</title>\n    ${meta('robots', 'noindex')}`;
+  }
+
   const url = SITE_URL + page.path;
   return [
     `<title>${escape(page.title)}</title>`,

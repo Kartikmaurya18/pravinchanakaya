@@ -92,6 +92,9 @@ export function ContactForm() {
         <Send aria-hidden="true" />
         {sending ? 'Sending...' : 'Send message'}
       </button>
+      <p>
+        We use these details to answer you. See the <a href="/privacy/">privacy page</a>.
+      </p>
     </form>
   );
 }

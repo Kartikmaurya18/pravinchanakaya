@@ -10,7 +10,7 @@ declare global {
 }
 
 const GA_ID: string | undefined = import.meta.env.VITE_GA_ID;
-const enabled = import.meta.env.PROD && !!GA_ID && GA_ID !== 'G-XXXXXXXXXX';
+export const analyticsEnabled = import.meta.env.PROD && !!GA_ID && GA_ID !== 'G-XXXXXXXXXX';
 
 // gtag.js only reads entries that are real `arguments` objects, not arrays
 function gtag(..._args: unknown[]) {
@@ -19,12 +19,12 @@ function gtag(..._args: unknown[]) {
 }
 
 export function track(event: EventName, params: EventParams = {}) {
-  if (enabled) gtag('event', event, params);
+  if (analyticsEnabled) gtag('event', event, params);
 }
 
 /** Loads GA4 and records taps on every phone and WhatsApp link on the page. */
 export function initAnalytics() {
-  if (!enabled) return;
+  if (!analyticsEnabled) return;
 
   const script = document.createElement('script');
   script.async = true;

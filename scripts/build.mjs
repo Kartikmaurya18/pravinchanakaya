@@ -1,4 +1,4 @@
-// Builds the site, then writes one ready HTML file for every page in src/routes.ts.
+// Builds the site, then writes one ready HTML file for every page in src/routes.ts, and the sitemap.
 // Usage: node scripts/build.mjs [output folder, default "dist"]
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
@@ -21,7 +21,7 @@ await build({
 });
 
 try {
-  const { renderFiles } = await import(pathToFileURL(join(serverDir, 'entry.mjs')).href);
+  const { renderFiles, renderSitemap } = await import(pathToFileURL(join(serverDir, 'entry.mjs')).href);
   const template = await readFile(join(outDir, 'index.html'), 'utf8');
   for (const marker of ['<html lang="en">', '<!--head-->', '<!--app-->']) {
     if (!template.includes(marker)) throw new Error(`index.html has lost its ${marker} marker`);
@@ -38,6 +38,7 @@ try {
     await mkdir(dirname(path), { recursive: true });
     await writeFile(path, html);
   }
+  await writeFile(join(outDir, 'sitemap.xml'), renderSitemap());
   console.log(`Wrote ${files.length} pages to ${outDir}`);
 } finally {
   await rm(serverDir, { recursive: true, force: true });

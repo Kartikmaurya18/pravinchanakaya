@@ -30,6 +30,9 @@ export function Footer() {
                 <a href={href}>{products[key as ProductKey].name[lang]}</a>
               </li>
             ))}
+            <li>
+              <a href="/privacy/">{t.privacy}</a>
+            </li>
           </ul>
         </nav>
         <div>
