@@ -1,5 +1,5 @@
 import React from 'react';
-import { Wrench, Truck, Shield, Users, CheckCircle, Clock } from 'lucide-react';
+import { Wrench, Truck, Shield, Users, CheckCircle } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
@@ -25,8 +25,8 @@ const services = [
     id: 3,
     icon: Shield,
     title: "Quality Assurance",
-    description: "Rigorous quality control processes ensuring every product meets industry standards and specifications.",
-    features: ["Quality Testing", "Compliance Checks", "Material Certification", "Performance Guarantee"],
+    description: "Quality control while your precast components are being made.",
+    features: ["Quality Testing"],
     color: "from-purple-500 to-indigo-500"
   },
   {
@@ -161,17 +161,10 @@ export function Services() {
               <h3 className="text-2xl font-bold text-white mb-6">Why Choose Chanakya Cement Products?</h3>
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
-                  <Clock className="w-6 h-6 text-blue-400 flex-shrink-0 mt-1" />
-                  <div>
-                    <h4 className="text-white font-medium">18+ Years Experience</h4>
-                    <p className="text-gray-300 text-sm">Proven track record in delivering quality RCC precast solutions.</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
                   <Shield className="w-6 h-6 text-green-400 flex-shrink-0 mt-1" />
                   <div>
-                    <h4 className="text-white font-medium">Quality Guaranteed</h4>
-                    <p className="text-gray-300 text-sm">All products undergo rigorous quality testing and certification.</p>
+                    <h4 className="text-white font-medium">Quality Control</h4>
+                    <p className="text-gray-300 text-sm">Quality control while your precast components are being made.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -192,10 +185,6 @@ export function Services() {
             </div>
             <div className="text-center lg:text-right">
               <div className="mb-6">
-                <div className="inline-flex items-center gap-2 bg-blue-600/20 rounded-full px-4 py-2 mb-4">
-                  <Shield className="w-5 h-5 text-blue-400" />
-                  <span className="text-blue-300 font-medium">ISO Certified</span>
-                </div>
                 <div className="inline-flex items-center gap-2 bg-green-600/20 rounded-full px-4 py-2">
                   <CheckCircle className="w-5 h-5 text-green-400" />
                   <span className="text-green-300 font-medium">Quality Assured</span>

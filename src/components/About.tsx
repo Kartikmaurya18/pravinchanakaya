@@ -56,17 +56,12 @@ export function About() {
               evolving needs of modern infrastructure.
             </p>
             <p className="text-gray-300 mb-8 leading-relaxed hover:text-gray-100 transition-colors duration-300">
-              With over 18 years of experience in the industry, we have established ourselves 
-              as a trusted partner for residential, commercial, and industrial construction projects 
+              We work on residential, commercial, and industrial construction projects 
               across Uttar Pradesh and beyond.
             </p>
 
             {/* Company Highlights */}
             <div className="space-y-4">
-              <div className="flex items-center gap-3 group hover:scale-105 transition-transform duration-300">
-                <CheckCircle className="w-5 h-5 text-green-400 group-hover:text-green-300 transition-colors" />
-                <span className="text-gray-300 group-hover:text-white transition-colors">ISO Certified Manufacturing Process</span>
-              </div>
               <div className="flex items-center gap-3 group hover:scale-105 transition-transform duration-300">
                 <CheckCircle className="w-5 h-5 text-green-400 group-hover:text-green-300 transition-colors" />
                 <span className="text-gray-300 group-hover:text-white transition-colors">Quality Assured Products</span>
@@ -111,11 +106,9 @@ export function About() {
                     <Award className="w-8 h-8 text-white" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-white mb-2">Certifications</h4>
+                    <h4 className="font-bold text-white mb-2">Registration</h4>
                     <p className="text-gray-300">
-                      GST Registered Business<br />
-                      Quality Certification<br />
-                      Environmental Compliance
+                      GST Registered Business
                     </p>
                   </div>
                 </div>

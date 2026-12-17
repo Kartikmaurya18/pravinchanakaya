@@ -5,7 +5,6 @@ import { About } from './components/About';
 import { Services } from './components/Services';
 import { Products } from './components/Products';
 import { Gallery } from './components/Gallery';
-import { Testimonials } from './components/Testimonials';
 import { QuoteCalculator } from './components/QuoteCalculator';
 import { FAQ } from './components/FAQ';
 import { Contact } from './components/Contact';
@@ -47,7 +46,6 @@ export default function App() {
         <Services />
         <Products />
         <Gallery />
-        <Testimonials />
         <QuoteCalculator />
         <FAQ />
         <Contact />
