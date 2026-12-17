@@ -1,29 +1,25 @@
 import React from 'react';
 import { MessageCircle, Phone } from 'lucide-react';
 import { PHONE_MAIN, whatsappUrl } from '../config/contact';
+import { useStrings } from '../i18n';
 
-const message = `Hi, I want a price for a boundary wall.
-Length (ft):
-Height (ft):
-Place:
-Gate (yes/no):`;
-
-/** Call and WhatsApp bar fixed to the bottom of the screen on phones. Styled in utilities.css. */
+/** Call and WhatsApp bar fixed to the bottom of the screen on phones. */
 export function MobileContactBar() {
+  const t = useStrings();
   return (
-    <nav data-track="mobile_bar" className="contact-bar" aria-label="Call or WhatsApp">
-      <a href={PHONE_MAIN.href} className="bg-orange-600 text-white font-medium">
-        <Phone className="w-5 h-5" aria-hidden="true" />
-        Call
+    <nav className="contact-bar" data-track="mobile_bar" aria-label={t.callOrWhatsapp}>
+      <a href={PHONE_MAIN.href} className="contact-bar-call">
+        <Phone aria-hidden="true" />
+        {t.call}
       </a>
       <a
-        href={whatsappUrl(message)}
+        href={whatsappUrl(t.whatsappMessage)}
         target="_blank"
         rel="noopener noreferrer"
-        className="contact-bar-whatsapp text-white font-medium"
+        className="contact-bar-whatsapp"
       >
-        <MessageCircle className="w-5 h-5" aria-hidden="true" />
-        WhatsApp
+        <MessageCircle aria-hidden="true" />
+        {t.whatsapp}
       </a>
     </nav>
   );

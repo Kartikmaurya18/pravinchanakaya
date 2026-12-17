@@ -1,169 +1,61 @@
 import React from 'react';
-import { Phone, Mail, MapPin, FileText } from 'lucide-react';
+import { ADDRESS_LINES, BUSINESS_NAME, EMAILS } from '../config/business';
 import { PHONE_MAIN, PHONE_SECOND } from '../config/contact';
-  
-export function Footer() {
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+import { products, ProductKey } from '../config/prices';
+import { productPages } from '../config/productPages';
+import { useLang, useStrings } from '../i18n';
 
-  const productsList = [
-    "RCC Precast Boundary Wall",
-    "RCC Compound Wall", 
-    "Precast Room Units",
-    "Folding Compound Wall",
-    "Decorative Wall Panels",
-    "Security Wall Systems"
-  ];
+export function Footer() {
+  const t = useStrings();
+  const lang = useLang();
 
   return (
-    <footer data-track="footer" className="bg-gray-900 text-white">
-      {/* Main Footer Content */}
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Company Information */}
-          <div>
-            <h3 className="text-2xl font-bold mb-4">Chanakya Cement Products</h3>
-            <p className="text-gray-300 mb-4 leading-relaxed">
-              Leading manufacturer of high-quality RCC precast construction solutions, 
-              serving the construction industry with innovative and durable products.
-            </p>
-            <div className="flex items-center gap-2 text-sm text-gray-400">
-              <FileText className="w-4 h-4" />
-              <span>GST Registered</span>
-            </div>
-          </div>
-
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-lg font-bold mb-4">Quick Links</h4>
-            <ul>
-              <li>
-                <button
-                  onClick={() => scrollToSection('home')}
-                  className="text-gray-300 hover:text-orange-400 transition-colors"
-                >
-                  Home
-                </button>
+    <footer className="site-footer" data-track="footer">
+      <div className="wrap footer-grid">
+        <div>
+          <p className="footer-name">{BUSINESS_NAME}</p>
+          <p>{t.footerAbout}</p>
+          <p>{t.gst}</p>
+        </div>
+        <nav aria-label={t.pagesHeading}>
+          <h2>{t.pagesHeading}</h2>
+          <ul>
+            {t.nav.map(({ label, href }) => (
+              <li key={href}>
+                <a href={href}>{label}</a>
               </li>
-              <li>
-                <button
-                  onClick={() => scrollToSection('about')}
-                  className="text-gray-300 hover:text-orange-400 transition-colors"
-                >
-                  About Us
-                </button>
+            ))}
+            {Object.entries(productPages).map(([key, href]) => (
+              <li key={href}>
+                <a href={href}>{products[key as ProductKey].name[lang]}</a>
               </li>
-              <li>
-                <button
-                  onClick={() => scrollToSection('products')}
-                  className="text-gray-300 hover:text-orange-400 transition-colors"
-                >
-                  Our Products
-                </button>
+            ))}
+          </ul>
+        </nav>
+        <div>
+          <h2>{t.contactHeading}</h2>
+          <ul>
+            {[PHONE_MAIN, PHONE_SECOND].map(({ href, label }) => (
+              <li key={href}>
+                <a href={href}>{label}</a>
               </li>
-              <li>
-                <button
-                  onClick={() => scrollToSection('gallery')}
-                  className="text-gray-300 hover:text-orange-400 transition-colors"
-                >
-                  Gallery
-                </button>
+            ))}
+            {EMAILS.map((email) => (
+              <li key={email}>
+                <a href={`mailto:${email}`}>{email}</a>
               </li>
-              <li>
-                <button
-                  onClick={() => scrollToSection('contact')}
-                  className="text-gray-300 hover:text-orange-400 transition-colors"
-                >
-                  Contact
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Products */}
-          <div>
-            <h4 className="text-lg font-bold mb-4">Our Products</h4>
-            <ul>
-              {productsList.map((product, index) => (
-                <li key={index}>
-                  <button
-                    onClick={() => scrollToSection('products')}
-                    className="text-gray-300 hover:text-orange-400 transition-colors text-sm text-left"
-                  >
-                    {product}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact Information */}
-          <div>
-            <h4 className="text-lg font-bold mb-4">Contact Info</h4>
-            <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-orange-400 mt-1 flex-shrink-0" />
-                <div className="text-gray-300 text-sm">
-                  <p>Rupapur, Khochawa</p>
-                  <p>G T Road, Varanasi</p>
-                  <p>Uttar Pradesh, India</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <Phone className="w-5 h-5 text-orange-400 footer-link-icon flex-shrink-0" />
-                <div className="text-gray-300 text-sm">
-                  <p>
-                    <a href={PHONE_MAIN.href} className="hover:text-orange-400 transition-colors">
-                      {PHONE_MAIN.label}
-                    </a>
-                  </p>
-                  <p>
-                    <a href={PHONE_SECOND.href} className="hover:text-orange-400 transition-colors">
-                      {PHONE_SECOND.label}
-                    </a>
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <Mail className="w-5 h-5 text-orange-400 footer-link-icon flex-shrink-0" />
-                <div className="text-gray-300 text-sm">
-                  <p>
-                    <a href="mailto:pravinbalda79@gmail.com" className="hover:text-orange-400 transition-colors">
-                      pravinbalda79@gmail.com
-                    </a>
-                  </p>
-                  <p>
-                    <a href="mailto:chanakyacp21@gmail.com" className="hover:text-orange-400 transition-colors">
-                      chanakyacp21@gmail.com
-                    </a>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+            ))}
+          </ul>
+          <address>
+            {ADDRESS_LINES.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </address>
         </div>
       </div>
-
-      {/* Bottom Footer */}
-      <div className="border-t border-gray-800">
-        <div className="max-w-7xl mx-auto px-4 py-6">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="text-gray-400 text-sm mb-4 md:mb-0">
-              © 2024 Chanakya Cement Products. All rights reserved.
-            </div>
-            <div className="text-gray-400 text-sm">
-              Designed & Developed for Quality Construction Solutions
-            </div>
-          </div>
-        </div>
-      </div>
+      <p className="wrap footer-end" suppressHydrationWarning>
+        © {new Date().getFullYear()} {BUSINESS_NAME}
+      </p>
     </footer>
   );
 }
-

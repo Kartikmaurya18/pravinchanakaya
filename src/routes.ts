@@ -1,0 +1,90 @@
+import type { ComponentType } from 'react';
+import type { Lang } from './i18n';
+import { About } from './pages/About';
+import { BoundaryWall } from './pages/BoundaryWall';
+import { Contact } from './pages/Contact';
+import { Home } from './pages/Home';
+import { IndustrialWall } from './pages/IndustrialWall';
+import { PrecastRoom } from './pages/PrecastRoom';
+import { Price } from './pages/Price';
+
+export interface Page {
+  /** Always starts and ends with a slash. */
+  path: string;
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Name in the breadcrumb. Left out on the homepages. */
+  crumb?: string;
+  Component: ComponentType;
+}
+
+export const pages: Page[] = [
+  {
+    path: '/',
+    lang: 'en',
+    title: 'Precast RCC Boundary Walls in Varanasi | Chanakya Cement Products',
+    description:
+      'Chanakya Cement Products makes precast RCC boundary walls near Varanasi and fits them on your plot. Send the length and height on WhatsApp to get a price.',
+    Component: Home
+  },
+  {
+    path: '/products/precast-boundary-wall/',
+    lang: 'en',
+    title: 'Precast RCC Boundary Wall | Chanakya Cement Products, Varanasi',
+    description:
+      'How a precast RCC boundary wall is built, where it is used, and what we need to give you a price. Also called a compound wall or readymade boundary wall.',
+    crumb: 'Precast boundary wall',
+    Component: BoundaryWall
+  },
+  {
+    path: '/products/industrial-wall/',
+    lang: 'en',
+    title: 'Precast Boundary Walls for Factories | Chanakya Cement Products',
+    description:
+      'Long precast RCC boundary walls for factories, warehouses, schools and plotting schemes near Varanasi. What to send us and what to ask for in a quotation.',
+    crumb: 'Industrial wall',
+    Component: IndustrialWall
+  },
+  {
+    path: '/products/precast-room/',
+    lang: 'en',
+    title: 'Precast Rooms for Guards and Storage | Chanakya Cement Products',
+    description:
+      'Precast rooms for guards, storage, site offices and workers. See what changes the price of a precast room, and send us your size on WhatsApp.',
+    crumb: 'Precast rooms',
+    Component: PrecastRoom
+  },
+  {
+    path: '/boundary-wall-price/',
+    lang: 'en',
+    title: 'Boundary Wall Price: What Changes the Rate | Chanakya Cement Products',
+    description:
+      'Work out your boundary wall in square feet, see what changes the rate, and what to check before you compare prices. With an example for a 1,200 sq ft plot.',
+    crumb: 'Boundary wall price',
+    Component: Price
+  },
+  {
+    path: '/about/',
+    lang: 'en',
+    title: 'About Chanakya Cement Products | Precast Walls near Varanasi',
+    description:
+      'Chanakya Cement Products casts RCC posts and panels near Varanasi, delivers them and fits the wall. We are a wall maker, not a brand of cement.',
+    crumb: 'About',
+    Component: About
+  },
+  {
+    path: '/contact/',
+    lang: 'en',
+    title: 'Contact Chanakya Cement Products | Phone and WhatsApp',
+    description:
+      'Call or WhatsApp Chanakya Cement Products on 91515 77755 for a boundary wall price. Phone numbers, email, address and a message form.',
+    crumb: 'Contact',
+    Component: Contact
+  }
+];
+
+export const findPage = (pathname: string) => {
+  const path = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  return pages.find((page) => page.path === path) ?? pages[0];
+};

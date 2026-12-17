@@ -1,57 +1,31 @@
-import React, { useEffect } from 'react';
-import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { About } from './components/About';
-import { Services } from './components/Services';
-import { Products } from './components/Products';
-import { Gallery } from './components/Gallery';
-import { QuoteCalculator } from './components/QuoteCalculator';
-import { FAQ } from './components/FAQ';
-import { Contact } from './components/Contact';
+import React from 'react';
 import { Footer } from './components/Footer';
+import { Header } from './components/Header';
 import { MobileContactBar } from './components/MobileContactBar';
-import { initCounters } from './utils/counter';
+import { strings } from './content/strings';
+import { LangProvider } from './i18n';
+import type { Page } from './routes';
 
-// Add no-js class to HTML if JavaScript is disabled
-if (typeof document !== 'undefined') {
-  document.documentElement.classList.remove('no-js');
-}
-
-export default function App() {
-  useEffect(() => {
-    // Initialize counters when the component mounts
-    initCounters();
-    
-    // Re-run counter initialization after route changes (if using client-side routing)
-    const handleRouteChange = () => {
-      // Small delay to ensure new content is in the DOM
-      setTimeout(initCounters, 100);
-    };
-    
-    // If using a router, you might want to listen to route changes
-    // For example, with Next.js: Router.events.on('routeChangeComplete', handleRouteChange);
-    
-    return () => {
-      // Cleanup if needed
-      // For example: Router.events.off('routeChangeComplete', handleRouteChange);
-    };
-  }, []);
-  
+export default function App({ page }: { page: Page }) {
+  const t = strings[page.lang];
   return (
-    <div className="min-h-screen no-js bg-gray-900 contact-bar-space">
-      <Header />
-      <main>
-        <Hero />
-        <About />
-        <Services />
-        <Products />
-        <Gallery />
-        <QuoteCalculator />
-        <FAQ />
-        <Contact />
+    <LangProvider value={page.lang}>
+      <a href="#main" className="skip-link">
+        {t.skip}
+      </a>
+      <Header path={page.path} />
+      <main id="main">
+        {page.crumb && (
+          <nav className="wrap breadcrumb" aria-label={t.breadcrumb}>
+            <a href={t.homeHref}>{t.home}</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{page.crumb}</span>
+          </nav>
+        )}
+        <page.Component />
       </main>
       <Footer />
       <MobileContactBar />
-    </div>
+    </LangProvider>
   );
 }
