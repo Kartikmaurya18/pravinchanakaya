@@ -39,15 +39,6 @@ const en = {
     { name: 'img12', alt: 'Precast posts standing in a brick footing', caption: 'Posts set in a brick footing' },
     { name: 'img2', alt: 'Precast building with a red roof and a precast wall beside it', caption: 'Precast building with a red roof' }
   ],
-  compareHeading: 'Precast wall or brick wall?',
-  comparePrecast: 'Precast wall',
-  compareBrick: 'Brick wall',
-  compare: [
-    ['Where it is made', 'Panels are cast at a yard and brought to you', 'Built on your plot, brick by brick'],
-    ['Work on your plot', 'Set the posts, then slide in the panels', 'Masonry, then plaster if you want it, with time to cure'],
-    ['Taking it down later', 'Panels can often be lifted out and used again', 'It has to be broken'],
-    ['When it suits', 'Long, straight runs that must go up quickly', 'Short or unusual shapes, or when you want a plastered finish']
-  ],
   faqHeading: 'Questions people ask',
   faq: [
     {
@@ -57,6 +48,11 @@ const en = {
     {
       q: 'Do you fit the wall too?',
       a: 'Yes. We deliver the posts and panels and our team puts the wall up.'
+    },
+    {
+      q: 'How is a precast wall different from a brick wall?',
+      a: 'The panels are cast at a yard and slid between posts on your plot, instead of building the wall brick by brick on site. Panels can often be lifted out and used again later. A brick wall suits short or unusual shapes, or a plastered finish.',
+      more: { label: 'Compare the two in full', path: '/products/precast-boundary-wall/' }
     },
     {
       q: 'Is a compound wall different from a boundary wall?',
@@ -70,7 +66,7 @@ const en = {
       q: 'Which places do you serve?',
       a: 'We are near Varanasi and work in Uttar Pradesh and nearby areas. Send us your village or district and we will tell you if we can deliver there.'
     }
-  ]
+  ] as { q: string; a: string; more?: { label: string; path: string } }[]
 };
 
 export type HomeContent = typeof en;
@@ -114,15 +110,6 @@ const hi: HomeContent = {
     { name: 'img12', alt: 'ईंट की नींव में खड़े प्रीकास्ट खंभे', caption: 'ईंट की नींव में लगे खंभे' },
     { name: 'img2', alt: 'लाल छत वाली प्रीकास्ट इमारत और पास में प्रीकास्ट दीवार', caption: 'लाल छत वाली प्रीकास्ट इमारत' }
   ],
-  compareHeading: 'प्रीकास्ट दीवार या ईंट की दीवार?',
-  comparePrecast: 'प्रीकास्ट दीवार',
-  compareBrick: 'ईंट की दीवार',
-  compare: [
-    ['कहाँ बनती है', 'पैनल यार्ड में बनकर आपके पास आते हैं', 'आपके प्लॉट पर एक-एक ईंट जोड़कर'],
-    ['प्लॉट पर काम', 'खंभे खड़े करना, फिर पैनल बैठाना', 'चिनाई, चाहें तो प्लास्टर, और तराई का समय'],
-    ['बाद में हटानी हो', 'पैनल अक्सर निकालकर दोबारा लग जाते हैं', 'तोड़नी पड़ती है'],
-    ['कब ठीक रहती है', 'लंबी, सीधी दीवार जो जल्दी खड़ी करनी हो', 'छोटी या टेढ़ी जगह, या जब प्लास्टर वाली दीवार चाहिए']
-  ],
   faqHeading: 'लोग यह पूछते हैं',
   faq: [
     {
@@ -132,6 +119,11 @@ const hi: HomeContent = {
     {
       q: 'क्या दीवार आप ही लगाते हैं?',
       a: 'हाँ। खंभे और पैनल हम पहुँचाते हैं और हमारी टीम दीवार खड़ी करती है।'
+    },
+    {
+      q: 'प्रीकास्ट दीवार ईंट की दीवार से कैसे अलग है?',
+      a: 'पैनल यार्ड में ढलकर आते हैं और आपके प्लॉट पर खंभों के बीच बैठा दिए जाते हैं, ईंट-ईंट जोड़कर दीवार नहीं उठानी पड़ती। पैनल अक्सर बाद में निकालकर दोबारा लग जाते हैं। छोटी या टेढ़ी जगह, या प्लास्टर वाली दीवार के लिए ईंट ठीक रहती है।',
+      more: { label: 'पूरी तुलना देखिए', path: '/products/precast-boundary-wall/' }
     },
     {
       q: 'कंपाउंड वॉल और बाउंड्री वॉल में क्या फ़र्क है?',

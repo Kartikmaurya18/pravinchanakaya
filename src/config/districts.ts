@@ -1,4 +1,5 @@
 // Districts in the calculator's list, grouped by state. [English, Hindi].
+// States in order of where most visitors come from: UP, Bihar, Jharkhand, MP.
 // Listing a district does not mean we deliver there: the price page says to ask first.
 type Name = readonly [string, string];
 
@@ -43,6 +44,18 @@ export const districts: readonly { state: Name; names: readonly Name[] }[] = [
     ]
   },
   {
+    state: ['Jharkhand', 'झारखंड'],
+    names: [
+      ['Bokaro', 'बोकारो'], ['Chatra', 'चतरा'], ['Deoghar', 'देवघर'], ['Dhanbad', 'धनबाद'],
+      ['Dumka', 'दुमका'], ['East Singhbhum', 'पूर्वी सिंहभूम'], ['Garhwa', 'गढ़वा'], ['Giridih', 'गिरिडीह'],
+      ['Godda', 'गोड्डा'], ['Gumla', 'गुमला'], ['Hazaribagh', 'हज़ारीबाग़'], ['Jamtara', 'जामताड़ा'],
+      ['Khunti', 'खूँटी'], ['Koderma', 'कोडरमा'], ['Latehar', 'लातेहार'], ['Lohardaga', 'लोहरदगा'],
+      ['Pakur', 'पाकुड़'], ['Palamu', 'पलामू'], ['Ramgarh', 'रामगढ़'], ['Ranchi', 'राँची'],
+      ['Sahebganj', 'साहेबगंज'], ['Seraikela Kharsawan', 'सरायकेला खरसावाँ'], ['Simdega', 'सिमडेगा'],
+      ['West Singhbhum', 'पश्चिमी सिंहभूम']
+    ]
+  },
+  {
     state: ['Madhya Pradesh', 'मध्य प्रदेश'],
     names: [
       ['Agar Malwa', 'आगर मालवा'], ['Alirajpur', 'अलीराजपुर'], ['Anuppur', 'अनूपपुर'], ['Ashoknagar', 'अशोकनगर'],
@@ -59,18 +72,6 @@ export const districts: readonly { state: Name; names: readonly Name[] }[] = [
       ['Seoni', 'सिवनी'], ['Shahdol', 'शहडोल'], ['Shajapur', 'शाजापुर'], ['Sheopur', 'श्योपुर'],
       ['Shivpuri', 'शिवपुरी'], ['Sidhi', 'सीधी'], ['Singrauli', 'सिंगरौली'], ['Tikamgarh', 'टीकमगढ़'],
       ['Ujjain', 'उज्जैन'], ['Umaria', 'उमरिया'], ['Vidisha', 'विदिशा']
-    ]
-  },
-  {
-    state: ['Jharkhand', 'झारखंड'],
-    names: [
-      ['Bokaro', 'बोकारो'], ['Chatra', 'चतरा'], ['Deoghar', 'देवघर'], ['Dhanbad', 'धनबाद'],
-      ['Dumka', 'दुमका'], ['East Singhbhum', 'पूर्वी सिंहभूम'], ['Garhwa', 'गढ़वा'], ['Giridih', 'गिरिडीह'],
-      ['Godda', 'गोड्डा'], ['Gumla', 'गुमला'], ['Hazaribagh', 'हज़ारीबाग़'], ['Jamtara', 'जामताड़ा'],
-      ['Khunti', 'खूँटी'], ['Koderma', 'कोडरमा'], ['Latehar', 'लातेहार'], ['Lohardaga', 'लोहरदगा'],
-      ['Pakur', 'पाकुड़'], ['Palamu', 'पलामू'], ['Ramgarh', 'रामगढ़'], ['Ranchi', 'राँची'],
-      ['Sahebganj', 'साहेबगंज'], ['Seraikela Kharsawan', 'सरायकेला खरसावाँ'], ['Simdega', 'सिमडेगा'],
-      ['West Singhbhum', 'पश्चिमी सिंहभूम']
     ]
   }
 ];

@@ -31,10 +31,10 @@ export const PHOTO_SIZES = {
   cardMain: '(min-width: 1366px) 633px, (min-width: 900px) 51vw, calc(100vw - 40px)',
   /** The two smaller product cards */
   cardSide: '(min-width: 1366px) 250px, (min-width: 900px) 20vw, (min-width: 768px) calc(100vw - 40px), 34vw',
-  /** The first, wide photo in a three-photo grid */
-  gridFirst: '(min-width: 1366px) 483px, (min-width: 768px) 38vw, calc(100vw - 40px)',
+  /** The first, wide photo in a three-photo grid. On phones the three are a row to swipe. */
+  gridFirst: '(min-width: 1366px) 483px, (min-width: 768px) 38vw, 80vw',
   /** The other photos in a three-photo grid */
-  gridOther: '(min-width: 1366px) 390px, (min-width: 768px) 30vw, 46vw',
+  gridOther: '(min-width: 1366px) 390px, (min-width: 768px) 30vw, 80vw',
   /** Product tiles on the About page: three across, or beside their text on phones */
   tile: '(min-width: 1366px) 390px, (min-width: 768px) 31vw, 38vw',
   /** Two photos side by side */

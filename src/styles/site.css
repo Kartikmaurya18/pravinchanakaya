@@ -1181,16 +1181,26 @@ address span {
     min-height: 48px;
   }
 
+  /* The steps say it all on a phone; the photo only adds scrolling */
   .work img {
-    aspect-ratio: 2 / 1;
+    display: none;
   }
 
   .work-text {
-    padding-block: 28px 36px;
+    padding-block: 32px 36px;
   }
 
   .steps {
-    gap: 16px;
+    gap: 14px;
+  }
+
+  .steps li {
+    padding-left: 46px;
+  }
+
+  .steps li::before {
+    top: -4px;
+    font-size: 44px;
   }
 
   .also {
@@ -1287,12 +1297,39 @@ address span {
     gap: 14px;
   }
 
-  .photos-home figure:first-child {
-    grid-column: 1 / -1;
+  /* The heading says it; the line under it only adds scrolling */
+  .photos-head .lead {
+    display: none;
   }
 
-  .photos-home figure:not(:first-child) img {
-    aspect-ratio: 1;
+  /* Emails are on the contact page; the phone numbers matter more here */
+  .footer-email {
+    display: none;
+  }
+
+  /* Three photos become one row to swipe, with the next photo peeking in */
+  .photos-home {
+    display: flex;
+    gap: 12px;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .photos-home::-webkit-scrollbar {
+    display: none;
+  }
+
+  .photos-home figure {
+    flex: 0 0 80%;
+    scroll-snap-align: start;
+  }
+
+  .photos-home img {
+    aspect-ratio: 4 / 3;
   }
 
   .site-footer nav ul {

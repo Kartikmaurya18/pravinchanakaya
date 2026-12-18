@@ -105,39 +105,23 @@ export function Home() {
 
       <PhotoGrid id="photos" heading={t.photosHeading} intro={t.photosIntro} photos={t.photos} />
 
-      <section className="section section-concrete">
-        <div className="wrap">
-          <h2>{t.compareHeading}</h2>
-          <table className="compare">
-            <thead>
-              <tr>
-                <td />
-                <th scope="col">{t.comparePrecast}</th>
-                <th scope="col">{t.compareBrick}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {t.compare.map(([label, precast, brick]) => (
-                <tr key={label}>
-                  <th scope="row">{label}</th>
-                  <td data-label={t.comparePrecast}>{precast}</td>
-                  <td data-label={t.compareBrick}>{brick}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
       <section className="section" data-track="faq">
         <div className="wrap block">
           <h2>{t.faqHeading}</h2>
           <div>
             {/* details keeps every answer in the HTML, collapsed by design only */}
-            {t.faq.map(({ q, a }) => (
+            {t.faq.map(({ q, a, more }) => (
               <details key={q} className="faq">
                 <summary>{q}</summary>
-                <p>{a}</p>
+                <p>
+                  {a}
+                  {more && (
+                    <>
+                      {' '}
+                      <a href={local(more.path)}>{more.label}</a>
+                    </>
+                  )}
+                </p>
               </details>
             ))}
           </div>

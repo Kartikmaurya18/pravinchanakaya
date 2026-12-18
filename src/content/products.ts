@@ -29,6 +29,15 @@ const en = {
       { icon: 'school', title: 'Around schools, godowns and other open ground' }
     ] as IconItem[],
     factory: ['For a factory or another large site, see the ', 'industrial wall page', '.'] as Linked,
+    compareHeading: 'Precast wall or brick wall?',
+    comparePrecast: 'Precast wall',
+    compareBrick: 'Brick wall',
+    compare: [
+      ['Where it is made', 'Panels are cast at a yard and brought to you', 'Built on your plot, brick by brick'],
+      ['Work on your plot', 'Set the posts, then slide in the panels', 'Masonry, then plaster if you want it, with time to cure'],
+      ['Taking it down later', 'Panels can often be lifted out and used again', 'It has to be broken'],
+      ['When it suits', 'Long, straight runs that must go up quickly', 'Short or unusual shapes, or when you want a plastered finish']
+    ],
     photosHeading: 'Photos',
     photos: [
       { name: 'img8', alt: 'Precast wall panels with a wave-shaped top', caption: 'Panels with a wave-shaped top' },
@@ -135,6 +144,15 @@ const hi: typeof en = {
       { icon: 'school', title: 'स्कूल, गोदाम और दूसरी खुली ज़मीन के चारों ओर' }
     ],
     factory: ['फैक्ट्री या किसी बड़ी जगह के लिए ', 'फैक्ट्री वॉल का पेज', ' देखिए।'],
+    compareHeading: 'प्रीकास्ट दीवार या ईंट की दीवार?',
+    comparePrecast: 'प्रीकास्ट दीवार',
+    compareBrick: 'ईंट की दीवार',
+    compare: [
+      ['कहाँ बनती है', 'पैनल यार्ड में बनकर आपके पास आते हैं', 'आपके प्लॉट पर एक-एक ईंट जोड़कर'],
+      ['प्लॉट पर काम', 'खंभे खड़े करना, फिर पैनल बैठाना', 'चिनाई, चाहें तो प्लास्टर, और तराई का समय'],
+      ['बाद में हटानी हो', 'पैनल अक्सर निकालकर दोबारा लग जाते हैं', 'तोड़नी पड़ती है'],
+      ['कब ठीक रहती है', 'लंबी, सीधी दीवार जो जल्दी खड़ी करनी हो', 'छोटी या टेढ़ी जगह, या जब प्लास्टर वाली दीवार चाहिए']
+    ],
     photosHeading: 'फोटो',
     photos: [
       { name: 'img8', alt: 'लहरदार ऊपरी किनारे वाले प्रीकास्ट पैनल', caption: 'लहरदार किनारे वाले पैनल' },

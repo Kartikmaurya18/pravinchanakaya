@@ -47,7 +47,7 @@ export function Footer() {
               </li>
             ))}
             {EMAILS.map((email) => (
-              <li key={email}>
+              <li key={email} className="footer-email">
                 <a href={`mailto:${email}`}>{email}</a>
               </li>
             ))}
