@@ -1,8 +1,9 @@
 import React from 'react';
-import { Block } from '../components/Block';
+import { CircleCheck } from 'lucide-react';
 import { CallToAction } from '../components/ContactButtons';
 import { PlotDrawing } from '../components/Drawings';
 import { DaamCalculator } from '../components/DaamCalculator';
+import { IconCards, SectionHead } from '../components/IconCards';
 import { formatRupees, WALL_RATE } from '../config/prices';
 import { price } from '../content/price';
 import { useLang } from '../i18n';
@@ -54,23 +55,22 @@ export function Price() {
       </section>
       <section className="section">
         <div className="wrap">
-          <h2>{t.changesHeading}</h2>
-          <dl className="reasons">
-            {t.changes.map(({ title, text }) => (
-              <div key={title}>
-                <dt>{title}</dt>
-                <dd>{text}</dd>
-              </div>
-            ))}
-          </dl>
-          <Block heading={t.checkHeading}>
-            <p>{t.checkText}</p>
-            <ul className="ticks">
+          <SectionHead heading={t.changesHeading} />
+          <IconCards items={t.changes} columns={3} />
+          <div className="check-card">
+            <div>
+              <h2>{t.checkHeading}</h2>
+              <p>{t.checkText}</p>
+            </div>
+            <ul className="chips">
               {t.check.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item}>
+                  <CircleCheck aria-hidden="true" />
+                  {item}
+                </li>
               ))}
             </ul>
-          </Block>
+          </div>
         </div>
       </section>
       <CallToAction />

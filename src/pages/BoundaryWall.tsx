@@ -1,13 +1,16 @@
 import React from 'react';
-import { Block } from '../components/Block';
 import { DaamCalculator } from '../components/DaamCalculator';
+import { IconCards, IconSteps, SectionHead } from '../components/IconCards';
 import { PhotoGrid } from '../components/PhotoGrid';
 import { ProductPage } from '../components/ProductPage';
+import { SendList } from '../components/SendList';
+import { products } from '../config/prices';
 import { productText } from '../content/products';
 import { useLang, useLocalPath } from '../i18n';
 
 export function BoundaryWall() {
-  const t = productText[useLang()].boundaryWall;
+  const lang = useLang();
+  const t = productText[lang].boundaryWall;
   const local = useLocalPath();
   const [factoryBefore, factoryLink, factoryAfter] = t.factory;
   const [lengthBefore, lengthLink, lengthAfter] = t.length;
@@ -22,42 +25,38 @@ export function BoundaryWall() {
     >
       <section className="section">
         <div className="wrap">
-          <Block heading={t.howHeading}>
-            <p className="lead">{t.howLead}</p>
-            <p>{t.howText}</p>
-          </Block>
-          <Block heading={t.whereHeading}>
-            <ul className="ticks">
-              {t.where.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <p>
-              {factoryBefore}
-              <a href={local('/products/industrial-wall/')}>{factoryLink}</a>
-              {factoryAfter}
-            </p>
-          </Block>
+          <SectionHead heading={t.howHeading} intro={t.howLead} />
+          <IconSteps items={t.howSteps} />
+          <p className="section-note">{t.howText}</p>
+        </div>
+      </section>
+      <section className="section section-concrete">
+        <div className="wrap">
+          <SectionHead heading={t.whereHeading} />
+          <IconCards items={t.where} columns={4} />
+          <p className="section-note">
+            {factoryBefore}
+            <a href={local('/products/industrial-wall/')}>{factoryLink}</a>
+            {factoryAfter}
+          </p>
         </div>
       </section>
       <PhotoGrid heading={t.photosHeading} photos={t.photos} brick />
-      <section className="section">
+      <section className="section section-concrete">
         <div className="wrap">
-          <Block heading={t.needHeading}>
-            <ul className="ticks">
-              {t.need.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <p>
+          <SendList heading={t.needHeading} items={t.need} product={products['boundary-wall'].name[lang]}>
+            <p className="send-note">
               {lengthBefore}
               <a href={local('/boundary-wall-price/')}>{lengthLink}</a>
               {lengthAfter}
             </p>
-          </Block>
-          <Block heading={t.beforeHeading}>
-            <p>{t.before}</p>
-          </Block>
+          </SendList>
+        </div>
+      </section>
+      <section className="section">
+        <div className="wrap">
+          <SectionHead heading={t.beforeHeading} />
+          <IconCards items={t.before} columns={3} />
         </div>
       </section>
     </ProductPage>

@@ -32,6 +32,10 @@ const en = {
   askAbout: (product: string) => `Hi, I want a price for: ${product}`,
   morePhotos: 'Ask for more photos on WhatsApp',
   morePhotosMessage: 'Hi, please send me photos of your boundary walls.',
+  sendList: {
+    hint: 'Send these in one WhatsApp message, and we will reply with a price.',
+    button: 'Send on WhatsApp'
+  },
   form: {
     name: 'Your name',
     phone: 'Phone number',
@@ -116,6 +120,10 @@ const hi: Strings = {
   askAbout: (product: string) => `नमस्ते, मुझे इसका रेट चाहिए: ${product}`,
   morePhotos: 'WhatsApp पर और फोटो मँगाइए',
   morePhotosMessage: 'नमस्ते, मुझे आपकी बाउंड्री वॉल की फोटो भेजिए।',
+  sendList: {
+    hint: 'ये बातें एक ही WhatsApp मैसेज में भेज दीजिए, हम आपको रेट बता देंगे।',
+    button: 'WhatsApp पर भेजिए'
+  },
   form: {
     name: 'आपका नाम',
     phone: 'फ़ोन नंबर',

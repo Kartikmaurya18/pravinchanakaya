@@ -1,5 +1,5 @@
 import React from 'react';
-import { Block } from '../components/Block';
+import { IconCards, SectionHead } from '../components/IconCards';
 import { PhotoGrid } from '../components/PhotoGrid';
 import { ProductPage } from '../components/ProductPage';
 import { productText } from '../content/products';
@@ -16,22 +16,15 @@ export function PrecastRoom() {
     >
       <section className="section">
         <div className="wrap">
-          <Block heading={t.useHeading}>
-            <ul className="ticks">
-              {t.use.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </Block>
-          <Block heading={t.priceHeading}>
-            <p>{t.priceIntro}</p>
-            <ul className="ticks">
-              {t.price.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <p>{t.priceAfter}</p>
-          </Block>
+          <SectionHead heading={t.useHeading} />
+          <IconCards items={t.use} columns={4} />
+        </div>
+      </section>
+      <section className="section section-concrete">
+        <div className="wrap">
+          <SectionHead heading={t.priceHeading} intro={t.priceIntro} />
+          <IconCards items={t.price} columns={3} />
+          <p className="section-note">{t.priceAfter}</p>
         </div>
       </section>
       <PhotoGrid heading={t.photosHeading} photos={t.photos} brick />

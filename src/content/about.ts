@@ -1,7 +1,8 @@
 // About page text.
+import type { IconItem } from '../components/IconCards';
 import type { ProductKey } from '../config/prices';
 
-type Icon = 'cast' | 'deliver' | 'fit' | 'see' | 'measure' | 'visit' | 'paper';
+type Step = IconItem & { text: string };
 
 const en = {
   heading: 'About Chanakya Cement Products',
@@ -13,7 +14,7 @@ const en = {
     { icon: 'cast', title: 'We cast', text: 'Posts and panels are made at our yard, not on your plot.' },
     { icon: 'deliver', title: 'We deliver', text: 'They reach your plot by truck, ready to fit.' },
     { icon: 'fit', title: 'We fit', text: 'The posts stand in a footing, and the panels slide in between them.' }
-  ] as { icon: Icon; title: string; text: string }[],
+  ] as Step[],
   makeHeading: 'What we make',
   make: [
     { key: 'boundary-wall', photo: 'img3', text: 'For plots, houses and farms', alt: 'Precast boundary wall beside a field' },
@@ -28,7 +29,7 @@ const en = {
     { icon: 'measure', title: 'Check thickness and steel', text: 'Ask how thick the panels are, and what steel is inside them.' },
     { icon: 'visit', title: 'Look at a finished wall', text: 'Ask where you can see a wall that is already standing near you.' },
     { icon: 'paper', title: 'Get the price in writing', text: 'Check whether transport, fitting and GST are included in it.' }
-  ] as { icon: Icon; title: string; text: string }[],
+  ] as Step[],
   visitHeading: 'Before you visit',
   visitText: 'Please call before you come to the yard.',
   address: 'Address',

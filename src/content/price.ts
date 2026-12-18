@@ -1,4 +1,5 @@
 // Text of the boundary wall price page. The rate itself is in config/prices.ts.
+import type { IconItem } from '../components/IconCards';
 const en = {
   heading: 'Boundary wall price: ₹120 per sq ft, and what adds to it',
   intro:
@@ -20,12 +21,12 @@ const en = {
   ],
   changesHeading: 'What adds to the price',
   changes: [
-    { title: 'Height', text: 'The rate is the same from 5 to 8 ft. A taller wall simply has more square feet.' },
-    { title: 'Distance', text: 'Concrete is heavy. Freight is charged on top of the rate, and grows with distance.' },
-    { title: 'Ground', text: 'Soft soil, or land that fills with water, needs a better footing.' },
-    { title: 'Length', text: 'A full truckload costs less per square foot to bring than a small one.' },
-    { title: 'Gate', text: 'The gate is priced separately from the wall.' }
-  ],
+    { icon: 'measure', title: 'Height', text: 'The rate is the same from 5 to 8 ft. A taller wall simply has more square feet.' },
+    { icon: 'distance', title: 'Distance', text: 'Concrete is heavy. Freight is charged on top of the rate, and grows with distance.' },
+    { icon: 'water', title: 'Ground', text: 'Soft soil, or land that fills with water, needs a better footing.' },
+    { icon: 'length', title: 'Length', text: 'A full truckload costs less per square foot to bring than a small one.' },
+    { icon: 'doors', title: 'Gate', text: 'The gate is priced separately from the wall.' }
+  ] as (IconItem & { text: string })[],
   checkHeading: 'Before you compare two prices',
   checkText: 'A low rate may leave something out. Ask each seller whether the price includes:',
   check: ['Posts as well as panels', 'Footing', 'Transport and unloading', 'Fitting', 'GST']
@@ -55,11 +56,11 @@ const hi: PriceContent = {
   ],
   changesHeading: 'दाम में क्या अलग जुड़ता है',
   changes: [
-    { title: 'ऊँचाई', text: '5 से 8 फीट तक रेट एक ही है। ऊँची दीवार में बस वर्ग फीट ज़्यादा होते हैं।' },
-    { title: 'दूरी', text: 'कंक्रीट भारी होता है। भाड़ा रेट के ऊपर लगता है और दूरी के साथ बढ़ता है।' },
-    { title: 'ज़मीन', text: 'नरम मिट्टी या पानी भरने वाली ज़मीन में नींव बेहतर चाहिए।' },
-    { title: 'लंबाई', text: 'पूरी गाड़ी भरकर सामान जाए तो हर वर्ग फीट का भाड़ा कम पड़ता है।' },
-    { title: 'गेट', text: 'गेट का दाम दीवार से अलग है।' }
+    { icon: 'measure', title: 'ऊँचाई', text: '5 से 8 फीट तक रेट एक ही है। ऊँची दीवार में बस वर्ग फीट ज़्यादा होते हैं।' },
+    { icon: 'distance', title: 'दूरी', text: 'कंक्रीट भारी होता है। भाड़ा रेट के ऊपर लगता है और दूरी के साथ बढ़ता है।' },
+    { icon: 'water', title: 'ज़मीन', text: 'नरम मिट्टी या पानी भरने वाली ज़मीन में नींव बेहतर चाहिए।' },
+    { icon: 'length', title: 'लंबाई', text: 'पूरी गाड़ी भरकर सामान जाए तो हर वर्ग फीट का भाड़ा कम पड़ता है।' },
+    { icon: 'doors', title: 'गेट', text: 'गेट का दाम दीवार से अलग है।' }
   ],
   checkHeading: 'दो रेट मिलाने से पहले',
   checkText: 'कम रेट में कुछ छूटा हो सकता है। हर दुकानदार से पूछिए कि रेट में क्या-क्या शामिल है:',

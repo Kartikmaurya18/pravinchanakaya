@@ -1,11 +1,14 @@
 import React from 'react';
-import { Block } from '../components/Block';
+import { IconCards, IconSteps, SectionHead } from '../components/IconCards';
 import { ProductPage } from '../components/ProductPage';
+import { SendList } from '../components/SendList';
+import { products } from '../config/prices';
 import { productText } from '../content/products';
 import { useLang } from '../i18n';
 
 export function IndustrialWall() {
-  const t = productText[useLang()].industrialWall;
+  const lang = useLang();
+  const t = productText[lang].industrialWall;
   return (
     <ProductPage
       product="industrial-wall"
@@ -15,24 +18,19 @@ export function IndustrialWall() {
     >
       <section className="section">
         <div className="wrap">
-          <Block heading={t.whyHeading}>
-            <p className="lead">{t.why}</p>
-          </Block>
-          <Block heading={t.sendHeading}>
-            <ul className="ticks">
-              {t.send.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </Block>
-          <Block heading={t.askHeading}>
-            <p>{t.askIntro}</p>
-            <ul className="ticks">
-              {t.ask.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </Block>
+          <SectionHead heading={t.whyHeading} intro={t.why} />
+          <IconSteps items={t.whySteps} />
+        </div>
+      </section>
+      <section className="section section-concrete">
+        <div className="wrap">
+          <SendList heading={t.sendHeading} items={t.send} product={products['industrial-wall'].name[lang]} />
+        </div>
+      </section>
+      <section className="section">
+        <div className="wrap">
+          <SectionHead heading={t.askHeading} intro={t.askIntro} />
+          <IconCards items={t.ask} columns={2} />
         </div>
       </section>
     </ProductPage>

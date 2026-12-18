@@ -1,0 +1,58 @@
+// Icons that page text can name, so the text files in src/content/ stay free of components.
+import {
+  BedDouble,
+  Briefcase,
+  Columns3,
+  DoorOpen,
+  Droplets,
+  Eye,
+  Factory,
+  Fence,
+  FileText,
+  Handshake,
+  House,
+  LandPlot,
+  Layers,
+  MapPin,
+  Package,
+  Receipt,
+  Route,
+  Ruler,
+  School,
+  ShieldCheck,
+  Shovel,
+  Sprout,
+  Truck,
+  Wrench,
+  Zap
+} from 'lucide-react';
+
+export const ICONS = {
+  cast: Factory,
+  deliver: Truck,
+  fit: Wrench,
+  see: Eye,
+  measure: Ruler,
+  visit: MapPin,
+  paper: FileText,
+  footing: Shovel,
+  posts: Columns3,
+  panels: Layers,
+  plot: LandPlot,
+  house: House,
+  farm: Sprout,
+  school: School,
+  neighbours: Handshake,
+  water: Droplets,
+  guard: ShieldCheck,
+  store: Package,
+  office: Briefcase,
+  workers: BedDouble,
+  doors: DoorOpen,
+  services: Zap,
+  distance: Route,
+  length: Fence,
+  bill: Receipt
+};
+
+export type IconName = keyof typeof ICONS;

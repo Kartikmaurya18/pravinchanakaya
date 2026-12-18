@@ -1,6 +1,7 @@
 import React from 'react';
-import { ArrowRight, Eye, Factory, FileText, MapPin, Ruler, Truck, Wrench } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { CallToAction, ContactButtons } from '../components/ContactButtons';
+import { IconCards, IconSteps, SectionHead } from '../components/IconCards';
 import { Photo } from '../components/Photo';
 import { PageHero } from '../components/ProductPage';
 import { ADDRESS_LINES, HOURS_LINES } from '../config/business';
@@ -10,8 +11,6 @@ import { products } from '../config/prices';
 import { productPages } from '../config/productPages';
 import { about } from '../content/about';
 import { useLang, useLocalPath } from '../i18n';
-
-const ICONS = { cast: Factory, deliver: Truck, fit: Wrench, see: Eye, measure: Ruler, visit: MapPin, paper: FileText };
 
 export function About() {
   const lang = useLang();
@@ -26,24 +25,8 @@ export function About() {
 
       <section className="section">
         <div className="wrap">
-          <div className="section-head">
-            <h2>{t.whatHeading}</h2>
-            <p className="lead">{t.whatIntro}</p>
-          </div>
-          <ol className="process">
-            {t.work.map(({ icon, title, text }) => {
-              const Icon = ICONS[icon];
-              return (
-                <li key={title}>
-                  <span className="icon-badge" aria-hidden="true">
-                    <Icon />
-                  </span>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </li>
-              );
-            })}
-          </ol>
+          <SectionHead heading={t.whatHeading} intro={t.whatIntro} />
+          <IconSteps items={t.work} />
         </div>
       </section>
 
@@ -76,26 +59,8 @@ export function About() {
 
       <section className="section">
         <div className="wrap">
-          <div className="section-head">
-            <h2>{t.checkHeading}</h2>
-            <p className="lead">{t.checkIntro}</p>
-          </div>
-          <ol className="checks">
-            {t.checks.map(({ icon, title, text }) => {
-              const Icon = ICONS[icon];
-              return (
-                <li key={title}>
-                  <span className="icon-badge" aria-hidden="true">
-                    <Icon />
-                  </span>
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
+          <SectionHead heading={t.checkHeading} intro={t.checkIntro} />
+          <IconCards items={t.checks} columns={2} />
 
           <div className="visit">
             <div className="visit-intro">
