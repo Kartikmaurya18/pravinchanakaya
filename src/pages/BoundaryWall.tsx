@@ -3,8 +3,7 @@ import { Block } from '../components/Block';
 import { DaamCalculator } from '../components/DaamCalculator';
 import { Photo } from '../components/Photo';
 import { ProductPage } from '../components/ProductPage';
-
-const THIRD = '(min-width: 768px) 560px, 100vw';
+import { PHOTO_SIZES } from '../config/photos';
 
 export function BoundaryWall() {
   return (
@@ -45,15 +44,15 @@ export function BoundaryWall() {
           <h2>Photos</h2>
           <div className="photos photos-home">
             <figure>
-              <Photo name="img8" alt="Precast wall panels with a wave-shaped top" sizes={THIRD} />
+              <Photo name="img8" alt="Precast wall panels with a wave-shaped top" sizes={PHOTO_SIZES.gridFirst} />
               <figcaption>Panels with a wave-shaped top</figcaption>
             </figure>
             <figure>
-              <Photo name="img12" alt="Precast posts standing in a brick footing" sizes={THIRD} />
+              <Photo name="img12" alt="Precast posts standing in a brick footing" sizes={PHOTO_SIZES.gridOther} />
               <figcaption>Posts set in a brick footing</figcaption>
             </figure>
             <figure>
-              <Photo name="img4" alt="Precast boundary wall turning a corner" sizes={THIRD} />
+              <Photo name="img4" alt="Precast boundary wall turning a corner" sizes={PHOTO_SIZES.gridOther} />
               <figcaption>Wall turning a corner</figcaption>
             </figure>
           </div>

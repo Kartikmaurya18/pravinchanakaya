@@ -2,8 +2,7 @@ import React from 'react';
 import { Block } from '../components/Block';
 import { Photo } from '../components/Photo';
 import { ProductPage } from '../components/ProductPage';
-
-const HALF = '(min-width: 768px) 600px, 50vw';
+import { PHOTO_SIZES } from '../config/photos';
 
 export function PrecastRoom() {
   return (
@@ -41,11 +40,11 @@ export function PrecastRoom() {
           <h2>Photos</h2>
           <div className="photos photos-2">
             <figure>
-              <Photo name="img2" alt="Precast building with a red roof and a precast wall beside it" sizes={HALF} />
+              <Photo name="img2" alt="Precast building with a red roof and a precast wall beside it" sizes={PHOTO_SIZES.half} />
               <figcaption>Precast building with a red roof</figcaption>
             </figure>
             <figure>
-              <Photo name="img1" alt="Small precast room with a blue roof, a door and a window" sizes={HALF} />
+              <Photo name="img1" alt="Small precast room with a blue roof, a door and a window" sizes={PHOTO_SIZES.half} />
               <figcaption>Small room with a blue roof</figcaption>
             </figure>
           </div>

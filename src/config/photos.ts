@@ -20,3 +20,21 @@ export const photo = (name: string) => {
     srcSet: sizes.map((file) => `${file.url} ${file.width}w`).join(', ')
   };
 };
+
+/**
+ * How wide each photo is drawn, for the sizes attribute, so a phone loads the
+ * 400 px file for a small picture instead of the 1200 px one. Measured from the
+ * layout in site.css: change these if the grid or card layout changes.
+ */
+export const PHOTO_SIZES = {
+  /** The large product card on the homepage */
+  cardMain: '(min-width: 1366px) 633px, (min-width: 900px) 51vw, calc(100vw - 40px)',
+  /** The two smaller product cards */
+  cardSide: '(min-width: 1366px) 250px, (min-width: 900px) 20vw, (min-width: 768px) calc(100vw - 40px), 34vw',
+  /** The first, wide photo in a three-photo grid */
+  gridFirst: '(min-width: 1366px) 483px, (min-width: 768px) 38vw, calc(100vw - 40px)',
+  /** The other photos in a three-photo grid */
+  gridOther: '(min-width: 1366px) 390px, (min-width: 768px) 30vw, 46vw',
+  /** Two photos side by side */
+  half: '(min-width: 1366px) 592px, 46vw'
+};

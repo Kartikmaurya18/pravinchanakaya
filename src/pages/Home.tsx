@@ -5,6 +5,7 @@ import { Photo } from '../components/Photo';
 import { DaamCalculator } from '../components/DaamCalculator';
 import { whatsappUrl } from '../config/contact';
 import { formatRupees, products, PricedProduct, ProductKey } from '../config/prices';
+import { PHOTO_SIZES } from '../config/photos';
 import { productPages } from '../config/productPages';
 import { home } from '../content/home';
 import { useLang, useStrings } from '../i18n';
@@ -40,7 +41,7 @@ export function Home() {
         <div className="wrap">
           <h2>{t.productsHeading}</h2>
           <div className="cards">
-            {keys.map((key) => {
+            {keys.map((key, index) => {
               const href = productPages[key];
               const card = t.products[key];
               const photoName = cardPhotos[key];
@@ -48,7 +49,7 @@ export function Home() {
               if (!href || !card || !photoName) return null;
               return (
                 <article key={key} className="card">
-                  <Photo name={photoName} alt={card.alt} sizes="(min-width: 900px) 700px, 100vw" />
+                  <Photo name={photoName} alt={card.alt} sizes={index === 0 ? PHOTO_SIZES.cardMain : PHOTO_SIZES.cardSide} />
                   <div className="card-body">
                     <h3>
                       <a href={href}>{item.name[lang]}</a>
@@ -104,9 +105,9 @@ export function Home() {
         <div className="wrap">
           <h2>{t.photosHeading}</h2>
           <div className="photos photos-home">
-            {t.photos.map((item) => (
+            {t.photos.map((item, index) => (
               <figure key={item.name}>
-                <Photo name={item.name} alt={item.alt} sizes="(min-width: 768px) 560px, 100vw" />
+                <Photo name={item.name} alt={item.alt} sizes={index === 0 ? PHOTO_SIZES.gridFirst : PHOTO_SIZES.gridOther} />
                 <figcaption>{item.caption}</figcaption>
               </figure>
             ))}
