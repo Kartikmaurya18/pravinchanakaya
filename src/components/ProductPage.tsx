@@ -27,10 +27,12 @@ export function PageHero({ heading, intro, photo, children }: PageHeroProps) {
 
 interface ProductPageProps extends PageHeroProps {
   product: ProductKey;
+  /** Replaces the general calculator, as on the boundary wall page. */
+  calculator?: React.ReactNode;
 }
 
 /** Shared frame for product pages. The page itself supplies the sections in the middle. */
-export function ProductPage({ product, children, ...hero }: ProductPageProps) {
+export function ProductPage({ product, children, calculator, ...hero }: ProductPageProps) {
   const name = products[product].name.en;
   return (
     <>
@@ -38,7 +40,7 @@ export function ProductPage({ product, children, ...hero }: ProductPageProps) {
         <ContactButtons product={name} />
       </PageHero>
       {children}
-      <QuoteCalculator initialProduct={product} />
+      {calculator ?? <QuoteCalculator initialProduct={product} />}
       <CallToAction product={name} />
     </>
   );

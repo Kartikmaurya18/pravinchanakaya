@@ -5,7 +5,7 @@ To restore a removed item, send the fact and the document that supports it.
 
 ## Before launch
 
-- [ ] Have a native speaker read the Hindi pages: `/hi/` and `/hi/boundary-wall-price/`. The text is in `src/content/`, under "HINDI COPY".
+- [ ] Have a native speaker read the Hindi pages: `/hi/` and `/hi/boundary-wall-price/`. The text is in `src/content/`, under "HINDI COPY", including the price calculator in `src/content/daam.ts` and the district names in `src/config/districts.ts`.
 - [ ] Read the privacy page, `/privacy/`, and confirm it matches how you handle enquiries.
 - [ ] Confirm the address and hours in section 4.
 - [ ] Send one test enquiry and check that the email arrives.
@@ -29,18 +29,23 @@ To restore a removed item, send the fact and the document that supports it.
 
 ## 1. Prices
 
-Every product now shows "Ask for price". Prices go in one file, `src/config/prices.ts`.
+Confirmed on 18 December 2026: **boundary wall, ₹120 per sq ft, for every height from 5 to 8 ft.** It is live on the product card, the price page, the price calculator and the data Google reads. The other products still show "Ask for price". Prices go in one file, `src/config/prices.ts`.
 
 | Product | Old card | Old calculator | Confirmed price |
 | --- | --- | --- | --- |
-| RCC Precast Boundary Wall | ₹120 per sq ft | ₹120 per sq ft | |
+| RCC Precast Boundary Wall | ₹120 per sq ft | ₹120 per sq ft | ₹120 per sq ft, 5 to 8 ft |
 | RCC Compound Wall (now part of the boundary wall page) | ₹120 per sq ft | ₹150 per sq ft | |
 | Precast Room Units | ₹120 per unit | ₹25,000 per unit | |
 | Folding Compound Wall | ₹120 per sq ft | ₹180 per sq ft | |
 | Decorative Wall Panels | ₹120 per sq ft | ₹200 per sq ft | |
 | Security Wall Systems (now "Industrial and security wall") | ₹120 per sq ft | ₹220 per sq ft | |
 
-- [ ] The price of each product, by height, and what it includes: posts, footing, delivery, fitting, GST
+- [ ] What the ₹120 includes: posts, footing, fitting, GST. The site says only that freight, the gate and weak ground are extra.
+- [ ] Is the industrial and security wall also ₹120? The calculator's Godown and School examples use the boundary wall rate.
+- [ ] Do you make 4 ft walls, or walls above 8 ft? The calculator offers 5 to 8 ft only.
+- [ ] Gate prices, if you want them in the calculator.
+- [ ] The yard's exact location (see section 4). With it, the calculator can show the distance to each district and warn when it is over 200 km.
+- [ ] The price of each other product, and what it includes
 - [ ] Delivery charges. The calculator used ₹0 Varanasi, ₹500 Mirzapur, ₹800 Allahabad, ₹1,200 Gorakhpur, ₹1,500 Lucknow and ₹2,000 elsewhere. Removed.
 - [ ] Installation charge (was 15%) and urgent delivery charge (was 10%). Removed.
 

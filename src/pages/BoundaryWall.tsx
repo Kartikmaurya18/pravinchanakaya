@@ -1,5 +1,6 @@
 import React from 'react';
 import { Block } from '../components/Block';
+import { DaamCalculator } from '../components/DaamCalculator';
 import { Photo } from '../components/Photo';
 import { ProductPage } from '../components/ProductPage';
 
@@ -9,6 +10,7 @@ export function BoundaryWall() {
   return (
     <ProductPage
       product="boundary-wall"
+      calculator={<DaamCalculator />}
       heading="Precast RCC boundary wall"
       intro="Concrete posts and panels, made at our yard near Varanasi and fitted on your plot. Some people call it a compound wall or a readymade boundary wall. It is the same wall."
       photo={{ name: 'img3', alt: 'Precast boundary wall running along a green field' }}

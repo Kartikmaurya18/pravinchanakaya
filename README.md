@@ -23,6 +23,7 @@ npm run preview    # look at the built site
 | Any other page | `src/pages/` |
 | Page titles and descriptions | `src/routes.ts` |
 | Colours and layout | `src/styles/site.css` |
+| Price calculator (the दाम section) | `src/components/DaamCalculator.tsx`, text in `src/content/daam.ts`, districts in `src/config/districts.ts`. The rate comes from `src/config/prices.ts` |
 
 When you edit a page, also change its `updated` date in `src/routes.ts`. The sitemap uses it.
 
@@ -49,7 +50,7 @@ Set these in Vercel under Project Settings > Environment Variables. Both are opt
 | `VITE_GA_ID` | Turns on Google Analytics 4 |
 | `VITE_ENQUIRY_SHEET_URL` | Saves enquiries in a Google Sheet. See `docs/enquiry-sheet/README.md` |
 
-Analytics events: `whatsapp_click`, `call_click`, `price_calculated`, `quote_request`.
+Analytics events: `whatsapp_click`, `call_click`, `price_calculated`, `quote_request`. None of them carries a name, phone number, size or price.
 
 ## Contact form email
 

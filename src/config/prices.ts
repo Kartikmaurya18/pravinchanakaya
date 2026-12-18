@@ -10,7 +10,8 @@ export const products = {
   'boundary-wall': {
     name: { en: 'Precast RCC boundary wall', hi: 'प्रीकास्ट आरसीसी बाउंड्री वॉल' },
     unit: 'sq ft',
-    price: null
+    // Confirmed by the owner on 18 December 2026, for every height from 5 to 8 ft
+    price: 120
   },
   'industrial-wall': {
     name: { en: 'Industrial and security wall', hi: 'फैक्ट्री और सुरक्षा वॉल' },
@@ -35,5 +36,8 @@ export const products = {
 } satisfies Record<string, PricedProduct>;
 
 export type ProductKey = keyof typeof products;
+
+/** Rupees per square foot of boundary wall. The दाम calculator, the price page and the Google data all read it. */
+export const WALL_RATE: number = products['boundary-wall'].price;
 
 export const formatRupees = (amount: number) => `₹${amount.toLocaleString('en-IN')}`;

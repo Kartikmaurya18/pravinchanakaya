@@ -2,7 +2,8 @@ import React from 'react';
 import { Block } from '../components/Block';
 import { CallToAction } from '../components/ContactButtons';
 import { PlotDrawing } from '../components/Drawings';
-import { QuoteCalculator } from '../components/QuoteCalculator';
+import { DaamCalculator } from '../components/DaamCalculator';
+import { formatRupees, WALL_RATE } from '../config/prices';
 import { price } from '../content/price';
 import { useLang } from '../i18n';
 
@@ -16,7 +17,7 @@ export function Price() {
           <p className="lead">{t.intro}</p>
         </div>
       </section>
-      <QuoteCalculator raised />
+      <DaamCalculator raised />
       <section className="section">
         <div className="wrap">
           <h2>{t.areaHeading}</h2>
@@ -28,7 +29,11 @@ export function Price() {
                 <span className="heights-wall">
                   <b>{height}</b>
                 </span>
-                <span className="heights-area">{area}</span>
+                <span className="heights-area">
+                  {area}
+                  <br />
+                  {formatRupees(parseInt(area.replace(/,/g, ''), 10) * WALL_RATE)}
+                </span>
               </li>
             ))}
           </ul>

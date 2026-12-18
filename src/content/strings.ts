@@ -15,6 +15,7 @@ const en = {
   menu: 'Menu',
   breadcrumb: 'Breadcrumb',
   ft: 'ft',
+  units: { 'sq ft': 'sq ft', unit: 'unit' },
   gate: 'Gate',
   call: 'Call',
   whatsapp: 'WhatsApp',
@@ -50,7 +51,6 @@ const en = {
     wallSize: (h: string, l: string, area: string) => `${h} ft high x ${l} ft long = ${area} sq ft`,
     rooms: (n: number) => (n === 1 ? '1 room' : `${n} rooms`),
     askForPrice: 'Ask for price',
-    estimateNote: 'Estimate for the product only. Delivery and fitting are quoted separately.',
     messageTitle: 'Quote request',
     messageLabels: {
       product: 'Product',
@@ -83,6 +83,7 @@ const hi: Strings = {
   menu: 'मेन्यू',
   breadcrumb: 'आप यहाँ हैं',
   ft: 'फीट',
+  units: { 'sq ft': 'वर्ग फीट', unit: 'यूनिट' },
   gate: 'गेट',
   call: 'कॉल करें',
   whatsapp: 'WhatsApp',
@@ -118,7 +119,6 @@ const hi: Strings = {
     wallSize: (h: string, l: string, area: string) => `${h} फीट ऊँची x ${l} फीट लंबी = ${area} वर्ग फीट`,
     rooms: (n: number) => (n === 1 ? '1 कमरा' : `${n} कमरे`),
     askForPrice: 'रेट पूछिए',
-    estimateNote: 'यह सिर्फ़ सामान का अंदाज़ा है। गाड़ी और लगाने का खर्च अलग है।',
     messageTitle: 'रेट चाहिए',
     messageLabels: {
       product: 'प्रोडक्ट',

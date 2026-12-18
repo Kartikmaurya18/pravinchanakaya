@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { CallToAction, ContactButtons } from '../components/ContactButtons';
 import { Photo } from '../components/Photo';
-import { QuoteCalculator } from '../components/QuoteCalculator';
+import { DaamCalculator } from '../components/DaamCalculator';
 import { whatsappUrl } from '../config/contact';
 import { formatRupees, products, PricedProduct, ProductKey } from '../config/prices';
 import { productPages } from '../config/productPages';
@@ -34,7 +34,7 @@ export function Home() {
         <Photo name="hero" alt={t.heroAlt} sizes="100vw" eager />
       </section>
 
-      <QuoteCalculator raised />
+      <DaamCalculator compact raised />
 
       <section className="section" id="products" data-track="products">
         <div className="wrap">
@@ -55,7 +55,7 @@ export function Home() {
                     </h3>
                     <p>{card.text}</p>
                     <p className="card-end">
-                      {item.price === null ? t.askForPrice : `${formatRupees(item.price)} / ${item.unit}`}
+                      {item.price === null ? t.askForPrice : `${formatRupees(item.price)} / ${s.units[item.unit]}`}
                       <ArrowRight aria-hidden="true" />
                     </p>
                   </div>

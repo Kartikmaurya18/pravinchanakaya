@@ -51,7 +51,7 @@ const en = {
   faq: [
     {
       q: 'How much does a boundary wall cost?',
-      a: 'It depends on the length, height, distance and ground. Send us these on WhatsApp and we will give you a price for your wall.'
+      a: 'Our listed rate is ₹120 per square foot of wall, from 5 to 8 ft high. A wall 130 ft long and 6 ft high is 780 sq ft, about ₹93,600. Freight, the gate and weak ground are extra, so take the final price in writing.'
     },
     {
       q: 'Do you fit the wall too?',
@@ -125,7 +125,7 @@ const hi: HomeContent = {
   faq: [
     {
       q: 'बाउंड्री वॉल बनाने में कितना खर्च आएगा?',
-      a: 'यह लंबाई, ऊँचाई, दूरी और ज़मीन पर निर्भर करता है। ये बातें WhatsApp पर भेज दीजिए, हम आपकी दीवार का रेट बता देंगे।'
+      a: 'हमारा दर्ज रेट ₹120 प्रति वर्ग फीट है, 5 से 8 फीट ऊँचाई तक। 130 फीट लंबी और 6 फीट ऊँची दीवार 780 वर्ग फीट की हुई, यानी करीब ₹93,600। भाड़ा, गेट और कमज़ोर ज़मीन का ख़र्च अलग है, इसलिए पक्का दाम लिखित में लीजिए।'
     },
     {
       q: 'क्या दीवार आप ही लगाते हैं?',

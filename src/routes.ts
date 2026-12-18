@@ -32,7 +32,7 @@ export const pages: Page[] = [
   {
     path: '/',
     lang: 'en',
-    updated: '2026-12-17',
+    updated: '2026-12-18',
     title: 'Precast RCC Boundary Walls in Varanasi | Chanakya Cement Products',
     description:
       'Chanakya Cement Products makes precast RCC boundary walls near Varanasi and fits them on your plot. Send the length and height on WhatsApp to get a price.',
@@ -42,7 +42,7 @@ export const pages: Page[] = [
   {
     path: '/hi/',
     lang: 'hi',
-    updated: '2026-12-17',
+    updated: '2026-12-18',
     title: 'रेडीमेड बाउंड्री वॉल, वाराणसी | Chanakya Cement Products',
     description:
       'वाराणसी में बनी रेडीमेड आरसीसी बाउंड्री वॉल, आपके प्लॉट पर लगाकर। लंबाई और ऊँचाई WhatsApp पर भेजिए और रेट पूछिए।',
@@ -52,7 +52,7 @@ export const pages: Page[] = [
   {
     path: '/products/precast-boundary-wall/',
     lang: 'en',
-    updated: '2026-12-17',
+    updated: '2026-12-18',
     title: 'Precast RCC Boundary Wall | Chanakya Cement Products, Varanasi',
     description:
       'How a precast RCC boundary wall is built, where it is used, and what we need to give you a price. Also called a compound wall or readymade boundary wall.',
@@ -85,10 +85,10 @@ export const pages: Page[] = [
   {
     path: '/boundary-wall-price/',
     lang: 'en',
-    updated: '2026-12-17',
-    title: 'Boundary Wall Price: What Changes the Rate | Chanakya Cement Products',
+    updated: '2026-12-18',
+    title: 'Boundary Wall Price: ₹120 per sq ft | Chanakya Cement Products',
     description:
-      'Work out your boundary wall in square feet, see what changes the rate, and what to check before you compare prices. With an example for a 1,200 sq ft plot.',
+      'Readymade boundary wall at ₹120 per sq ft, from 5 to 8 ft high. Work out the price of your wall, see what is extra, and get the final price on WhatsApp.',
     crumb: 'Boundary wall price',
     alternate: '/hi/boundary-wall-price/',
     Component: Price
@@ -96,10 +96,10 @@ export const pages: Page[] = [
   {
     path: '/hi/boundary-wall-price/',
     lang: 'hi',
-    updated: '2026-12-17',
-    title: 'रेडीमेड बाउंड्री वॉल प्राइस: रेट कैसे तय होता है | Chanakya Cement',
+    updated: '2026-12-18',
+    title: 'रेडीमेड बाउंड्री वॉल रेट: ₹120 प्रति वर्ग फीट | Chanakya Cement',
     description:
-      'अपनी बाउंड्री वॉल का वर्ग फीट खुद निकालिए, जानिए रेट किन बातों से बदलता है, और 1,200 वर्ग फीट प्लॉट का उदाहरण देखिए।',
+      'रेडीमेड बाउंड्री वॉल ₹120 प्रति वर्ग फीट, 5 से 8 फीट ऊँचाई तक। अपनी दीवार का दाम निकालिए, जानिए क्या अलग लगता है, और WhatsApp पर पक्का दाम लीजिए।',
     crumb: 'बाउंड्री वॉल का रेट',
     alternate: '/boundary-wall-price/',
     Component: Price

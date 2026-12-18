@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { whatsappUrl } from '../config/contact';
 import { formatRupees, products, PricedProduct, ProductKey } from '../config/prices';
+import { daam } from '../content/daam';
 import { useLang, useStrings } from '../i18n';
 import { track } from '../utils/analytics';
 import { RoomDrawing, WallDrawing } from './Drawings';
@@ -52,7 +53,7 @@ export function QuoteCalculator({ initialProduct = 'boundary-wall', raised = fal
   useEffect(() => {
     if (!ready) return;
     const timer = setTimeout(
-      () => track('price_calculated', { product: form.product, amount, price_shown: total !== null }),
+      () => track('price_calculated', { product: form.product }),
       1500
     );
     return () => clearTimeout(timer);
@@ -146,7 +147,7 @@ export function QuoteCalculator({ initialProduct = 'boundary-wall', raised = fal
               <>
                 <p className="calc-size">{size}</p>
                 {total !== null && <p className="calc-price">{formatRupees(total)}</p>}
-                {total !== null && <p>{t.estimateNote}</p>}
+                {product.price !== null && <p>{daam[lang].note(formatRupees(product.price))}</p>}
                 <a
                   href={whatsappUrl(`${t.messageTitle}\n${message}`)}
                   target="_blank"
