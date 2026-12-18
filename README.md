@@ -11,6 +11,12 @@ npm run build      # build every page into dist/
 npm run preview    # look at the built site
 ```
 
+## Languages
+
+Hindi is the main language. Every page is in Hindi at its plain address, such as `/about/`, and in English under `/en/`, such as `/en/about/`. The two are linked for Google, and the language button in the header swaps between them. Old `/hi/` addresses redirect to the plain ones (see `vercel.json`).
+
+All page text is in `src/content/`, with the English and Hindi side by side. Hindi text is marked "HINDI COPY".
+
 ## Change something
 
 | To change | Edit |
@@ -18,10 +24,10 @@ npm run preview    # look at the built site
 | A price | `src/config/prices.ts`. `null` shows "Ask for price" |
 | Phone or WhatsApp number | `src/config/contact.ts` |
 | Address, hours, email | `src/config/business.ts` |
-| Homepage or price page text, English and Hindi | `src/content/` |
-| Menu, footer and calculator text | `src/content/strings.ts` |
-| Any other page | `src/pages/` |
-| Page titles and descriptions | `src/routes.ts` |
+| Text of any page, English and Hindi | `src/content/` |
+| Menu, footer, form and calculator text | `src/content/strings.ts` |
+| Page layout | `src/pages/` |
+| Page titles and descriptions, in both languages | `src/routes.ts` |
 | Colours and layout | `src/styles/site.css` |
 | Price calculator (the दाम section) | `src/components/DaamCalculator.tsx`, text in `src/content/daam.ts`, districts in `src/config/districts.ts`. The rate comes from `src/config/prices.ts` |
 
@@ -29,9 +35,10 @@ When you edit a page, also change its `updated` date in `src/routes.ts`. The sit
 
 ## Add a page
 
-1. Create the page in `src/pages/`.
-2. Add it to `src/routes.ts`. The build writes the HTML, head tags, breadcrumb and sitemap entry from there.
-3. For a product, also add it to `src/config/productPages.ts`.
+1. Put its text in `src/content/`, in English and Hindi, and create the page in `src/pages/`.
+2. Add it once to `src/routes.ts`, with its Hindi address and both titles. The build writes both language versions, with head tags, breadcrumb and sitemap entries.
+3. In links, pass the plain address through `useLocalPath()`, so an English page links to the English page.
+4. For a product, also add it to `src/config/productPages.ts`.
 
 Add a city page only for a place with a finished project (see `OWNER-TODO.md`).
 

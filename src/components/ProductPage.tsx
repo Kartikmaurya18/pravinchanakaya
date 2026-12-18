@@ -1,5 +1,6 @@
 import React from 'react';
 import { products, ProductKey } from '../config/prices';
+import { useLang } from '../i18n';
 import { CallToAction, ContactButtons } from './ContactButtons';
 import { Photo } from './Photo';
 import { QuoteCalculator } from './QuoteCalculator';
@@ -33,7 +34,7 @@ interface ProductPageProps extends PageHeroProps {
 
 /** Shared frame for product pages. The page itself supplies the sections in the middle. */
 export function ProductPage({ product, children, calculator, ...hero }: ProductPageProps) {
-  const name = products[product].name.en;
+  const name = products[product].name[useLang()];
   return (
     <>
       <PageHero {...hero}>

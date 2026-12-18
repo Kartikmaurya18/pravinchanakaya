@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
 import { Send } from 'lucide-react';
+import { EMAILS } from '../config/business';
+import { PHONE_MAIN } from '../config/contact';
+import { useLocalPath, useStrings } from '../i18n';
 import { normalisePhone, sendEnquiry } from '../utils/enquiry';
 import { track } from '../utils/analytics';
 
@@ -7,6 +10,8 @@ const EMPTY = { name: '', phone: '', email: '', message: '' };
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function ContactForm() {
+  const t = useStrings().form;
+  const local = useLocalPath();
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState<{ phone?: string; email?: string }>({});
   const [sending, setSending] = useState(false);
@@ -21,18 +26,18 @@ export function ContactForm() {
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     const found = {
-      phone: normalisePhone(form.phone) ? undefined : 'Enter a 10-digit phone number',
-      email: !form.email || EMAIL_PATTERN.test(form.email) ? undefined : 'Enter a valid email, or leave it empty'
+      phone: normalisePhone(form.phone) ? undefined : t.phoneError,
+      email: !form.email || EMAIL_PATTERN.test(form.email) ? undefined : t.emailError
     };
     setErrors(found);
     setStatus(null);
     if (found.phone || found.email) return;
 
     setSending(true);
-    const result = await sendEnquiry(form);
+    const ok = await sendEnquiry(form);
     setSending(false);
-    setStatus(result);
-    if (result.ok) {
+    setStatus({ ok, message: ok ? t.sent : t.notSent(PHONE_MAIN.label, EMAILS[0]) });
+    if (ok) {
       setForm(EMPTY);
       track('quote_request', { source: 'contact_form' });
     }
@@ -45,14 +50,16 @@ export function ContactForm() {
       </span>
     );
 
+  const [before, link, after] = t.privacy;
+
   return (
     <form id="contact-form" className="contact-form" onSubmit={submit}>
       <label className="field">
-        <span>Your name</span>
+        <span>{t.name}</span>
         <input name="name" type="text" autoComplete="name" required value={form.name} onChange={set} />
       </label>
       <label className="field">
-        <span>Phone number</span>
+        <span>{t.phone}</span>
         <input
           name="phone"
           type="tel"
@@ -66,7 +73,7 @@ export function ContactForm() {
         {error('phone')}
       </label>
       <label className="field">
-        <span>Email (optional)</span>
+        <span>{t.email}</span>
         <input
           name="email"
           type="text"
@@ -80,7 +87,7 @@ export function ContactForm() {
         {error('email')}
       </label>
       <label className="field">
-        <span>What do you need? Include length, height and place</span>
+        <span>{t.message}</span>
         <textarea name="message" rows={5} required value={form.message} onChange={set} />
       </label>
       {status && (
@@ -90,10 +97,12 @@ export function ContactForm() {
       )}
       <button type="submit" className="button button-brick" disabled={sending}>
         <Send aria-hidden="true" />
-        {sending ? 'Sending...' : 'Send message'}
+        {sending ? t.sending : t.send}
       </button>
       <p>
-        We use these details to answer you. See the <a href="/privacy/">privacy page</a>.
+        {before}
+        <a href={local('/privacy/')}>{link}</a>
+        {after}
       </p>
     </form>
   );

@@ -6,7 +6,7 @@ import { PHONE_MAIN, whatsappUrl } from '../config/contact';
 import { districts } from '../config/districts';
 import { formatRupees, WALL_RATE } from '../config/prices';
 import { daam } from '../content/daam';
-import { useLang } from '../i18n';
+import { localPath, useLang } from '../i18n';
 import { track } from '../utils/analytics';
 import { setLiveQuote } from '../utils/liveQuote';
 import { useCountUp } from '../utils/useCountUp';
@@ -393,7 +393,7 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
             )}
 
             {compact && (
-              <a href={`${lang === 'hi' ? '/hi' : ''}/boundary-wall-price/#daam`} className="daam-more">
+              <a href={`${localPath(lang, '/boundary-wall-price/')}#daam`} className="daam-more">
                 {t.ownSize}
                 <ArrowRight aria-hidden="true" />
               </a>

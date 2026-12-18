@@ -33,6 +33,7 @@ const en = {
   ],
   workPhoto: { name: 'img6', alt: 'Workers lifting a metal frame beside a precast wall' },
   photosHeading: 'Photos',
+  photosIntro: 'What precast walls and rooms look like.',
   photos: [
     { name: 'img4', alt: 'Precast boundary wall turning a corner', caption: 'Wall turning a corner' },
     { name: 'img12', alt: 'Precast posts standing in a brick footing', caption: 'Posts set in a brick footing' },
@@ -107,6 +108,7 @@ const hi: HomeContent = {
   ],
   workPhoto: { name: 'img6', alt: 'प्रीकास्ट दीवार के पास लोहे का फ्रेम उठाते मज़दूर' },
   photosHeading: 'फोटो',
+  photosIntro: 'प्रीकास्ट दीवार और कमरे ऐसे दिखते हैं।',
   photos: [
     { name: 'img4', alt: 'कोने पर मुड़ती प्रीकास्ट बाउंड्री वॉल', caption: 'कोने पर मुड़ती दीवार' },
     { name: 'img12', alt: 'ईंट की नींव में खड़े प्रीकास्ट खंभे', caption: 'ईंट की नींव में लगे खंभे' },

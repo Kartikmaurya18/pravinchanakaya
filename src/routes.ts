@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react';
 import type { ProductKey } from './config/prices';
-import type { Lang } from './i18n';
+import { localPath, type Lang } from './i18n';
 import { About } from './pages/About';
 import { BoundaryWall } from './pages/BoundaryWall';
 import { Contact } from './pages/Contact';
@@ -28,120 +28,185 @@ export interface Page {
   Component: ComponentType;
 }
 
-export const pages: Page[] = [
+interface PageText {
+  title: string;
+  description: string;
+  crumb?: string;
+}
+
+/**
+ * Each page once, with its text in both languages. It is published twice:
+ * in Hindi at `path`, and in English at /en/ followed by `path`.
+ */
+interface PageEntry {
+  /** The Hindi address, which is the plain one. */
+  path: string;
+  updated: string;
+  product?: Page['product'];
+  Component: ComponentType;
+  // HINDI COPY: needs review by a native speaker before launch (see OWNER-TODO.md).
+  hi: PageText;
+  en: PageText;
+}
+
+const entries: PageEntry[] = [
   {
     path: '/',
-    lang: 'en',
-    updated: '2026-12-18',
-    title: 'Precast RCC Boundary Walls in Varanasi | Chanakya Cement Products',
-    description:
-      'Chanakya Cement Products makes precast RCC boundary walls near Varanasi and fits them on your plot. Send the length and height on WhatsApp to get a price.',
-    alternate: '/hi/',
-    Component: Home
-  },
-  {
-    path: '/hi/',
-    lang: 'hi',
-    updated: '2026-12-18',
-    title: 'रेडीमेड बाउंड्री वॉल, वाराणसी | Chanakya Cement Products',
-    description:
-      'वाराणसी में बनी रेडीमेड आरसीसी बाउंड्री वॉल, आपके प्लॉट पर लगाकर। लंबाई और ऊँचाई WhatsApp पर भेजिए और रेट पूछिए।',
-    alternate: '/',
-    Component: Home
+    updated: '2026-12-19',
+    Component: Home,
+    hi: {
+      title: 'रेडीमेड बाउंड्री वॉल, वाराणसी | Chanakya Cement Products',
+      description:
+        'वाराणसी में बनी रेडीमेड आरसीसी बाउंड्री वॉल, आपके प्लॉट पर लगाकर। लंबाई और ऊँचाई WhatsApp पर भेजिए और रेट पूछिए।'
+    },
+    en: {
+      title: 'Precast RCC Boundary Walls in Varanasi | Chanakya Cement Products',
+      description:
+        'Chanakya Cement Products makes precast RCC boundary walls near Varanasi and fits them on your plot. Send the length and height on WhatsApp to get a price.'
+    }
   },
   {
     path: '/products/precast-boundary-wall/',
-    lang: 'en',
-    updated: '2026-12-18',
-    title: 'Precast RCC Boundary Wall | Chanakya Cement Products, Varanasi',
-    description:
-      'How a precast RCC boundary wall is built, where it is used, and what we need to give you a price. Also called a compound wall or readymade boundary wall.',
-    crumb: 'Precast boundary wall',
+    updated: '2026-12-19',
     product: { key: 'boundary-wall', photoName: 'img3' },
-    Component: BoundaryWall
+    Component: BoundaryWall,
+    hi: {
+      title: 'प्रीकास्ट आरसीसी बाउंड्री वॉल | Chanakya Cement Products, वाराणसी',
+      description:
+        'प्रीकास्ट आरसीसी बाउंड्री वॉल कैसे बनती है, कहाँ लगती है, और रेट बताने के लिए हमें क्या चाहिए। इसे कंपाउंड वॉल या रेडीमेड बाउंड्री वॉल भी कहते हैं।',
+      crumb: 'प्रीकास्ट बाउंड्री वॉल'
+    },
+    en: {
+      title: 'Precast RCC Boundary Wall | Chanakya Cement Products, Varanasi',
+      description:
+        'How a precast RCC boundary wall is built, where it is used, and what we need to give you a price. Also called a compound wall or readymade boundary wall.',
+      crumb: 'Precast boundary wall'
+    }
   },
   {
     path: '/products/industrial-wall/',
-    lang: 'en',
-    updated: '2026-12-17',
-    title: 'Precast Boundary Walls for Factories | Chanakya Cement Products',
-    description:
-      'Long precast RCC boundary walls for factories, warehouses, schools and plotting schemes near Varanasi. What to send us and what to ask for in a quotation.',
-    crumb: 'Industrial wall',
+    updated: '2026-12-19',
     product: { key: 'industrial-wall', photoName: 'img9' },
-    Component: IndustrialWall
+    Component: IndustrialWall,
+    hi: {
+      title: 'फैक्ट्री के लिए प्रीकास्ट बाउंड्री वॉल | Chanakya Cement Products',
+      description:
+        'वाराणसी के पास फैक्ट्री, गोदाम, स्कूल और प्लॉटिंग के लिए लंबी प्रीकास्ट आरसीसी दीवार। हमें क्या भेजें और कोटेशन में क्या पूछें।',
+      crumb: 'फैक्ट्री और सुरक्षा वॉल'
+    },
+    en: {
+      title: 'Precast Boundary Walls for Factories | Chanakya Cement Products',
+      description:
+        'Long precast RCC boundary walls for factories, warehouses, schools and plotting schemes near Varanasi. What to send us and what to ask for in a quotation.',
+      crumb: 'Industrial wall'
+    }
   },
   {
     path: '/products/precast-room/',
-    lang: 'en',
-    updated: '2026-12-17',
-    title: 'Precast Rooms for Guards and Storage | Chanakya Cement Products',
-    description:
-      'Precast rooms for guards, storage, site offices and workers. See what changes the price of a precast room, and send us your size on WhatsApp.',
-    crumb: 'Precast rooms',
+    updated: '2026-12-19',
     product: { key: 'room-units', photoName: 'img10' },
-    Component: PrecastRoom
+    Component: PrecastRoom,
+    hi: {
+      title: 'गार्ड रूम और स्टोर के लिए प्रीकास्ट कमरे | Chanakya Cement Products',
+      description:
+        'गार्ड, स्टोर, साइट ऑफ़िस और मज़दूरों के लिए प्रीकास्ट कमरे। जानिए कमरे का रेट किन बातों से बदलता है, और अपना साइज़ WhatsApp पर भेजिए।',
+      crumb: 'प्रीकास्ट कमरे'
+    },
+    en: {
+      title: 'Precast Rooms for Guards and Storage | Chanakya Cement Products',
+      description:
+        'Precast rooms for guards, storage, site offices and workers. See what changes the price of a precast room, and send us your size on WhatsApp.',
+      crumb: 'Precast rooms'
+    }
   },
   {
     path: '/boundary-wall-price/',
-    lang: 'en',
-    updated: '2026-12-18',
-    title: 'Boundary Wall Price: ₹120 per sq ft | Chanakya Cement Products',
-    description:
-      'Readymade boundary wall at ₹120 per sq ft, from 5 to 8 ft high. Work out the price of your wall, see what is extra, and get the final price on WhatsApp.',
-    crumb: 'Boundary wall price',
-    alternate: '/hi/boundary-wall-price/',
-    Component: Price
-  },
-  {
-    path: '/hi/boundary-wall-price/',
-    lang: 'hi',
-    updated: '2026-12-18',
-    title: 'रेडीमेड बाउंड्री वॉल रेट: ₹120 प्रति वर्ग फीट | Chanakya Cement',
-    description:
-      'रेडीमेड बाउंड्री वॉल ₹120 प्रति वर्ग फीट, 5 से 8 फीट ऊँचाई तक। अपनी दीवार का दाम निकालिए, जानिए क्या अलग लगता है, और WhatsApp पर पक्का दाम लीजिए।',
-    crumb: 'बाउंड्री वॉल का रेट',
-    alternate: '/boundary-wall-price/',
-    Component: Price
+    updated: '2026-12-19',
+    Component: Price,
+    hi: {
+      title: 'रेडीमेड बाउंड्री वॉल रेट: ₹120 प्रति वर्ग फीट | Chanakya Cement',
+      description:
+        'रेडीमेड बाउंड्री वॉल ₹120 प्रति वर्ग फीट, 5 से 8 फीट ऊँचाई तक। अपनी दीवार का दाम निकालिए, जानिए क्या अलग लगता है, और WhatsApp पर पक्का दाम लीजिए।',
+      crumb: 'बाउंड्री वॉल का रेट'
+    },
+    en: {
+      title: 'Boundary Wall Price: ₹120 per sq ft | Chanakya Cement Products',
+      description:
+        'Readymade boundary wall at ₹120 per sq ft, from 5 to 8 ft high. Work out the price of your wall, see what is extra, and get the final price on WhatsApp.',
+      crumb: 'Boundary wall price'
+    }
   },
   {
     path: '/about/',
-    lang: 'en',
-    updated: '2026-12-17',
-    title: 'About Chanakya Cement Products | Precast Walls near Varanasi',
-    description:
-      'Chanakya Cement Products casts RCC posts and panels near Varanasi, delivers them and fits the wall. We are a wall maker, not a brand of cement.',
-    crumb: 'About',
-    Component: About
+    updated: '2026-12-19',
+    Component: About,
+    hi: {
+      title: 'Chanakya Cement Products के बारे में | वाराणसी में प्रीकास्ट दीवार',
+      description:
+        'Chanakya Cement Products वाराणसी के पास आरसीसी खंभे और पैनल ढालता है, उन्हें पहुँचाता है और दीवार खड़ी करता है। हम दीवार बनाते हैं, सीमेंट नहीं बेचते।',
+      crumb: 'हमारे बारे में'
+    },
+    en: {
+      title: 'About Chanakya Cement Products | Precast Walls near Varanasi',
+      description:
+        'Chanakya Cement Products casts RCC posts and panels near Varanasi, delivers them and fits the wall. We are a wall maker, not a brand of cement.',
+      crumb: 'About'
+    }
   },
   {
     path: '/contact/',
-    lang: 'en',
-    updated: '2026-12-17',
-    title: 'Contact Chanakya Cement Products | Phone and WhatsApp',
-    description:
-      'Call or WhatsApp Chanakya Cement Products on 91515 77755 for a boundary wall price. Phone numbers, email, address and a message form.',
-    crumb: 'Contact',
-    Component: Contact
+    updated: '2026-12-19',
+    Component: Contact,
+    hi: {
+      title: 'Chanakya Cement Products से संपर्क | फ़ोन और WhatsApp',
+      description:
+        'बाउंड्री वॉल का रेट जानने के लिए Chanakya Cement Products को 91515 77755 पर कॉल या WhatsApp कीजिए। फ़ोन नंबर, ईमेल, पता और मैसेज फ़ॉर्म।',
+      crumb: 'संपर्क'
+    },
+    en: {
+      title: 'Contact Chanakya Cement Products | Phone and WhatsApp',
+      description:
+        'Call or WhatsApp Chanakya Cement Products on 91515 77755 for a boundary wall price. Phone numbers, email, address and a message form.',
+      crumb: 'Contact'
+    }
   },
   {
     path: '/privacy/',
-    lang: 'en',
-    updated: '2026-12-17',
-    title: 'Privacy | Chanakya Cement Products',
-    description:
-      'What the Chanakya Cement Products website collects when you send a form, call or use WhatsApp, why it is needed, and how to have it removed.',
-    crumb: 'Privacy',
-    Component: Privacy
+    updated: '2026-12-19',
+    Component: Privacy,
+    hi: {
+      title: 'प्राइवेसी | Chanakya Cement Products',
+      description:
+        'फ़ॉर्म भेजने, कॉल करने या WhatsApp करने पर Chanakya Cement Products की वेबसाइट क्या जानकारी लेती है, क्यों, और उसे कैसे हटवाएँ।',
+      crumb: 'प्राइवेसी'
+    },
+    en: {
+      title: 'Privacy | Chanakya Cement Products',
+      description:
+        'What the Chanakya Cement Products website collects when you send a form, call or use WhatsApp, why it is needed, and how to have it removed.',
+      crumb: 'Privacy'
+    }
   }
 ];
 
-/** Saved as 404.html, which Vercel shows for any address that does not exist. */
+const other = (lang: Lang): Lang => (lang === 'hi' ? 'en' : 'hi');
+
+export const pages: Page[] = entries.flatMap(({ path, hi, en, ...shared }) =>
+  (['hi', 'en'] as const).map((lang) => ({
+    ...shared,
+    ...(lang === 'hi' ? hi : en),
+    lang,
+    path: localPath(lang, path),
+    alternate: localPath(other(lang), path)
+  }))
+);
+
+/** Saved as 404.html, which Vercel shows for any address that does not exist. It is in both languages. */
 export const notFoundPage: Page = {
   path: '/404.html',
-  lang: 'en',
-  updated: '2026-12-17',
-  title: 'Page not found | Chanakya Cement Products',
+  lang: 'hi',
+  updated: '2026-12-19',
+  title: 'पेज नहीं मिला | Page not found | Chanakya Cement Products',
   description: 'This page does not exist. Call or WhatsApp Chanakya Cement Products on 91515 77755.',
   Component: NotFound
 };

@@ -35,6 +35,8 @@ export const PHOTO_SIZES = {
   gridFirst: '(min-width: 1366px) 483px, (min-width: 768px) 38vw, calc(100vw - 40px)',
   /** The other photos in a three-photo grid */
   gridOther: '(min-width: 1366px) 390px, (min-width: 768px) 30vw, 46vw',
+  /** Product tiles on the About page: three across, or beside their text on phones */
+  tile: '(min-width: 1366px) 390px, (min-width: 768px) 31vw, 38vw',
   /** Two photos side by side */
   half: '(min-width: 1366px) 592px, 46vw'
 };

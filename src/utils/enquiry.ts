@@ -1,7 +1,5 @@
 import emailjs from '@emailjs/browser';
 import { emailjsConfig } from '../config/emailjs';
-import { PHONE_MAIN } from '../config/contact';
-import { EMAILS } from '../config/business';
 
 export interface Enquiry {
   name: string;
@@ -9,9 +7,6 @@ export interface Enquiry {
   message: string;
   email?: string;
 }
-
-const SENT = 'Thank you. Your message has been sent. We will contact you on the phone number you gave.';
-const NOT_SENT = `Sorry, your message was not sent. Please call or WhatsApp us on ${PHONE_MAIN.label}, or email ${EMAILS[0]}.`;
 
 /**
  * Returns the 10-digit Indian number, or null if it is not one.
@@ -68,13 +63,13 @@ const sendEmail = (enquiry: Enquiry) =>
     emailjsConfig.publicKey
   );
 
-export async function sendEnquiry(form: Enquiry): Promise<{ ok: boolean; message: string }> {
+/** Resolves true if the enquiry reached the business by email or by the sheet. */
+export async function sendEnquiry(form: Enquiry): Promise<boolean> {
   const enquiry = { ...form, phone: `+91 ${normalisePhone(form.phone)}` };
   const results = await Promise.allSettled([sendEmail(enquiry), ...(sheetEnabled ? [saveToSheet(enquiry)] : [])]);
   for (const result of results) {
     if (result.status === 'rejected') console.error('Enquiry not delivered by one route:', result.reason);
   }
   // Reaching the business by either route is enough
-  const ok = results.some((result) => result.status === 'fulfilled');
-  return { ok, message: ok ? SENT : NOT_SENT };
+  return results.some((result) => result.status === 'fulfilled');
 }

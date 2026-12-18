@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { Menu, Phone } from 'lucide-react';
+import { Languages, Menu, Phone } from 'lucide-react';
 import logo from '../assets/images/logo.webp';
 import { BUSINESS_NAME } from '../config/business';
 import { PHONE_MAIN } from '../config/contact';
@@ -19,6 +19,7 @@ export function Header({ page }: { page: Page }) {
   const { label, lang, home } = t.otherLang;
   const langLink = (
     <a href={page.alternate ?? home} lang={lang} hrefLang={lang} className="lang-link">
+      <Languages aria-hidden="true" />
       {label}
     </a>
   );

@@ -9,14 +9,14 @@ const escape = (text: string) =>
 const meta = (name: string, content: string) =>
   `<meta ${name.startsWith('og:') ? 'property' : 'name'}="${name}" content="${escape(content)}" />`;
 
-/** Tells Google that the English and Hindi versions are the same page. */
+/** Tells Google that the English and Hindi versions are the same page, and that Hindi is the default. */
 function alternateLinks({ path, lang, alternate }: Page): string[] {
   if (!alternate) return [];
   const [en, hi] = lang === 'en' ? [path, alternate] : [alternate, path];
   return [
-    ['en', en],
     ['hi', hi],
-    ['x-default', en]
+    ['en', en],
+    ['x-default', hi]
   ].map(([code, target]) => `<link rel="alternate" hreflang="${code}" href="${SITE_URL}${target}" />`);
 }
 

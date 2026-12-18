@@ -2,13 +2,14 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { CallToAction, ContactButtons } from '../components/ContactButtons';
 import { Photo } from '../components/Photo';
+import { PhotoGrid } from '../components/PhotoGrid';
 import { DaamCalculator } from '../components/DaamCalculator';
 import { whatsappUrl } from '../config/contact';
 import { formatRupees, products, PricedProduct, ProductKey } from '../config/prices';
 import { PHOTO_SIZES } from '../config/photos';
 import { productPages } from '../config/productPages';
 import { home } from '../content/home';
-import { useLang, useStrings } from '../i18n';
+import { useLang, useLocalPath, useStrings } from '../i18n';
 
 const cardPhotos: Partial<Record<ProductKey, string>> = {
   'boundary-wall': 'img3',
@@ -20,6 +21,7 @@ export function Home() {
   const lang = useLang();
   const s = useStrings();
   const t = home[lang];
+  const local = useLocalPath();
   const keys = Object.keys(products) as ProductKey[];
 
   return (
@@ -52,7 +54,7 @@ export function Home() {
                   <Photo name={photoName} alt={card.alt} sizes={index === 0 ? PHOTO_SIZES.cardMain : PHOTO_SIZES.cardSide} />
                   <div className="card-body">
                     <h3>
-                      <a href={href}>{item.name[lang]}</a>
+                      <a href={local(href)}>{item.name[lang]}</a>
                     </h3>
                     <p>{card.text}</p>
                     <p className="card-end">
@@ -101,19 +103,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="section" id="photos">
-        <div className="wrap">
-          <h2>{t.photosHeading}</h2>
-          <div className="photos photos-home">
-            {t.photos.map((item, index) => (
-              <figure key={item.name}>
-                <Photo name={item.name} alt={item.alt} sizes={index === 0 ? PHOTO_SIZES.gridFirst : PHOTO_SIZES.gridOther} />
-                <figcaption>{item.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
+      <PhotoGrid id="photos" heading={t.photosHeading} intro={t.photosIntro} photos={t.photos} />
 
       <section className="section section-concrete">
         <div className="wrap">

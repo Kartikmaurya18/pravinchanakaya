@@ -5,7 +5,7 @@ To restore a removed item, send the fact and the document that supports it.
 
 ## Before launch
 
-- [ ] Have a native speaker read the Hindi pages: `/hi/` and `/hi/boundary-wall-price/`. The text is in `src/content/`, under "HINDI COPY", including the price calculator in `src/content/daam.ts` and the district names in `src/config/districts.ts`.
+- [ ] Have a native speaker read the Hindi pages. Hindi is now the main language, so every page is in Hindi at its plain address (`/`, `/about/`, `/contact/` and so on), with the menu, form messages, titles in `src/routes.ts` and the opening hours in `src/config/business.ts`. The text is in `src/content/`, under "HINDI COPY", including the price calculator in `src/content/daam.ts` and the district names in `src/config/districts.ts`.
 - [ ] Read the privacy page, `/privacy/`, and confirm it matches how you handle enquiries.
 - [ ] Confirm the address and hours in section 4.
 - [ ] Send one test enquiry and check that the email arrives.

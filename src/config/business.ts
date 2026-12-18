@@ -15,4 +15,9 @@ export const CONFIRMED_ADDRESS: null | {
   postalCode: string;
 } = null;
 
-export const HOURS_LINES = ['Monday to Saturday: 9:00 am to 6:00 pm', 'Sunday: by appointment'];
+// Not yet confirmed by the owner either: the site and Google show different hours.
+// HINDI COPY: needs review by a native speaker.
+export const HOURS_LINES = {
+  en: ['Monday to Saturday: 9:00 am to 6:00 pm', 'Sunday: by appointment'],
+  hi: ['सोमवार से शनिवार: सुबह 9 से शाम 6 बजे तक', 'रविवार: पहले समय लेकर']
+};

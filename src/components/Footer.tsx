@@ -3,12 +3,13 @@ import { ADDRESS_LINES, BUSINESS_NAME, EMAILS } from '../config/business';
 import { PHONE_MAIN, PHONE_SECOND } from '../config/contact';
 import { products, ProductKey } from '../config/prices';
 import { productPages } from '../config/productPages';
-import { useLang, useStrings } from '../i18n';
+import { useLang, useLocalPath, useStrings } from '../i18n';
 import { WallEnd } from './Drawings';
 
 export function Footer() {
   const t = useStrings();
   const lang = useLang();
+  const local = useLocalPath();
 
   return (
     <footer className="site-footer" data-track="footer">
@@ -29,11 +30,11 @@ export function Footer() {
             ))}
             {Object.entries(productPages).map(([key, href]) => (
               <li key={href}>
-                <a href={href}>{products[key as ProductKey].name[lang]}</a>
+                <a href={local(href)}>{products[key as ProductKey].name[lang]}</a>
               </li>
             ))}
             <li>
-              <a href="/privacy/">{t.privacy}</a>
+              <a href={local('/privacy/')}>{t.privacy}</a>
             </li>
           </ul>
         </nav>
