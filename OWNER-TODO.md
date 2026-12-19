@@ -88,7 +88,7 @@ The whole section is gone, with the customer photos. Are these five people real 
 These were on the site before and are still there. Confirm or correct each one. The address was confirmed on 20 December 2026.
 
 - [x] Address confirmed: Rupapur, Khochawa, G T Road, Varanasi.
-- [ ] Change the address on your Google Business Profile and directory listings to match; they show Village Bhadehara, Kachhwa Road.
+- [ ] Choose one full wording of the address and use it everywhere. IndiaMART shows "Village Bhadehara, Post Khochawa, Rupapur", so the website and the listings probably describe the same yard. Check "G T Road": the other wording is Kachhwa Road. Do not move the pin on the main Google profile if it already points to the yard, because it holds the reviews.
 - [ ] PIN code: 221313 or 221307?
 - [ ] Opening hours: Monday to Saturday 9 am to 6 pm, Sunday by appointment. Google shows 7 am to 10 pm daily.
 - [ ] Are all the products on the homepage still made? Are fencing poles, paver blocks, pipes or tiles also made?
