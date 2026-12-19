@@ -2,7 +2,7 @@ export const SITE_URL = 'https://www.chanakyacement.com';
 export const BUSINESS_NAME = 'Chanakya Cement Products';
 export const EMAILS = ['pravinbalda79@gmail.com', 'chanakyacp21@gmail.com'];
 
-// Address confirmed on 20 December 2026.
+// Address confirmed on 19 December 2026.
 export const ADDRESS_LINES = ['Rupapur, Khochawa', 'G T Road, Varanasi', 'Uttar Pradesh, India'];
 /** The same address for Google. Add postalCode once the PIN code is known. */
 export const CONFIRMED_ADDRESS: {
