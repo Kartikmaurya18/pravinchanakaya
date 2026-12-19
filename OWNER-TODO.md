@@ -7,7 +7,7 @@ To restore a removed item, send the fact and the document that supports it.
 
 - [ ] Have a native speaker read the Hindi pages. Hindi is now the main language, so every page is in Hindi at its plain address (`/`, `/about/`, `/contact/` and so on), with the menu, form messages, titles in `src/routes.ts` and the opening hours in `src/config/business.ts`. The text is in `src/content/`, under "HINDI COPY", including the price calculator in `src/content/daam.ts` and the district names in `src/config/districts.ts`.
 - [ ] Read the privacy page, `/privacy/`, and confirm it matches how you handle enquiries.
-- [ ] Confirm the address and hours in section 4.
+- [ ] Confirm the opening hours in section 4.
 - [ ] Which states do you deliver to? Most visitors are expected from Uttar Pradesh, then Bihar, Jharkhand and Madhya Pradesh, and the calculator lists districts in all four. The site itself only says "Uttar Pradesh and nearby areas". If you deliver to all four, the site can say so, and so can your Google listing.
 - [ ] Send one test enquiry and check that the email arrives.
 - [ ] Give the Google Analytics ID (`VITE_GA_ID`).
@@ -85,9 +85,11 @@ The whole section is gone, with the customer photos. Are these five people real 
 
 ## 4. Still on the site, not yet confirmed
 
-These were on the site before and are still there. Confirm or correct each one. The address is left out of the data sent to Google until you confirm it.
+These were on the site before and are still there. Confirm or correct each one. The address was confirmed on 20 December 2026.
 
-- [ ] Address: "Rupapur, Khochawa, G T Road, Varanasi". Google and the directories show Village Bhadehara, Kachhwa Road. Which is right, and is the PIN 221313 or 221307?
+- [x] Address confirmed: Rupapur, Khochawa, G T Road, Varanasi.
+- [ ] Change the address on your Google Business Profile and directory listings to match; they show Village Bhadehara, Kachhwa Road.
+- [ ] PIN code: 221313 or 221307?
 - [ ] Opening hours: Monday to Saturday 9 am to 6 pm, Sunday by appointment. Google shows 7 am to 10 pm daily.
 - [ ] Are all the products on the homepage still made? Are fencing poles, paver blocks, pipes or tiles also made?
 - [ ] You look at the site and give a quotation, and your own team delivers and fits the wall

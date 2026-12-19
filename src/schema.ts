@@ -14,9 +14,7 @@ const business = {
   name: BUSINESS_NAME,
   url: `${SITE_URL}/`,
   telephone: [PHONE_MAIN, PHONE_SECOND].map(({ href }) => href.replace('tel:', '')),
-  ...(CONFIRMED_ADDRESS && {
-    address: { '@type': 'PostalAddress', ...(CONFIRMED_ADDRESS as object), addressCountry: 'IN' }
-  })
+  address: { '@type': 'PostalAddress', ...CONFIRMED_ADDRESS, addressCountry: 'IN' }
 };
 
 function breadcrumb(page: Page) {
