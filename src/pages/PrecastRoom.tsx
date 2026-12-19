@@ -10,24 +10,25 @@ export function PrecastRoom() {
   return (
     <ProductPage
       product="room-units"
+      jumps={t.jumps}
       heading={t.heading}
       intro={t.intro}
       photo={{ name: 'img10', alt: t.heroAlt }}
     >
-      <section className="section">
+      <section className="section" id="use">
         <div className="wrap">
           <SectionHead heading={t.useHeading} />
           <IconCards items={t.use} columns={4} />
         </div>
       </section>
-      <section className="section section-concrete">
+      <section className="section section-concrete" id="price">
         <div className="wrap">
           <SectionHead heading={t.priceHeading} intro={t.priceIntro} />
           <IconCards items={t.price} columns={3} />
           <p className="section-note">{t.priceAfter}</p>
         </div>
       </section>
-      <PhotoGrid heading={t.photosHeading} photos={t.photos} brick />
+      <PhotoGrid id="photos" heading={t.photosHeading} photos={t.photos} brick />
     </ProductPage>
   );
 }

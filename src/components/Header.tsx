@@ -16,11 +16,12 @@ export function Header({ page }: { page: Page }) {
     </a>
   ));
 
-  const { label, lang, home } = t.otherLang;
+  // A short label keeps the business name roomy; the full name is still read out
+  const { label, short, lang, home } = t.otherLang;
   const langLink = (
-    <a href={page.alternate ?? home} lang={lang} hrefLang={lang} className="lang-link">
+    <a href={page.alternate ?? home} lang={lang} hrefLang={lang} className="lang-link" aria-label={short === label ? undefined : `${short}, ${label}`}>
       <Languages aria-hidden="true" />
-      {label}
+      {short}
     </a>
   );
 

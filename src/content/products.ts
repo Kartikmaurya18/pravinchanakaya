@@ -5,10 +5,19 @@ import type { IconItem } from '../components/IconCards';
 type Linked = [string, string, string];
 type Photo = { name: string; alt: string; caption: string };
 type Step = IconItem & { text: string };
+/** A link at the top of the page to one of its sections, by the section's id. */
+type Jump = { id: string; label: string };
 
 const en = {
   boundaryWall: {
     heading: 'Precast RCC boundary wall',
+    jumps: [
+      { id: 'how', label: 'How it is built' },
+      { id: 'where', label: 'Where it is used' },
+      { id: 'compare', label: 'Precast or brick' },
+      { id: 'photos', label: 'Photos' },
+      { id: 'daam', label: 'Price' }
+    ] as Jump[],
     intro:
       'Concrete posts and panels, made at our yard near Varanasi and fitted on your plot. Some people call it a compound wall or a readymade boundary wall. It is the same wall.',
     heroAlt: 'Precast boundary wall running along a green field',
@@ -66,6 +75,12 @@ const en = {
   },
   industrialWall: {
     heading: 'Precast boundary walls for factories and large sites',
+    jumps: [
+      { id: 'why', label: 'Why precast' },
+      { id: 'send', label: 'What to send' },
+      { id: 'ask', label: 'What to ask' },
+      { id: 'quote', label: 'Get a price' }
+    ] as Jump[],
     intro: 'Long RCC walls for factories, warehouses, schools and plotting schemes, made near Varanasi and fitted on site.',
     heroAlt: 'Long precast wall around a large open ground',
     whyHeading: 'Why precast suits a long wall',
@@ -93,6 +108,12 @@ const en = {
   },
   precastRoom: {
     heading: 'Precast rooms',
+    jumps: [
+      { id: 'use', label: 'Uses' },
+      { id: 'price', label: 'What changes the price' },
+      { id: 'photos', label: 'Photos' },
+      { id: 'quote', label: 'Get a price' }
+    ] as Jump[],
     intro: 'Rooms built from precast posts and wall panels. Tell us the size you need, and we will give you a price.',
     heroAlt: 'Row of precast rooms with doors and windows',
     useHeading: 'What a precast room can be used for',
@@ -124,6 +145,13 @@ const en = {
 const hi: typeof en = {
   boundaryWall: {
     heading: 'प्रीकास्ट आरसीसी बाउंड्री वॉल',
+    jumps: [
+      { id: 'how', label: 'कैसे बनती है' },
+      { id: 'where', label: 'कहाँ लगती है' },
+      { id: 'compare', label: 'प्रीकास्ट या ईंट' },
+      { id: 'photos', label: 'फोटो' },
+      { id: 'daam', label: 'दाम' }
+    ],
     intro:
       'कंक्रीट के खंभे और पैनल, जो वाराणसी के पास हमारे यार्ड में बनते हैं और आपके प्लॉट पर लगाए जाते हैं। कुछ लोग इसे कंपाउंड वॉल या रेडीमेड बाउंड्री वॉल कहते हैं। दीवार वही है।',
     heroAlt: 'हरे खेत के किनारे लगी प्रीकास्ट बाउंड्री वॉल',
@@ -181,6 +209,12 @@ const hi: typeof en = {
   },
   industrialWall: {
     heading: 'फैक्ट्री और बड़ी जगहों के लिए प्रीकास्ट बाउंड्री वॉल',
+    jumps: [
+      { id: 'why', label: 'प्रीकास्ट क्यों' },
+      { id: 'send', label: 'क्या भेजें' },
+      { id: 'ask', label: 'क्या पूछें' },
+      { id: 'quote', label: 'रेट पूछिए' }
+    ],
     intro: 'फैक्ट्री, गोदाम, स्कूल और प्लॉटिंग के लिए लंबी आरसीसी दीवार, वाराणसी के पास बनी और साइट पर लगाई गई।',
     heroAlt: 'बड़े खुले मैदान के चारों ओर लंबी प्रीकास्ट दीवार',
     whyHeading: 'लंबी दीवार के लिए प्रीकास्ट क्यों ठीक है',
@@ -208,6 +242,12 @@ const hi: typeof en = {
   },
   precastRoom: {
     heading: 'प्रीकास्ट कमरे',
+    jumps: [
+      { id: 'use', label: 'किस काम आता है' },
+      { id: 'price', label: 'रेट किससे बदलता है' },
+      { id: 'photos', label: 'फोटो' },
+      { id: 'quote', label: 'रेट पूछिए' }
+    ],
     intro: 'प्रीकास्ट खंभों और दीवार पैनलों से बने कमरे। आपको जो साइज़ चाहिए वह बताइए, हम आपको रेट बता देंगे।',
     heroAlt: 'दरवाज़ों और खिड़कियों वाले प्रीकास्ट कमरों की कतार',
     useHeading: 'प्रीकास्ट कमरा किस काम आता है',

@@ -3,6 +3,9 @@
 // Listing a district does not mean we deliver there: the price page says to ask first.
 type Name = readonly [string, string];
 
+/** Districts next to Varanasi, where the yard is. Shown first in the list; the same names stay in the UP list too. */
+export const NEARBY_DISTRICTS = ['Varanasi', 'Chandauli', 'Mirzapur', 'Bhadohi', 'Jaunpur', 'Ghazipur'] as const;
+
 export const districts: readonly { state: Name; names: readonly Name[] }[] = [
   {
     state: ['Uttar Pradesh', 'उत्तर प्रदेश'],

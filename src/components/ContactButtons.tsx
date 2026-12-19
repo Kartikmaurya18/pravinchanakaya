@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone } from 'lucide-react';
+import { Mic, Phone } from 'lucide-react';
 import { PHONE_MAIN, whatsappUrl } from '../config/contact';
 import { useStrings } from '../i18n';
 import { WhatsAppIcon } from './WhatsAppIcon';
@@ -31,6 +31,17 @@ export function ContactButtons({ product }: ContactButtonsProps) {
   );
 }
 
+/** For people who find typing in Hindi on a phone hard: WhatsApp takes voice messages. */
+export function VoiceHint() {
+  const t = useStrings();
+  return (
+    <p className="voice-hint">
+      <Mic aria-hidden="true" />
+      {t.voiceHint}
+    </p>
+  );
+}
+
 /** Closing section of a page. */
 export function CallToAction({ product }: ContactButtonsProps) {
   const t = useStrings();
@@ -41,6 +52,7 @@ export function CallToAction({ product }: ContactButtonsProps) {
         <div>
           <p className="lead">{t.ctaText}</p>
           <ContactButtons product={product} />
+          <VoiceHint />
         </div>
       </div>
     </section>

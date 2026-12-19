@@ -1,6 +1,6 @@
 import React from 'react';
 import { products, ProductKey } from '../config/prices';
-import { useLang } from '../i18n';
+import { useLang, useStrings } from '../i18n';
 import { CallToAction, ContactButtons } from './ContactButtons';
 import { Photo } from './Photo';
 import { QuoteCalculator } from './QuoteCalculator';
@@ -30,15 +30,28 @@ interface ProductPageProps extends PageHeroProps {
   product: ProductKey;
   /** Replaces the general calculator, as on the boundary wall page. */
   calculator?: React.ReactNode;
+  /** Links under the top of the page to its sections, for long pages on phones. */
+  jumps?: { id: string; label: string }[];
 }
 
 /** Shared frame for product pages. The page itself supplies the sections in the middle. */
-export function ProductPage({ product, children, calculator, ...hero }: ProductPageProps) {
+export function ProductPage({ product, children, calculator, jumps, ...hero }: ProductPageProps) {
   const name = products[product].name[useLang()];
+  const t = useStrings();
   return (
     <>
       <PageHero {...hero}>
         <ContactButtons product={name} />
+        {/* Under the buttons, so they are on the first screen of a phone */}
+        {jumps && (
+          <nav className="jumps" aria-label={t.onThisPage}>
+            {jumps.map(({ id, label }) => (
+              <a key={id} href={`#${id}`}>
+                {label}
+              </a>
+            ))}
+          </nav>
+        )}
       </PageHero>
       {children}
       {calculator ?? <QuoteCalculator initialProduct={product} />}

@@ -1,11 +1,11 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
-import { CallToAction, ContactButtons } from '../components/ContactButtons';
+import { CallToAction, ContactButtons, VoiceHint } from '../components/ContactButtons';
 import { Photo } from '../components/Photo';
 import { PhotoGrid } from '../components/PhotoGrid';
 import { DaamCalculator } from '../components/DaamCalculator';
 import { whatsappUrl } from '../config/contact';
-import { formatRupees, products, PricedProduct, ProductKey } from '../config/prices';
+import { formatRupees, products, PricedProduct, ProductKey, WALL_RATE } from '../config/prices';
 import { PHOTO_SIZES } from '../config/photos';
 import { productPages } from '../config/productPages';
 import { home } from '../content/home';
@@ -28,10 +28,19 @@ export function Home() {
     <>
       <section className="home-hero" data-track="hero">
         <div className="wrap split">
-          <h1>{t.heading}</h1>
           <div>
-            <p className="lead">{t.intro}</p>
+            <h1>{t.heading}</h1>
+            <p className="hero-sub">{t.intro}</p>
+          </div>
+          <div>
+            {/* The first question is the rate, so it is answered on the first screen */}
+            <p className="price-badge">
+              <span className="price-badge-amount">{formatRupees(WALL_RATE)}</span>
+              <span className="price-badge-unit">{t.priceUnit}</span>
+              <span className="price-badge-note">{t.priceNote}</span>
+            </p>
             <ContactButtons />
+            <VoiceHint />
           </div>
         </div>
         <Photo name="hero" alt={t.heroAlt} sizes="100vw" eager />

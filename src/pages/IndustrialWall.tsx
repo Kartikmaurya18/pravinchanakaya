@@ -12,22 +12,23 @@ export function IndustrialWall() {
   return (
     <ProductPage
       product="industrial-wall"
+      jumps={t.jumps}
       heading={t.heading}
       intro={t.intro}
       photo={{ name: 'img9', alt: t.heroAlt }}
     >
-      <section className="section">
+      <section className="section" id="why">
         <div className="wrap">
           <SectionHead heading={t.whyHeading} intro={t.why} />
           <IconSteps items={t.whySteps} />
         </div>
       </section>
-      <section className="section section-concrete">
+      <section className="section section-concrete" id="send">
         <div className="wrap">
           <SendList heading={t.sendHeading} items={t.send} product={products['industrial-wall'].name[lang]} />
         </div>
       </section>
-      <section className="section">
+      <section className="section" id="ask">
         <div className="wrap">
           <SectionHead heading={t.askHeading} intro={t.askIntro} />
           <IconCards items={t.ask} columns={2} />

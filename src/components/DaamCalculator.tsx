@@ -3,7 +3,7 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { ArrowRight, Copy, Download, House, Minus, Plus, School, Sprout, Users, Warehouse } from 'lucide-react';
 import { BUSINESS_NAME } from '../config/business';
 import { PHONE_MAIN, whatsappUrl } from '../config/contact';
-import { districts } from '../config/districts';
+import { districts, NEARBY_DISTRICTS } from '../config/districts';
 import { formatRupees, WALL_RATE } from '../config/prices';
 import { daam } from '../content/daam';
 import { localPath, useLang } from '../i18n';
@@ -38,6 +38,8 @@ const toFeet = (text: string) => {
 };
 const round = (n: number) => Math.round(n * 10) / 10;
 const figure = (n: number) => n.toLocaleString('en-IN');
+/** Hindi name of a district, from its English name. */
+const nameOf = (en: string) => districts.flatMap((group) => group.names).find(([name]) => name === en)?.[1] ?? en;
 
 interface StepperProps {
   id: string;
@@ -115,6 +117,7 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
   const price = Math.round(area * WALL_RATE);
   const empty = wall <= 0;
   const allSides = SIDES.every((side) => sides[side]);
+  const removedSides = SIDES.filter((side) => !sides[side]).length;
   const active = (Object.keys(PRESETS) as Preset[]).find((key) => {
     const p = PRESETS[key];
     return plotMode && allSides && frontFt === p.front && depthFt === p.depth && height === p.height && gateWidth === DEFAULT_GATE;
@@ -275,11 +278,12 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
     >
       <div className="wrap">
         <div className="panel">
-          <div className="panel-main" ref={choicesRef}>
+          {/* The full version is numbered steps; CSS counts them, so a hidden step leaves no gap */}
+          <div className={compact ? 'panel-main' : 'panel-main daam-steps'} ref={choicesRef}>
             <h2>{t.heading}</h2>
             <p>{t.intro}</p>
 
-            <fieldset>
+            <fieldset className={compact ? undefined : 'daam-step'}>
               <legend>{t.presetsLabel}</legend>
               <div className="presets">
                 {(Object.keys(PRESETS) as Preset[]).map((key) => {
@@ -299,61 +303,67 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
                   );
                 })}
               </div>
+
+              {!compact && (
+                <>
+                  <fieldset className="daam-mode">
+                    <legend>{t.modeLabel}</legend>
+                    <div className="segmented">
+                      {radio('mode', 'plot', plotMode, setMode, t.modePlot)}
+                      {radio('mode', 'length', !plotMode, setMode, t.modeLength)}
+                    </div>
+                  </fieldset>
+
+                  {plotMode ? (
+                    <>
+                      <div className="size-row">
+                        <Stepper id={`${id}-front`} name="front" label={t.front} value={front} onChange={setFront} />
+                        <Stepper id={`${id}-depth`} name="depth" label={t.depth} value={depth} onChange={setDepth} />
+                      </div>
+                      {/* Most plots need all four sides, so leaving one out is asked as a question */}
+                      <details className="daam-sides">
+                        <summary>
+                          {t.sidesQuestion}
+                          {!allSides && <span className="daam-sides-off">{t.sidesOff(removedSides)}</span>}
+                        </summary>
+                        <div className="plan">
+                          <div
+                            className="plan-land"
+                            style={{ '--r': Math.min(3, Math.max(0.6, frontFt / depthFt)) } as React.CSSProperties}
+                          >
+                            <p className="plan-size">
+                              <b>{t.plotSize(figure(frontFt), figure(depthFt))}</b>
+                              {t.plotArea(figure(round(frontFt * depthFt)))}
+                            </p>
+                            {SIDES.map((side) => (
+                              <button
+                                key={side}
+                                type="button"
+                                className={`plan-side plan-${side}`}
+                                aria-pressed={sides[side]}
+                                aria-label={t.sideWall(t.sides[side])}
+                                onClick={() => setSides((now) => ({ ...now, [side]: !now[side] }))}
+                              >
+                                {side === 'front' && gateWidth > 0 && (
+                                  <span className="plan-gate" style={{ width: `${(gateWidth / frontFt) * 100}%` }} />
+                                )}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                        <p className="daam-hint">{t.sidesHint}</p>
+                      </details>
+                    </>
+                  ) : (
+                    <div className="size-row">
+                      <Stepper id={`${id}-length`} name="length" label={t.length} value={length} onChange={setLength} />
+                    </div>
+                  )}
+                </>
+              )}
             </fieldset>
 
-            {!compact && (
-              <>
-                <fieldset className="daam-mode">
-                  <legend>{t.modeLabel}</legend>
-                  <div className="segmented">
-                    {radio('mode', 'plot', plotMode, setMode, t.modePlot)}
-                    {radio('mode', 'length', !plotMode, setMode, t.modeLength)}
-                  </div>
-                </fieldset>
-
-                {plotMode ? (
-                  <>
-                    <div className="size-row">
-                      <Stepper id={`${id}-front`} name="front" label={t.front} value={front} onChange={setFront} />
-                      <Stepper id={`${id}-depth`} name="depth" label={t.depth} value={depth} onChange={setDepth} />
-                    </div>
-                    <div className="plan">
-                      <div
-                        className="plan-land"
-                        style={{ '--r': Math.min(3, Math.max(0.6, frontFt / depthFt)) } as React.CSSProperties}
-                      >
-                        <p className="plan-size">
-                          <b>{t.plotSize(figure(frontFt), figure(depthFt))}</b>
-                          {t.plotArea(figure(round(frontFt * depthFt)))}
-                        </p>
-                        {SIDES.map((side) => (
-                          <button
-                            key={side}
-                            type="button"
-                            className={`plan-side plan-${side}`}
-                            aria-pressed={sides[side]}
-                            aria-label={t.sideWall(t.sides[side])}
-                            onClick={() => setSides((now) => ({ ...now, [side]: !now[side] }))}
-                          >
-                            {side === 'front' && gateWidth > 0 && (
-                              <span className="plan-gate" style={{ width: `${(gateWidth / frontFt) * 100}%` }} />
-                            )}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                    <p className="daam-hint">{t.sidesHint}</p>
-                  </>
-                ) : (
-                  <div className="size-row">
-                    <Stepper id={`${id}-length`} name="length" label={t.length} value={length} onChange={setLength} />
-                  </div>
-                )}
-              </>
-            )}
-
-            {(
-            <fieldset className="daam-heights">
+            <fieldset className={compact ? 'daam-heights' : 'daam-heights daam-step'}>
               <legend>{t.height}</legend>
               <div className="choice-row">
                 {HEIGHTS.map((h) =>
@@ -361,10 +371,9 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
                 )}
               </div>
             </fieldset>
-            )}
 
             {!compact && gateShown && (
-              <fieldset className="daam-gates">
+              <fieldset className="daam-gates daam-step">
                 <legend>{t.gate}</legend>
                 <div className="choice-row">
                   {gateChoices.map((width) =>
@@ -375,10 +384,18 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
             )}
 
             {!compact && (
-              <label className="field daam-district">
+              <label className="field daam-district daam-step">
                 <span>{t.district}</span>
                 <select name="district" value={district} onChange={(event) => setDistrict(event.target.value)}>
                   <option value="">{t.choose}</option>
+                  {/* The yard is near Varanasi, so most buyers live in these districts */}
+                  <optgroup label={t.nearby}>
+                    {NEARBY_DISTRICTS.map((en) => (
+                      <option key={en} value={en}>
+                        {lang === 'en' ? en : nameOf(en)}
+                      </option>
+                    ))}
+                  </optgroup>
                   {districts.map(({ state, names }) => (
                     <optgroup key={state[0]} label={state[lang === 'en' ? 0 : 1]}>
                       {names.map(([en, hi]) => (

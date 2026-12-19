@@ -19,18 +19,19 @@ export function BoundaryWall() {
     <ProductPage
       product="boundary-wall"
       calculator={<DaamCalculator />}
+      jumps={t.jumps}
       heading={t.heading}
       intro={t.intro}
       photo={{ name: 'img3', alt: t.heroAlt }}
     >
-      <section className="section">
+      <section className="section" id="how">
         <div className="wrap">
           <SectionHead heading={t.howHeading} intro={t.howLead} />
           <IconSteps items={t.howSteps} />
           <p className="section-note">{t.howText}</p>
         </div>
       </section>
-      <section className="section section-concrete">
+      <section className="section section-concrete" id="where">
         <div className="wrap">
           <SectionHead heading={t.whereHeading} />
           <IconCards items={t.where} columns={4} />
@@ -41,7 +42,7 @@ export function BoundaryWall() {
           </p>
         </div>
       </section>
-      <section className="section">
+      <section className="section" id="compare">
         <div className="wrap">
           <h2>{t.compareHeading}</h2>
           <table className="compare">
@@ -64,7 +65,7 @@ export function BoundaryWall() {
           </table>
         </div>
       </section>
-      <PhotoGrid heading={t.photosHeading} photos={t.photos} brick />
+      <PhotoGrid id="photos" heading={t.photosHeading} photos={t.photos} brick />
       <section className="section section-concrete">
         <div className="wrap">
           <SendList heading={t.needHeading} items={t.need} product={products['boundary-wall'].name[lang]}>

@@ -2,9 +2,10 @@
 import type { ProductKey } from '../config/prices';
 
 const en = {
-  heading: 'Strong boundary walls, made in Varanasi and fitted on your plot',
-  intro:
-    'Precast RCC boundary walls for homes, farms, schools and factories. Tell us the length and height, and get a price on WhatsApp.',
+  heading: 'Strong readymade boundary walls',
+  intro: 'Made at our yard near Varanasi, and fitted on your plot.',
+  priceUnit: 'per sq ft',
+  priceNote: 'One rate from 5 to 8 ft high. Freight, the gate and weak ground are extra.',
   heroAlt: 'Precast boundary wall with a wave-shaped top',
   productsHeading: 'What we make',
   products: {
@@ -73,9 +74,10 @@ export type HomeContent = typeof en;
 
 // HINDI COPY: needs review by a native speaker before launch (see OWNER-TODO.md).
 const hi: HomeContent = {
-  heading: 'वाराणसी में बनी मज़बूत बाउंड्री वॉल, आपके प्लॉट पर लगाकर',
-  intro:
-    'घर, खेत, स्कूल और फैक्ट्री के लिए रेडीमेड आरसीसी बाउंड्री वॉल। लंबाई और ऊँचाई बताइए, रेट WhatsApp पर मिल जाएगा।',
+  heading: 'मज़बूत रेडीमेड बाउंड्री वॉल',
+  intro: 'वाराणसी के पास हमारे यार्ड में बनी, आपके प्लॉट पर लगाकर।',
+  priceUnit: 'प्रति वर्ग फीट',
+  priceNote: '5 से 8 फीट तक एक ही रेट। भाड़ा, गेट और कमज़ोर ज़मीन का ख़र्च अलग।',
   heroAlt: 'लहरदार ऊपरी किनारे वाली प्रीकास्ट दीवार',
   productsHeading: 'हम क्या बनाते हैं',
   products: {

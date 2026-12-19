@@ -2,6 +2,7 @@ import React from 'react';
 import { Phone } from 'lucide-react';
 import { PHONE_MAIN, whatsappUrl } from '../config/contact';
 import { useStrings } from '../i18n';
+import { VoiceHint } from './ContactButtons';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface SendListProps {
@@ -45,6 +46,7 @@ export function SendList({ heading, intro, items, product, children }: SendListP
           <WhatsAppIcon />
           {s.sendList.button}
         </a>
+        <VoiceHint />
         <a href={PHONE_MAIN.href} className="send-card-call">
           <Phone aria-hidden="true" />
           {s.call} {PHONE_MAIN.label}
