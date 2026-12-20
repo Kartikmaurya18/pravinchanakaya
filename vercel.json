@@ -5,7 +5,7 @@
   "framework": "vite",
   "regions": ["iad1"],
   "trailingSlash": true,
-  "redirects": [{ "source": "/hi/:path*", "destination": "/:path*", "permanent": true }],
+  "redirects": [{ "source": "/hi/:path(.*)", "destination": "/:path", "permanent": true }],
   "headers": [
     {
       "source": "/assets/(.*)",
