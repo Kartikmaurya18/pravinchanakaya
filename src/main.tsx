@@ -1,8 +1,6 @@
 import React from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
-import '@fontsource/anek-devanagari/800.css';
-import '@fontsource/mukta/400.css';
-import '@fontsource/mukta/700.css';
+import './styles/fonts.css';
 import './styles/site.css';
 import App from './App';
 import { findPage } from './routes';

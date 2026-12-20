@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import { PHONE_MAIN } from './config/contact';
 import { formatRupees, GST_LABEL, HIGHEST_WALL, LOWEST_WALL, ProductKey, WALL_RATE } from './config/prices';
 import { localPath, type Lang } from './i18n';
 import { About } from './pages/About';
@@ -157,18 +158,18 @@ const entries: PageEntry[] = [
   },
   {
     path: '/contact/',
-    updated: '2026-12-19',
+    updated: '2026-12-20',
     Component: Contact,
     hi: {
       title: 'Chanakya Cement Products से संपर्क | फ़ोन और WhatsApp',
       description:
-        'बाउंड्री वॉल का रेट जानने के लिए Chanakya Cement Products को 91515 77755 पर कॉल या WhatsApp कीजिए। फ़ोन नंबर, ईमेल, पता और मैसेज फ़ॉर्म।',
+        `बाउंड्री वॉल का रेट जानने के लिए Chanakya Cement Products को ${PHONE_MAIN.label} पर कॉल कीजिए, या WhatsApp कीजिए। फ़ोन नंबर, ईमेल, पता और मैसेज फ़ॉर्म।`,
       crumb: 'संपर्क'
     },
     en: {
       title: 'Contact Chanakya Cement Products | Phone and WhatsApp',
       description:
-        'Call or WhatsApp Chanakya Cement Products on 91515 77755 for a boundary wall price. Phone numbers, email, address and a message form.',
+        `Call Chanakya Cement Products on ${PHONE_MAIN.label}, or ask on WhatsApp, for a boundary wall price. Phone numbers, email, address and a message form.`,
       crumb: 'Contact'
     }
   },
@@ -209,7 +210,7 @@ export const notFoundPage: Page = {
   lang: 'hi',
   updated: '2026-12-19',
   title: 'पेज नहीं मिला | Page not found | Chanakya Cement Products',
-  description: 'This page does not exist. Call or WhatsApp Chanakya Cement Products on 91515 77755.',
+  description: `This page does not exist. Call Chanakya Cement Products on ${PHONE_MAIN.label}, or ask on WhatsApp.`,
   Component: NotFound
 };
 

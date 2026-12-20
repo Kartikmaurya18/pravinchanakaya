@@ -5,7 +5,7 @@ import { IconCards, IconSteps, SectionHead } from '../components/IconCards';
 import { Photo } from '../components/Photo';
 import { PageHero } from '../components/ProductPage';
 import { ADDRESS_LINES, HOURS_LINES } from '../config/business';
-import { PHONE_MAIN } from '../config/contact';
+import { PHONE_MAIN, PHONE_SECOND } from '../config/contact';
 import { PHOTO_SIZES } from '../config/photos';
 import { products } from '../config/prices';
 import { productPages } from '../config/productPages';
@@ -66,9 +66,11 @@ export function About() {
             <div className="visit-intro">
               <h3>{t.visitHeading}</h3>
               <p>{t.visitText}</p>
-              <a href={PHONE_MAIN.href} className="visit-phone">
-                {PHONE_MAIN.label}
-              </a>
+              {[PHONE_MAIN, PHONE_SECOND].map(({ href, label }) => (
+                <a key={href} href={href} className="visit-phone">
+                  {label}
+                </a>
+              ))}
             </div>
             <div>
               <p className="visit-label">{t.address}</p>

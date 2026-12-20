@@ -8,6 +8,7 @@ To restore a removed item, send the fact and the document that supports it.
 - [ ] Have a native speaker read the Hindi pages. Hindi is now the main language, so every page is in Hindi at its plain address (`/`, `/about/`, `/contact/` and so on), with the menu, form messages, titles in `src/routes.ts` and the opening hours in `src/config/business.ts`. The text is in `src/content/`, under "HINDI COPY", including the price calculator in `src/content/daam.ts` and the district names in `src/config/districts.ts`.
 - [ ] Read the privacy page, `/privacy/`, and confirm it matches how you handle enquiries.
 - [ ] Confirm the opening hours in section 4.
+- [ ] Is 83830 48884 on WhatsApp? Since 20 December 2026 it is the main number, and every Call button dials it. The WhatsApp buttons still open 91515 77755. If the main number is on WhatsApp, change `WHATSAPP_NUMBER` in `src/config/contact.ts`.
 - [ ] Which states do you deliver to? Most visitors are expected from Uttar Pradesh, then Bihar, Jharkhand and Madhya Pradesh, and the calculator lists districts in all four. The site itself only says "Uttar Pradesh and nearby areas". If you deliver to all four, the site can say so, and so can your Google listing.
 - [ ] Send one test enquiry and check that the email arrives.
 - [ ] Give the Google Analytics ID (`VITE_GA_ID`).

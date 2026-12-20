@@ -2,13 +2,14 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { ArrowRight, Copy, Download, House, Minus, Plus, School, Sprout, Users, Warehouse } from 'lucide-react';
 import { BUSINESS_NAME } from '../config/business';
-import { PHONE_MAIN, whatsappUrl } from '../config/contact';
+import { PHONES_TEXT, whatsappUrl } from '../config/contact';
 import { districts, NEARBY_DISTRICTS } from '../config/districts';
 import { addGst, formatRupees, GST_LABEL, WALL_HEIGHTS, WALL_RATE } from '../config/prices';
 import { daam } from '../content/daam';
 import { localPath, useLang, useStrings } from '../i18n';
 import { track } from '../utils/analytics';
-import { setLiveQuote } from '../utils/liveQuote';
+import { useCountUp } from '../utils/useCountUp';
+import { setWallLink } from '../utils/wallLink';
 import { Bill } from './Bill';
 import { WALL_COLOURS, WallColour, WallDrawing } from './Drawings';
 import { WhatsAppIcon } from './WhatsAppIcon';
@@ -48,33 +49,74 @@ interface StepperProps {
   onChange: (value: string) => void;
 }
 
-/** A number box with large buttons that move it by 5 feet. */
+/** A number box with large buttons that move it by 5 feet. Holding a button keeps it moving, then faster. */
 function Stepper({ id, name, label, value, onChange }: StepperProps) {
   const t = daam[useLang()];
   const feet = toFeet(value);
-  const step = (by: number) => onChange(String(Math.min(MAX, Math.max(MIN, feet + by))));
+  // The timer runs across renders, so it reads the newest number from here
+  const now = useRef(feet);
+  now.current = feet;
+  const step = (by: number) => {
+    now.current = Math.min(MAX, Math.max(MIN, now.current + by));
+    onChange(String(now.current));
+  };
+
+  const timer = useRef(0);
+  const held = useRef(false);
+  const release = () => window.clearTimeout(timer.current);
+  useEffect(() => release, []);
+  const hold = (by: number) => {
+    let count = 0;
+    const repeat = () => {
+      held.current = true;
+      count += 1;
+      step(count > 12 ? by * 5 : by);
+      if (now.current > MIN && now.current < MAX) timer.current = window.setTimeout(repeat, 90);
+    };
+    release();
+    held.current = false;
+    timer.current = window.setTimeout(repeat, 450);
+  };
+  const button = (by: number, name: string, icon: React.ReactNode, disabled: boolean) => (
+    <button
+      type="button"
+      aria-label={name}
+      disabled={disabled}
+      onPointerDown={() => hold(by)}
+      onPointerUp={release}
+      onPointerLeave={release}
+      onPointerCancel={release}
+      // A long press opens no menu here
+      onContextMenu={(event) => event.preventDefault()}
+      // Letting go after holding is not one more step. A press on the keyboard has no detail.
+      onClick={(event) => (held.current && event.detail > 0 ? (held.current = false) : step(by))}
+    >
+      {icon}
+    </button>
+  );
+
   return (
     <div className="field stepper">
       <label htmlFor={id}>{label}</label>
       <div className="stepper-row">
-        <button type="button" aria-label={t.less(label)} onClick={() => step(-5)} disabled={feet <= MIN}>
-          <Minus aria-hidden="true" />
-        </button>
+        {button(-5, t.less(label), <Minus aria-hidden="true" />, feet <= MIN)}
         <input
           id={id}
           name={name}
           type="number"
           inputMode="decimal"
+          enterKeyHint="done"
           min={MIN}
           max={MAX}
           step="any"
           value={value}
           onChange={(event) => onChange(event.target.value)}
+          // The old number is selected, so typing replaces it
+          onFocus={(event) => event.target.select()}
+          onKeyDown={(event) => event.key === 'Enter' && event.currentTarget.blur()}
           onBlur={() => onChange(String(feet))}
         />
-        <button type="button" aria-label={t.more(label)} onClick={() => step(5)} disabled={feet >= MAX}>
-          <Plus aria-hidden="true" />
-        </button>
+        {button(5, t.more(label), <Plus aria-hidden="true" />, feet >= MAX)}
       </div>
     </div>
   );
@@ -102,6 +144,8 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
   const [district, setDistrict] = useState('');
   const [colour, setColour] = useState<WallColour>('bare');
   const [status, setStatus] = useState('');
+  /** What stands behind the wall in the drawing: the last quick start chosen */
+  const [scene, setScene] = useState<Preset>('home');
 
   const plotMode = mode === 'plot';
   const frontFt = toFeet(front);
@@ -116,6 +160,7 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
   const area = round(wall * height);
   /** What the visitor pays for the wall. Every price shown here has GST in it. */
   const { base, gst, total: price } = addGst(area * WALL_RATE);
+  const movingPrice = useCountUp(price);
   const empty = wall <= 0;
   const allSides = SIDES.every((side) => sides[side]);
   const removedSides = SIDES.filter((side) => !sides[side]).length;
@@ -128,6 +173,7 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
 
   const choosePreset = (key: Preset) => {
     const p = PRESETS[key];
+    setScene(key);
     setMode('plot');
     setFront(String(p.front));
     setDepth(String(p.depth));
@@ -149,7 +195,7 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
       districtName && m.district(districtName),
       colour !== 'bare' && m.colour(t.colours[colour]),
       m.estimate(formatRupees(WALL_RATE), formatRupees(price)),
-      forFamily ? m.contact(`${BUSINESS_NAME}, ${PHONE_MAIN.label}`) : m.ask
+      forFamily ? m.contact(`${BUSINESS_NAME}, ${PHONES_TEXT}`) : m.ask
     ]
       .filter(Boolean)
       .join('\n');
@@ -167,30 +213,23 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
     return () => clearTimeout(timer);
   }, [price]);
 
-  // On phones, the fixed bar shows the price while the choices fill the screen and the price itself does not
-  const choicesRef = useRef<HTMLDivElement>(null);
-  const priceRef = useRef<HTMLDivElement>(null);
-  const [choosing, setChoosing] = useState(false);
-  const [priceSeen, setPriceSeen] = useState(false);
+  // While the calculator is on the screen, the fixed WhatsApp button on phones sends this wall.
+  // Not before the visitor has chosen something, because the wall it opens with is only an example.
+  const [chosen, setChosen] = useState(false);
+  const choose = (event: React.SyntheticEvent) => {
+    if ((event.target as Element).closest('button, input, select')) setChosen(true);
+  };
+  const section = useRef<HTMLElement>(null);
+  const [onScreen, setOnScreen] = useState(false);
   useEffect(() => {
-    const choices = new IntersectionObserver(([entry]) => setChoosing(entry.isIntersecting), {
-      rootMargin: '0px 0px -50% 0px'
-    });
-    const seen = new IntersectionObserver(([entry]) => setPriceSeen(entry.isIntersecting), {
-      rootMargin: '0px 0px -70px 0px',
-      threshold: 0.6
-    });
-    if (choicesRef.current) choices.observe(choicesRef.current);
-    if (priceRef.current) seen.observe(priceRef.current);
-    return () => {
-      choices.disconnect();
-      seen.disconnect();
-    };
+    const seen = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), { rootMargin: '0px 0px -50% 0px' });
+    if (section.current) seen.observe(section.current);
+    return () => seen.disconnect();
   }, []);
   useEffect(() => {
-    setLiveQuote(!empty && choosing && !priceSeen ? { price: formatRupees(price), href: whatsappHref } : null);
-  }, [empty, choosing, priceSeen, price, whatsappHref]);
-  useEffect(() => () => setLiveQuote(null), []);
+    setWallLink(chosen && onScreen && !empty ? whatsappHref : null);
+  }, [chosen, onScreen, empty, whatsappHref]);
+  useEffect(() => () => setWallLink(null), []);
 
   useEffect(() => {
     if (!status) return;
@@ -222,7 +261,7 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
 
     const canvas = document.createElement('canvas');
     canvas.width = 1080;
-    canvas.height = 1124;
+    canvas.height = 1024;
     const pen = canvas.getContext('2d')!;
     const write = (text: string, y: number, font: string, colour: string) => {
       pen.font = `${font} Mukta, sans-serif`;
@@ -230,20 +269,23 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
       pen.fillText(text, 60, y, 960);
     };
     pen.fillStyle = '#d5e4f1';
-    pen.fillRect(0, 0, 1080, 720);
+    pen.fillRect(0, 0, 1080, 620);
+    // The ground of the drawing goes on to both edges of the photo
+    pen.fillStyle = '#c3a980';
+    pen.fillRect(0, 493, 1080, 127);
     write(t.photoTitle, 92, '700 48px', '#1b1f24');
-    pen.drawImage(picture, 60, 124, 960, 591);
+    pen.drawImage(picture, 60, 124, 960, 491);
     pen.fillStyle = '#ffffff';
-    pen.fillRect(0, 720, 1080, 324);
-    write(empty ? t.empty : summary, 790, '700 40px', '#1b1f24');
-    write(formatRupees(price), 892, '700 104px', '#a83a1c');
+    pen.fillRect(0, 620, 1080, 324);
+    write(empty ? t.empty : summary, 690, '700 40px', '#1b1f24');
+    write(formatRupees(price), 792, '700 104px', '#a83a1c');
     const wallLine = `${formatRupees(WALL_RATE)} × ${figure(area)} ${s.units['sq ft']}`;
-    write(`${wallLine} = ${formatRupees(base)} + ${GST_LABEL} ${formatRupees(gst)}`, 942, '700 30px', '#1b1f24');
-    write(t.note, 984, '400 26px', '#4b525a');
-    if (colour !== 'bare') write(t.photoColour(t.colours[colour]), 1022, '400 26px', '#4b525a');
+    write(`${wallLine} = ${formatRupees(base)} + ${GST_LABEL} ${formatRupees(gst)}`, 842, '700 30px', '#1b1f24');
+    write(t.note, 884, '400 26px', '#4b525a');
+    if (colour !== 'bare') write(t.photoColour(t.colours[colour]), 922, '400 26px', '#4b525a');
     pen.fillStyle = '#1b1f24';
-    pen.fillRect(0, 1044, 1080, 80);
-    write(`${BUSINESS_NAME}  ·  ${PHONE_MAIN.label}`, 1096, '700 38px', '#ffffff');
+    pen.fillRect(0, 944, 1080, 80);
+    write(`${BUSINESS_NAME}  ·  ${PHONES_TEXT}`, 996, '700 36px', '#ffffff');
 
     const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/png'));
     if (!blob) return;
@@ -278,15 +320,22 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
       className={`${raised ? 'raised' : 'section section-concrete'} daam${compact ? ' daam-compact' : ''}`}
       id="daam"
       data-track="calculator"
+      ref={section}
     >
       <div className="wrap">
-        <div className="panel">
-          {/* The full version is numbered steps; CSS counts them, so a hidden step leaves no gap */}
-          <div className={compact ? 'panel-main' : 'panel-main daam-steps'} ref={choicesRef}>
-            <h2>{t.heading}</h2>
-            <p>{t.intro}</p>
+        {/*
+          On phones the parts of both columns are one list, in the order set in site.css: the drawing comes
+          before the choices and stays in view over them. Wider screens show the two columns side by side.
+          The full version is numbered steps; CSS counts them, so a hidden step leaves no gap.
+        */}
+        <div className="panel daam-panel" onClick={choose} onInput={choose}>
+          <div className="daam-choices">
+            <div className="daam-head">
+              <h2>{t.heading}</h2>
+              <p>{t.intro}</p>
+            </div>
 
-            <fieldset className={compact ? undefined : 'daam-step'}>
+            <fieldset className={compact ? 'daam-start' : 'daam-start daam-step'}>
               <legend>{t.presetsLabel}</legend>
               <div className="presets">
                 {(Object.keys(PRESETS) as Preset[]).map((key) => {
@@ -420,9 +469,19 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
             )}
           </div>
 
-          <div className="panel-side">
-            <div className="daam-drawing" ref={drawingRef}>
-              <WallDrawing height={height} length={wall} gate={gateWidth > 0} label={summary} colour={colour} />
+          <div className="daam-side">
+            <div className="daam-view">
+              <div className="daam-drawing" ref={drawingRef}>
+                <WallDrawing height={height} length={wall} gate={gateWidth > 0} label={summary} colour={colour} scene={scene} />
+              </div>
+              {/* The price in short, under the drawing while the bill is further down. Screen readers get it from the bill. */}
+              <p className="daam-live" aria-hidden="true">
+                <span>{empty ? t.empty : t.wallSize(figure(wall), height)}</span>
+                <span>
+                  <small>{t.withGst}</small>
+                  <b>{formatRupees(movingPrice)}</b>
+                </span>
+              </p>
             </div>
             <p className="draw-note">{t.caption}</p>
             {!compact && (
@@ -446,9 +505,9 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
                 </div>
               </fieldset>
             )}
-            <div className="calc-result daam-result" id="daam-price">
+            <div className="calc-result daam-result">
               <p className="daam-summary">{summary}</p>
-              <Bill rate={WALL_RATE} quantity={area} unit="sq ft" totalRef={priceRef} />
+              <Bill rate={WALL_RATE} quantity={area} unit="sq ft" />
               <p className="sr-only" aria-live="polite">
                 {`${summary}. ${s.total}: ${formatRupees(price)}`}
               </p>

@@ -4,6 +4,7 @@ import { CallToAction, ContactButtons } from '../components/ContactButtons';
 import { Photo } from '../components/Photo';
 import { PhotoGrid } from '../components/PhotoGrid';
 import { DaamCalculator } from '../components/DaamCalculator';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { whatsappUrl } from '../config/contact';
 import { formatRupees, GST_LABEL, products, PricedProduct, ProductKey, WALL_RATE } from '../config/prices';
 import { PHOTO_SIZES } from '../config/photos';
@@ -86,7 +87,11 @@ export function Home() {
                       rel="noopener noreferrer"
                       data-product={key}
                     >
-                      {products[key].name[lang]}: {t.askForPrice}
+                      {products[key].name[lang]}
+                      <span>
+                        {t.askForPrice}
+                        <WhatsAppIcon />
+                      </span>
                     </a>
                   </li>
                 ))}

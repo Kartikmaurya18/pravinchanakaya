@@ -33,6 +33,8 @@ const en = {
   morePhotos: 'Ask for more photos on WhatsApp',
   onThisPage: 'On this page',
   photoOpen: (caption: string) => `Open the photo larger: ${caption}`,
+  previousPhoto: 'Previous photo',
+  nextPhoto: 'Next photo',
   close: 'Close',
   morePhotosMessage: 'Hi, please send me photos of your boundary walls.',
   sendList: {
@@ -63,7 +65,6 @@ const en = {
     place: 'Village or district',
     gate: 'Do you need a gate?',
     fitting: 'Should we fit it?',
-    choose: 'Choose',
     yes: 'Yes',
     no: 'No',
     name: 'Your name (optional)',
@@ -124,6 +125,8 @@ const hi: Strings = {
   morePhotos: 'WhatsApp पर और फोटो मँगाइए',
   onThisPage: 'इस पेज पर',
   photoOpen: (caption: string) => `फोटो बड़ा करके देखिए: ${caption}`,
+  previousPhoto: 'पिछली फोटो',
+  nextPhoto: 'अगली फोटो',
   close: 'बंद करें',
   morePhotosMessage: 'नमस्ते, मुझे आपकी बाउंड्री वॉल की फोटो भेजिए।',
   sendList: {
@@ -154,7 +157,6 @@ const hi: Strings = {
     place: 'गाँव या ज़िला',
     gate: 'गेट चाहिए?',
     fitting: 'दीवार हम लगाएँ?',
-    choose: 'चुनिए',
     yes: 'हाँ',
     no: 'नहीं',
     name: 'आपका नाम (ज़रूरी नहीं)',

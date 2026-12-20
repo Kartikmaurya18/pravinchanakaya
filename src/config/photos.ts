@@ -27,16 +27,16 @@ export const photo = (name: string) => {
  * layout in site.css: change these if the grid or card layout changes.
  */
 export const PHOTO_SIZES = {
-  /** The large product card on the homepage */
-  cardMain: '(min-width: 1366px) 633px, (min-width: 900px) 51vw, calc(100vw - 40px)',
-  /** The two smaller product cards */
-  cardSide: '(min-width: 1366px) 250px, (min-width: 900px) 20vw, (min-width: 768px) calc(100vw - 40px), 34vw',
-  /** The first, wide photo in a three-photo grid. On phones the three are a row to swipe. */
-  gridFirst: '(min-width: 1366px) 483px, (min-width: 768px) 38vw, 80vw',
-  /** The other photos in a three-photo grid */
-  gridOther: '(min-width: 1366px) 390px, (min-width: 768px) 30vw, 80vw',
+  /** The large product card on the homepage: half its card on tablets */
+  cardMain: '(min-width: 1366px) 646px, (min-width: 900px) 51vw, (min-width: 700px) 47vw, 92vw',
+  /** The two smaller product cards: beside their text, except on tablets */
+  cardSide: '(min-width: 1366px) 255px, (min-width: 900px) 20vw, (min-width: 700px) 46vw, 34vw',
+  /** The first, wide photo in a row of three. On phones every photo is most of the screen wide. */
+  gridFirst: '(min-width: 1366px) 483px, (min-width: 700px) 38vw, 84vw',
+  /** The other photos in a row of three */
+  gridOther: '(min-width: 1366px) 390px, (min-width: 700px) 30vw, 84vw',
   /** Product tiles on the About page: three across, or beside their text on phones */
-  tile: '(min-width: 1366px) 390px, (min-width: 768px) 31vw, 38vw',
+  tile: '(min-width: 1366px) 390px, (min-width: 700px) 31vw, 36vw',
   /** Two photos side by side */
-  half: '(min-width: 1366px) 592px, 46vw'
+  half: '(min-width: 1366px) 592px, (min-width: 700px) 46vw, 84vw'
 };

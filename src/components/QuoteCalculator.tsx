@@ -76,14 +76,17 @@ export function QuoteCalculator({ initialProduct = 'boundary-wall', raised = fal
     .join('\n');
 
   const yesNo = (name: 'gate' | 'fitting', label: string) => (
-    <label className="field">
-      <span>{label}</span>
-      <select name={name} value={form[name]} onChange={set}>
-        <option value="">{t.choose}</option>
-        <option value={t.yes}>{t.yes}</option>
-        <option value={t.no}>{t.no}</option>
-      </select>
-    </label>
+    <fieldset className="yes-no">
+      <legend>{label}</legend>
+      <div className="choice-row">
+        {[t.yes, t.no].map((answer) => (
+          <label key={answer} className="choice">
+            <input type="radio" name={name} value={answer} checked={form[name] === answer} onChange={set} />
+            <span className="choice-main">{answer}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
   );
 
   const number = (name: 'height' | 'length' | 'quantity', label: string) => (
@@ -100,36 +103,36 @@ export function QuoteCalculator({ initialProduct = 'boundary-wall', raised = fal
           <div className="panel-main">
             <h2>{t.heading}</h2>
             <p>{t.intro}</p>
-          <form className="calc-form" onSubmit={(event) => event.preventDefault()}>
-            <label className="field field-wide">
-              <span>{t.product}</span>
-              <select name="product" value={form.product} onChange={set}>
-                {Object.entries(products).map(([key, item]) => (
-                  <option key={key} value={key}>
-                    {item.name[lang]}
-                  </option>
-                ))}
-              </select>
-            </label>
-            {isWall ? (
-              <>
-                {number('height', t.height)}
-                {number('length', t.length)}
-              </>
-            ) : (
-              number('quantity', t.quantity)
-            )}
-            <label className="field field-wide">
-              <span>{t.place}</span>
-              <input name="place" type="text" value={form.place} onChange={set} />
-            </label>
-            {isWall && yesNo('gate', t.gate)}
-            {isWall && yesNo('fitting', t.fitting)}
-            <label className="field field-wide">
-              <span>{t.name}</span>
-              <input name="name" type="text" autoComplete="name" value={form.name} onChange={set} />
-            </label>
-          </form>
+            <form className="calc-form" onSubmit={(event) => event.preventDefault()}>
+              <label className="field field-wide">
+                <span>{t.product}</span>
+                <select name="product" value={form.product} onChange={set}>
+                  {Object.entries(products).map(([key, item]) => (
+                    <option key={key} value={key}>
+                      {item.name[lang]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {isWall ? (
+                <>
+                  {number('height', t.height)}
+                  {number('length', t.length)}
+                </>
+              ) : (
+                number('quantity', t.quantity)
+              )}
+              <label className="field field-wide">
+                <span>{t.place}</span>
+                <input name="place" type="text" value={form.place} onChange={set} />
+              </label>
+              {isWall && yesNo('gate', t.gate)}
+              {isWall && yesNo('fitting', t.fitting)}
+              <label className="field field-wide">
+                <span>{t.name}</span>
+                <input name="name" type="text" autoComplete="name" value={form.name} onChange={set} />
+              </label>
+            </form>
           </div>
           <div className="panel-side">
             {isWall ? (
@@ -143,31 +146,31 @@ export function QuoteCalculator({ initialProduct = 'boundary-wall', raised = fal
               <RoomDrawing count={amount} label={t.roomSummary} />
             )}
             <p className="draw-note">{t.drawing}</p>
-          <div className="calc-result" aria-live="polite">
-            {ready ? (
-              <>
-                <p className="calc-size">{size}</p>
-                {product.price !== null && (
-                  <>
-                    <Bill rate={product.price} quantity={amount} unit={product.unit} />
-                    <p className="daam-note">{daam[lang].note}</p>
-                  </>
-                )}
-                <a
-                  href={whatsappUrl(`${t.messageTitle}\n${message}`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="button button-whatsapp"
-                  data-product={form.product}
-                >
-                  <WhatsAppIcon />
-                  {strings.getPrice}
-                </a>
-              </>
-            ) : (
-              <p>{t.empty}</p>
-            )}
-          </div>
+            <div className="calc-result" aria-live="polite">
+              {ready ? (
+                <>
+                  <p className="calc-size">{size}</p>
+                  {product.price !== null && (
+                    <>
+                      <Bill rate={product.price} quantity={amount} unit={product.unit} />
+                      <p className="daam-note">{daam[lang].note}</p>
+                    </>
+                  )}
+                  <a
+                    href={whatsappUrl(`${t.messageTitle}\n${message}`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="button button-whatsapp"
+                    data-product={form.product}
+                  >
+                    <WhatsAppIcon />
+                    {strings.getPrice}
+                  </a>
+                </>
+              ) : (
+                <p>{t.empty}</p>
+              )}
+            </div>
           </div>
         </div>
       </div>

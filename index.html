@@ -9,6 +9,8 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
     <link rel="manifest" href="/site.webmanifest?v=4" />
     <meta name="theme-color" content="#ffffff" />
+    <!-- The next page starts loading as a finger or the mouse reaches its link, so it opens at once -->
+    <script type="speculationrules">{ "prefetch": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }</script>
     <!-- scripts/build.mjs fills in the page's own tags and text -->
     <!--head-->
   </head>

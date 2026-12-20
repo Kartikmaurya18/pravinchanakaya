@@ -1,15 +1,21 @@
-// Line drawings of walls. Their colours are in site.css.
+// Line drawings of walls. Their colours are in site.css, except for the wall drawing: people save it as a photo.
 import React from 'react';
+import { HIGHEST_WALL } from '../config/prices';
 import { useStrings } from '../i18n';
 
-const PERSON_FT = 5.5;
-const GROUND = 236;
-const LEFT = 152;
-const RIGHT = 506;
 const INK = '#1b1f24';
 const BRICK = '#a83a1c';
+const SKY = '#d5e4f1';
+const PERSON_FT = 5.5;
 
-/** Wall colours the visitor can try. The picture uses these, not site.css. */
+// The wall drawing, in its own units
+const GROUND = 200;
+const LEFT = 152;
+const RIGHT = 506;
+/** The room above the ground for the tallest wall we sell. A person is then the same size at every height. */
+const TALLEST = 180;
+
+/** Wall colours the visitor can try. */
 export const WALL_COLOURS = {
   bare: { panel: '#dcdad4', post: '#f1f0ec' },
   teal: { panel: '#2f8a8f', post: '#4aa3a8' },
@@ -19,6 +25,53 @@ export const WALL_COLOURS = {
   leaf: { panel: '#5f9a4b', post: '#7db368' }
 };
 export type WallColour = keyof typeof WALL_COLOURS;
+
+// What the wall protects, behind it and pale as things far away are. A taller wall hides more of it.
+const PALE = '#b7cde3';
+const DEEP = '#a3bfd9';
+const SCENES = {
+  // A house with one room on its roof, a water tank, and a tree
+  home: (
+    <>
+      <path fill={DEEP} d="M468 200 V96 h7 V200 Z" />
+      <path fill={PALE} d="M440 92 a22 22 0 0 1 10 -36 a26 26 0 0 1 48 4 a20 20 0 0 1 -2 36 Z" />
+      <path fill={PALE} d="M206 200 V44 h116 V90 h98 V200 Z" />
+      <path fill={DEEP} d="M200 38 h128 v8 H200 Z M316 84 h110 v8 H316 Z M366 62 h34 v22 h-34 Z M370 57 h26 v5 h-26 Z" />
+      <path fill={SKY} d="M222 58 h26 v24 h-26 Z M278 58 h26 v24 h-26 Z M340 108 h24 v26 h-24 Z M380 108 h24 v26 h-24 Z" />
+    </>
+  ),
+  // Trees, a haystack and the far side of the field
+  farm: (
+    <>
+      <path fill="#c6d8e9" d="M140 200 V98 q22 -16 46 -4 q24 -18 52 -2 q28 -14 50 2 q26 -16 54 -2 q24 -12 48 2 q28 -16 56 -2 q32 -12 74 6 V200 Z" />
+      <path fill={DEEP} d="M226 200 V84 h9 V200 Z M436 200 V88 h8 V200 Z" />
+      <path fill={PALE} d="M196 84 a24 24 0 0 1 8 -40 a30 30 0 0 1 54 -6 a25 25 0 0 1 10 46 Z M410 92 a20 20 0 0 1 8 -34 a25 25 0 0 1 46 2 a19 19 0 0 1 -2 34 Z" />
+      <path fill={DEEP} d="M302 200 V116 q3 -44 33 -54 q30 10 33 54 V200 Z" />
+    </>
+  ),
+  // A godown with a sloping roof, and a smaller shed
+  godown: (
+    <>
+      <path fill={PALE} d="M396 200 V88 h92 V200 Z M178 200 V78 L288 36 L398 78 V200 Z" />
+      <path fill="none" stroke={DEEP} strokeWidth="2.5" d="M200 72 V200 M222 64 V200 M244 56 V200 M332 56 V200 M354 64 V200 M376 72 V200 M418 92 V200 M442 92 V200 M466 92 V200" />
+      <path fill={DEEP} d="M168 78 L288 32 L408 78 v9 L288 41 L168 87 Z M392 82 h102 v8 H392 Z M280 22 h16 v12 h-16 Z" />
+      <path fill={SKY} d="M274 56 h28 v18 h-28 Z" />
+    </>
+  ),
+  // A school: a long row of windows, a porch and a flag
+  school: (
+    <>
+      <path fill={PALE} d="M168 200 V58 H430 V200 Z M262 54 L299 28 L336 54 Z" />
+      <path fill={DEEP} d="M161 52 h276 v8 H161 Z M462 200 V26 h4 V200 Z" />
+      <path fill={BRICK} fillOpacity="0.75" d="M466 28 l30 9 l-30 9 Z" />
+      <path
+        fill={SKY}
+        d="M182 68 h22 v20 h-22 Z M216 68 h22 v20 h-22 Z M250 68 h22 v20 h-22 Z M326 68 h22 v20 h-22 Z M360 68 h22 v20 h-22 Z M394 68 h22 v20 h-22 Z M293 43 a6 6 0 1 1 12 0 a6 6 0 1 1 -12 0 Z"
+      />
+    </>
+  )
+};
+export type Scene = keyof typeof SCENES;
 
 function Person({ x, scale, ground = GROUND }: { x: number; scale: number; ground?: number }) {
   const h = PERSON_FT * scale;
@@ -30,44 +83,37 @@ function Person({ x, scale, ground = GROUND }: { x: number; scale: number; groun
   );
 }
 
-interface BayProps {
-  x: number;
-  width: number;
-  /** Feet */
-  height: number;
-  scale: number;
-  fill: string;
+// How far the wall goes below the ground line, so that it can move up a little without a gap under it
+const BURIED = 14;
+
+/**
+ * The wavy top of the panels between two posts, as a path that goes to the right. It starts and ends in the
+ * middle of a dip, so the wave is the same on both sides of a post, as on our real walls.
+ */
+function wave(width: number, crests: number, rise: number) {
+  const p = width / crests;
+  const crest = `q${p / 4} ${-rise} ${p / 2} 0`;
+  const dip = `q${p / 4} ${rise / 2} ${p / 2} 0`;
+  return `q${p / 8} 0 ${p / 4} ${-rise / 4} ${Array(crests).fill(crest).join(` ${dip} `)} q${p / 8} ${rise / 4} ${p / 4} ${rise / 4}`;
 }
 
-/** One wave-topped run of 1 ft panels between two posts. */
-function Bay({ x, width, height, scale, fill }: BayProps) {
-  const rise = Math.min(9, scale * 0.35);
-  const half = width / 4;
-  const wave = `q${half / 2} ${-rise * 2} ${half} 0 q${half / 2} ${rise} ${half} 0 `;
-  const joints = Array.from({ length: Math.min(40, Math.ceil(height) - 1) }, (_, i) => GROUND - (i + 1) * scale);
+/** One run of 1 ft panels between two posts, at the full height of the drawing. */
+function Bay({ x, width, scale, fill }: { x: number; width: number; scale: number; fill: string }) {
+  const top = GROUND - TALLEST;
+  const joints = Array.from({ length: Math.min(40, Math.ceil(TALLEST / scale) - 1) }, (_, i) => top + (i + 1) * scale);
   return (
     <>
-      <path fill={fill} d={`M${x} ${GROUND} V${GROUND - height * scale + rise} ${wave.repeat(2)}V${GROUND} Z`} />
-      <path
-        fill="none"
-        stroke="rgba(0,0,0,0.22)"
-        strokeWidth="1.5"
-        d={joints.map((y) => `M${x} ${y} h${width}`).join(' ')}
-      />
+      <path fill={fill} d={`M${x} ${GROUND + BURIED} V${top + 10} ${wave(width, width > 70 ? 3 : 2, 12)} V${GROUND + BURIED} Z`} />
+      <path fill="none" stroke="rgba(0,0,0,0.2)" strokeWidth="1.5" d={joints.map((y) => `M${x} ${y} h${width}`).join(' ')} />
     </>
   );
 }
 
-function Gate({ x, width, height }: { x: number; width: number; height: number }) {
-  const bars = Array.from({ length: 7 }, (_, i) => `M${x + ((i + 1) * width) / 8} ${GROUND - height} v${height - 3}`);
-  return (
-    <path
-      fill="none"
-      stroke={INK}
-      strokeWidth="4"
-      d={`M${x} ${GROUND - height} h${width} v${height - 3} h${-width} Z ${bars.join(' ')}`}
-    />
-  );
+function Gate({ x, width }: { x: number; width: number }) {
+  const top = GROUND - TALLEST + 10;
+  const gaps = Math.round(width / 9);
+  const bars = Array.from({ length: gaps - 1 }, (_, i) => `M${x + ((i + 1) * width) / gaps} ${top} V${GROUND + BURIED}`);
+  return <path fill="none" stroke={INK} strokeWidth="4" d={`M${x} ${GROUND + BURIED} V${top} h${width} V${GROUND + BURIED} ${bars.join(' ')}`} />;
 }
 
 interface WallDrawingProps {
@@ -77,68 +123,67 @@ interface WallDrawingProps {
   gate: boolean;
   label: string;
   colour?: WallColour;
+  scene?: Scene;
 }
 
-/** Side view of the visitor's wall. The height is to scale with the person. The length is only written. */
-export function WallDrawing({ height, length, gate, label, colour = 'bare' }: WallDrawingProps) {
+/**
+ * Side view of the visitor's wall. The height is to scale with the person, and the wall rises or sinks to it.
+ * The length is only written, but a longer wall shows more posts.
+ */
+export function WallDrawing({ height, length, gate, label, colour = 'bare', scene }: WallDrawingProps) {
   const t = useStrings();
   const feet = height || 6;
-  const scale = Math.min(27, 196 / Math.max(feet, PERSON_FT));
-  const top = GROUND - feet * scale;
-  const bays = 4;
+  const tallest = Math.max(HIGHEST_WALL, feet);
+  const scale = TALLEST / tallest;
+  /** The wall is always drawn at full height. The part that is too much stands below the ground, out of sight. */
+  const sunk = (tallest - feet) * scale;
+  const bays = length > 600 ? 7 : length > 300 ? 6 : length > 150 ? 5 : length > 0 && length < 60 ? 3 : 4;
   const step = (RIGHT - LEFT) / bays;
+  const gateBay = gate ? Math.floor(bays / 2) : -1;
   const { panel, post } = WALL_COLOURS[colour];
   const posts = Array.from({ length: bays + 1 }, (_, i) => LEFT + i * step);
   const text = { fill: INK, fontSize: 22, fontWeight: 700 };
+  const top = GROUND - TALLEST;
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       className="drawing"
-      viewBox="0 0 520 320"
+      viewBox="0 0 520 266"
       role="img"
       aria-label={label}
       fontFamily="Mukta, sans-serif"
     >
-      <rect width="520" height={GROUND} fill="#d5e4f1" />
-      <rect y={GROUND} width="520" height={320 - GROUND} fill="#c3a980" />
-      {posts.map((x) => (
-        <rect
-          key={x}
-          x={x - 13}
-          y={GROUND}
-          width="26"
-          height="40"
-          fill="none"
-          stroke={INK}
-          strokeOpacity="0.5"
-          strokeDasharray="5 4"
-        />
-      ))}
-      <Person x={26} scale={scale} />
-      {Array.from({ length: bays }, (_, i) =>
-        gate && i === 2 ? (
-          <Gate key={i} x={LEFT + i * step + 9} width={step - 18} height={feet * scale * 0.94} />
-        ) : (
-          <Bay key={i} x={LEFT + i * step} width={step} height={feet} scale={scale} fill={panel} />
-        )
+      <rect width="520" height={GROUND + 1} fill={SKY} />
+      <path fill="#fff" fillOpacity="0.7" d="M34 46 a9 9 0 0 1 5 -17 a15 15 0 0 1 28 -5 a12 12 0 0 1 19 8 a7 7 0 0 1 -1 14 Z" />
+      {scene && (
+        <g className="draw-scene" key={scene}>
+          {SCENES[scene]}
+        </g>
       )}
+      <g className="draw-moving" style={{ transform: `translateY(${sunk}px)` }}>
+        {posts.slice(0, -1).map((x, i) =>
+          i === gateBay ? <Gate key={x} x={x + 9} width={step - 18} /> : <Bay key={x} x={x} width={step} scale={scale} fill={panel} />
+        )}
+        {posts.map((x) => (
+          <rect key={x} x={x - 6} y={top - 4} width="12" height={TALLEST + BURIED} fill={post} stroke="rgba(0,0,0,0.25)" />
+        ))}
+        <path fill="none" stroke={INK} strokeWidth="2" d={`M132 ${top} V${GROUND + BURIED} M126 ${top} h12`} />
+      </g>
+      {/* Runs past the edge of the picture, so the sunk part of the wall never shows through its last line */}
+      <rect y={GROUND} width="520" height="100" fill="#c3a980" />
       {posts.map((x) => (
-        <rect
-          key={x}
-          x={x - 6}
-          y={top - 4}
-          width="12"
-          height={GROUND - top + 4}
-          fill={post}
-          stroke="rgba(0,0,0,0.25)"
-        />
+        <path key={x} fill="none" stroke={INK} strokeOpacity="0.45" strokeDasharray="5 4" d={`M${x - 11} ${GROUND} v21 h22 v-21`} />
       ))}
-      <path fill="none" stroke={INK} strokeWidth="2" d={`M132 ${top} V${GROUND} M126 ${top} h12 M126 ${GROUND} h12`} />
-      <text {...text} x="121" y={(top + GROUND) / 2 + 6} textAnchor="end">
-        {`${height || '?'} ${t.ft}`}
-      </text>
-      <path fill="none" stroke={INK} strokeWidth="2" d={`M${LEFT} 286 H${RIGHT} M${LEFT} 280 v12 M${RIGHT} 280 v12`} />
-      <text {...text} x={(LEFT + RIGHT) / 2} y="316" textAnchor="middle">
+      {gateBay >= 0 && <path stroke={INK} strokeWidth="4" d={`M${LEFT + gateBay * step + 7} ${GROUND - 2} h${step - 14}`} />}
+      <path stroke={INK} strokeWidth="2" d={`M126 ${GROUND - 1} h12`} />
+      <Person x={30} scale={scale} />
+      <g className="draw-moving" style={{ transform: `translateY(${sunk / 2}px)` }}>
+        <text {...text} x="121" y={(top + GROUND) / 2 + 7} textAnchor="end">
+          {`${height || '?'} ${t.ft}`}
+        </text>
+      </g>
+      <path fill="none" stroke={INK} strokeWidth="2" d={`M${LEFT} 233 H${RIGHT} M${LEFT} 227 v12 M${RIGHT} 227 v12`} />
+      <text {...text} x={(LEFT + RIGHT) / 2} y="259" textAnchor="middle">
         {`${length ? length.toLocaleString('en-IN') : '?'} ${t.ft}`}
       </text>
     </svg>
@@ -190,22 +235,24 @@ export function PlotDrawing({ label }: { label: string }) {
   );
 }
 
-/** The wall that runs along the foot of every page. */
+/** The wall that runs along the foot of every page. One post always stands in the middle of the screen. */
 export function WallEnd() {
   return (
     <div className="wall-end" aria-hidden="true">
       <svg width="100%" height="132">
         <defs>
-          <pattern id="wall-end" width="194" height="132" patternUnits="userSpaceOnUse">
-            <path
-              className="draw-panel"
-              d="M14 132 V28 q15 -20 30 0 q15 10 30 0 q15 -20 30 0 q15 10 30 0 q15 -20 30 0 q15 10 30 0 V132 Z"
-            />
-            <path className="draw-joint" d="M14 54 H194 M14 80 H194 M14 106 H194" />
-            <rect className="draw-post" x="0" y="8" width="14" height="124" />
+          {/* One post and the panels to its right. The post is 16 wide, so it starts 8 before the middle. */}
+          <pattern id="wall-end" x="-8" width="196" height="132" patternUnits="userSpaceOnUse">
+            <path className="draw-panel" d={`M16 132 V33 ${wave(180, 4, 20)} V132 Z`} />
+            <path className="draw-joint" d="M16 54 H196 M16 80 H196 M16 106 H196" />
+            <path className="draw-groove" d="M17.5 36 V132 M194.5 36 V132" />
+            <path className="draw-post" d="M0.5 133 V13 q0 -5 5 -5 h5 q5 0 5 5 V133 Z" />
           </pattern>
         </defs>
-        <rect width="100%" height="132" fill="url(#wall-end)" />
+        {/* Inside this one, 0 is the middle of the screen */}
+        <svg x="50%" overflow="visible">
+          <rect x="-50%" width="100%" height="132" fill="url(#wall-end)" />
+        </svg>
       </svg>
     </div>
   );

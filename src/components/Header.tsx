@@ -1,14 +1,25 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
 import logo from '../assets/images/logo.webp';
 import { BUSINESS_NAME } from '../config/business';
-import { PHONE_MAIN } from '../config/contact';
+import { PHONE_MAIN, PHONE_SECOND } from '../config/contact';
 import { useStrings } from '../i18n';
 import type { Page } from '../routes';
 
 export function Header({ page }: { page: Page }) {
   const t = useStrings();
+
+  // A tap outside the menu closes it without any script (see .nav-mobile in site.css). This adds the Escape key.
   const menu = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || !menu.current?.open) return;
+      menu.current.open = false;
+      menu.current.querySelector('summary')?.focus();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
 
   const links = t.nav.map(({ label, href }) => (
     <a key={href} href={href} aria-current={href === page.path ? 'page' : undefined}>
@@ -24,6 +35,17 @@ export function Header({ page }: { page: Page }) {
     </a>
   );
 
+  const phones = (
+    <div className="phones">
+      {[PHONE_MAIN, PHONE_SECOND].map((phone) => (
+        <a key={phone.href} href={phone.href} className={`button ${phone === PHONE_MAIN ? 'button-brick' : 'button-outline'}`}>
+          <Phone aria-hidden="true" />
+          {phone.label}
+        </a>
+      ))}
+    </div>
+  );
+
   return (
     <header className="site-header" data-track="header">
       <div className="wrap site-header-row">
@@ -34,10 +56,7 @@ export function Header({ page }: { page: Page }) {
         <nav className="nav-desktop" aria-label={t.menu}>
           {links}
           {langLink}
-          <a href={PHONE_MAIN.href} className="button button-brick">
-            <Phone aria-hidden="true" />
-            {PHONE_MAIN.label}
-          </a>
+          {phones}
         </nav>
         {/* details/summary opens without JavaScript */}
         <div className="nav-phone">
@@ -49,6 +68,7 @@ export function Header({ page }: { page: Page }) {
             </summary>
             <nav aria-label={t.menu} onClick={() => menu.current?.removeAttribute('open')}>
               {links}
+              {phones}
             </nav>
           </details>
         </div>

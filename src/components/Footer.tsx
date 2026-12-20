@@ -1,4 +1,5 @@
 import React from 'react';
+import { Phone } from 'lucide-react';
 import { ADDRESS_LINES, BUSINESS_NAME, EMAILS } from '../config/business';
 import { PHONE_MAIN, PHONE_SECOND } from '../config/contact';
 import { products, ProductKey } from '../config/prices';
@@ -20,6 +21,31 @@ export function Footer() {
           <p>{t.footerAbout}</p>
           <p>{t.gst}</p>
         </div>
+        <div>
+          <h2>{t.contactHeading}</h2>
+          <ul className="footer-phones">
+            {[PHONE_MAIN, PHONE_SECOND].map(({ href, label }) => (
+              <li key={href}>
+                <a href={href}>
+                  <Phone aria-hidden="true" />
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <ul className="footer-emails">
+            {EMAILS.map((email) => (
+              <li key={email}>
+                <a href={`mailto:${email}`}>{email}</a>
+              </li>
+            ))}
+          </ul>
+          <address>
+            {ADDRESS_LINES.map((line) => (
+              <span key={line}>{line}</span>
+            ))}
+          </address>
+        </div>
         <nav aria-label={t.pagesHeading}>
           <h2>{t.pagesHeading}</h2>
           <ul>
@@ -38,26 +64,6 @@ export function Footer() {
             </li>
           </ul>
         </nav>
-        <div>
-          <h2>{t.contactHeading}</h2>
-          <ul>
-            {[PHONE_MAIN, PHONE_SECOND].map(({ href, label }) => (
-              <li key={href}>
-                <a href={href}>{label}</a>
-              </li>
-            ))}
-            {EMAILS.map((email) => (
-              <li key={email} className="footer-email">
-                <a href={`mailto:${email}`}>{email}</a>
-              </li>
-            ))}
-          </ul>
-          <address>
-            {ADDRESS_LINES.map((line) => (
-              <span key={line}>{line}</span>
-            ))}
-          </address>
-        </div>
       </div>
       <p className="wrap footer-end" suppressHydrationWarning>
         © {new Date().getFullYear()} {BUSINESS_NAME}

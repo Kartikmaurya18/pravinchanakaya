@@ -24,16 +24,20 @@ All page text is in `src/content/`, with the English and Hindi side by side. Hin
 | A price | `src/config/prices.ts`, without GST. `null` shows "Ask for price" |
 | The wall heights offered | `WALL_HEIGHTS` in `src/config/prices.ts`. The calculator, the price chart and the text all use it |
 | The GST percent | `GST_PERCENT` in `src/config/prices.ts`. It is added on top of every price, and every total on the site includes it |
-| Phone or WhatsApp number | `src/config/contact.ts` |
+| Phone or WhatsApp number | `src/config/contact.ts`. `PHONE_MAIN` comes first everywhere, and every Call button dials it. WhatsApp has its own line |
 | Address, hours, email | `src/config/business.ts` |
 | Text of any page, English and Hindi | `src/content/` |
 | Menu, footer, form and calculator text | `src/content/strings.ts` |
 | Page layout | `src/pages/` |
 | Page titles and descriptions, in both languages | `src/routes.ts` |
-| Colours and layout | `src/styles/site.css` |
+| Colours and layout | `src/styles/site.css`. It starts with the phone, and adds wider screens at 700, 900 and 1100 px |
+| Fonts | `src/styles/fonts.css`. The light font files in `src/assets/fonts/` are made by `scripts/fonts.py` |
+| The drawn walls, in the calculator and above the footer | `src/components/Drawings.tsx` |
 | Price calculator (the दाम section) | `src/components/DaamCalculator.tsx`, text in `src/content/daam.ts`, districts in `src/config/districts.ts`. The rate comes from `src/config/prices.ts` |
 
 When you edit a page, also change its `updated` date in `src/routes.ts`. The sitemap uses it.
+
+Every page is made for a phone first. After a change to the layout, look at it 320, 390, 768 and 1366 px wide and on a phone held sideways, in both languages.
 
 ## Add a page
 

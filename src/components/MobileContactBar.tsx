@@ -1,36 +1,22 @@
 import React from 'react';
 import { Phone } from 'lucide-react';
 import { PHONE_MAIN, whatsappUrl } from '../config/contact';
-import { daam } from '../content/daam';
-import { useLang, useStrings } from '../i18n';
-import { useLiveQuote } from '../utils/liveQuote';
+import { products, ProductKey } from '../config/prices';
+import { productPages } from '../config/productPages';
+import { useLang, useLocalPath, useStrings } from '../i18n';
+import { useWallLink } from '../utils/wallLink';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
-/** Call and WhatsApp bar fixed to the bottom of the screen on phones. */
-export function MobileContactBar() {
+/** Call and WhatsApp bar fixed to the bottom of the screen, on phones and tablets. */
+export function MobileContactBar({ path }: { path: string }) {
   const t = useStrings();
-  const { withGst } = daam[useLang()];
-  const quote = useLiveQuote();
-  if (quote) {
-    return (
-      <nav className="contact-bar" data-track="mobile_bar" aria-label={t.callOrWhatsapp}>
-        <a href="#daam-price" className="contact-bar-price">
-          <small>{withGst}</small>
-          {quote.price}
-        </a>
-        <a
-          href={quote.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="contact-bar-whatsapp"
-          data-product="boundary-wall"
-        >
-          <WhatsAppIcon />
-          {t.whatsapp}
-        </a>
-      </nav>
-    );
-  }
+  const lang = useLang();
+  const local = useLocalPath();
+  const wallLink = useWallLink();
+  // The general message asks for the size of a wall, so the pages of other products name the product instead
+  const product = (Object.entries(productPages) as [ProductKey, string][]).find(([, page]) => local(page) === path)?.[0];
+  const message = product && product !== 'boundary-wall' ? t.askAbout(products[product].name[lang]) : t.whatsappMessage;
+
   return (
     <nav className="contact-bar" data-track="mobile_bar" aria-label={t.callOrWhatsapp}>
       <a href={PHONE_MAIN.href} className="contact-bar-call">
@@ -38,10 +24,11 @@ export function MobileContactBar() {
         {t.call}
       </a>
       <a
-        href={whatsappUrl(t.whatsappMessage)}
+        href={wallLink ?? whatsappUrl(message)}
         target="_blank"
         rel="noopener noreferrer"
         className="contact-bar-whatsapp"
+        data-product={wallLink ? 'boundary-wall' : product}
       >
         <WhatsAppIcon />
         {t.whatsapp}

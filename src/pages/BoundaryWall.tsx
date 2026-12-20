@@ -45,20 +45,27 @@ export function BoundaryWall() {
       <section className="section" id="compare">
         <div className="wrap">
           <h2>{t.compareHeading}</h2>
-          <table className="compare">
-            <thead>
-              <tr>
-                <td />
-                <th scope="col">{t.comparePrecast}</th>
-                <th scope="col">{t.compareBrick}</th>
+          {/* Browsers forget that this is a table when CSS lays it out for phones, so the roles are written out */}
+          <table className="compare" role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <td role="cell" />
+                <th role="columnheader" scope="col">
+                  {t.comparePrecast}
+                </th>
+                <th role="columnheader" scope="col">
+                  {t.compareBrick}
+                </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {t.compare.map(([label, precast, brick]) => (
-                <tr key={label}>
-                  <th scope="row">{label}</th>
-                  <td data-label={t.comparePrecast}>{precast}</td>
-                  <td data-label={t.compareBrick}>{brick}</td>
+                <tr role="row" key={label}>
+                  <th role="rowheader" scope="row">
+                    {label}
+                  </th>
+                  <td role="cell">{precast}</td>
+                  <td role="cell">{brick}</td>
                 </tr>
               ))}
             </tbody>

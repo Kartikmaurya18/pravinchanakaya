@@ -8,12 +8,10 @@ interface BillProps {
   rate: number;
   quantity: number;
   unit: PricedProduct['unit'];
-  /** On the total, so a calculator can tell when it is on screen */
-  totalRef?: React.Ref<HTMLDivElement>;
 }
 
 /** The price as a short bill: the wall at our rate, the GST on it, then the total. */
-export function Bill({ rate, quantity, unit, totalRef }: BillProps) {
+export function Bill({ rate, quantity, unit }: BillProps) {
   const t = useStrings();
   const { base, gst, total } = addGst(rate * quantity);
   const shownTotal = useCountUp(total);
@@ -31,7 +29,7 @@ export function Bill({ rate, quantity, unit, totalRef }: BillProps) {
           </div>
         </>
       )}
-      <div className="bill-total" ref={totalRef}>
+      <div className="bill-total">
         <dt>{t.total}</dt>
         <dd>
           {/* The moving number is for the eye only */}

@@ -27,7 +27,7 @@ export default function App({ page }: { page: Page }) {
         <page.Component />
       </main>
       <Footer />
-      <MobileContactBar />
+      <MobileContactBar path={page.path} />
     </LangProvider>
   );
 }
