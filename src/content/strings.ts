@@ -9,13 +9,13 @@ const en = {
   ],
   homeHref: '/en/',
   home: 'Home',
-  tagline: 'Boundary walls, Varanasi',
   skip: 'Skip to main content',
   otherLang: { label: 'हिंदी', short: 'हिंदी', lang: 'hi', home: '/' },
   menu: 'Menu',
   breadcrumb: 'Breadcrumb',
   ft: 'ft',
   units: { 'sq ft': 'sq ft', unit: 'unit' },
+  total: 'Total',
   gate: 'Gate',
   call: 'Call',
   whatsapp: 'WhatsApp',
@@ -31,7 +31,6 @@ const en = {
   whatsappMessage: 'Hi, I want a price for a boundary wall.\nLength (ft):\nHeight (ft):\nPlace:\nGate (yes/no):',
   askAbout: (product: string) => `Hi, I want a price for: ${product}`,
   morePhotos: 'Ask for more photos on WhatsApp',
-  voiceHint: 'Typing is hard? Send a voice message on WhatsApp.',
   onThisPage: 'On this page',
   photoOpen: (caption: string) => `Open the photo larger: ${caption}`,
   close: 'Close',
@@ -82,7 +81,7 @@ const en = {
       place: 'Place',
       gate: 'Gate needed',
       fitting: 'Fitting needed',
-      estimate: 'Estimate shown on website',
+      estimate: 'Estimate shown on website, with GST',
       name: 'Name'
     }
   }
@@ -101,13 +100,13 @@ const hi: Strings = {
   ],
   homeHref: '/',
   home: 'मुख्य पेज',
-  tagline: 'आरसीसी बाउंड्री वॉल, वाराणसी',
   skip: 'सीधे मुख्य जानकारी पर जाएँ',
   otherLang: { label: 'English', short: 'EN', lang: 'en', home: '/en/' },
   menu: 'मेन्यू',
   breadcrumb: 'आप यहाँ हैं',
   ft: 'फीट',
   units: { 'sq ft': 'वर्ग फीट', unit: 'यूनिट' },
+  total: 'कुल दाम',
   gate: 'गेट',
   call: 'कॉल करें',
   whatsapp: 'WhatsApp',
@@ -123,7 +122,6 @@ const hi: Strings = {
   whatsappMessage: 'नमस्ते, मुझे बाउंड्री वॉल का रेट चाहिए।\nलंबाई (फीट):\nऊँचाई (फीट):\nगाँव या ज़िला:\nगेट (हाँ/नहीं):',
   askAbout: (product: string) => `नमस्ते, मुझे इसका रेट चाहिए: ${product}`,
   morePhotos: 'WhatsApp पर और फोटो मँगाइए',
-  voiceHint: 'लिखना मुश्किल लगे तो WhatsApp पर वॉइस मैसेज भेज दीजिए।',
   onThisPage: 'इस पेज पर',
   photoOpen: (caption: string) => `फोटो बड़ा करके देखिए: ${caption}`,
   close: 'बंद करें',
@@ -174,7 +172,7 @@ const hi: Strings = {
       place: 'जगह',
       gate: 'गेट चाहिए',
       fitting: 'लगवाना है',
-      estimate: 'वेबसाइट पर दिखा अंदाज़ा',
+      estimate: 'वेबसाइट पर दिखा अंदाज़ा, GST के साथ',
       name: 'नाम'
     }
   }

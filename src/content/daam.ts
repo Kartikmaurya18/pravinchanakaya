@@ -1,4 +1,6 @@
 // Text of the wall price calculator (the दाम section).
+import { GST_LABEL } from '../config/prices';
+
 const en = {
   heading: 'Build your wall, see the price',
   intro: 'Pick what you are protecting, or fill in your own size. The price changes as you go.',
@@ -31,9 +33,8 @@ const en = {
   colours: { bare: 'Bare concrete', teal: 'Peacock', pink: 'Rani pink', indigo: 'Indigo', brick: 'Brick', leaf: 'Leaf' },
   caption: 'Footing depth depends on your soil. The person is 5½ ft tall.',
   summary: (length: string, height: number, area: string) => `${length} ft long × ${height} ft high = ${area} sq ft`,
-  perFoot: (amount: string) => `That is ${amount} for every foot of length.`,
-  note: (rate: string) =>
-    `At ${rate} per sq ft, our listed rate. Freight, the gate and weak ground are extra. Take the final price in writing.`,
+  perFoot: (amount: string) => `That is about ${amount} for every foot of length.`,
+  note: 'Freight, the gate and weak ground are extra. Take the final price in writing.',
   empty: 'Choose a side or enter a length',
   whatsapp: 'Final price on WhatsApp',
   family: 'Send to family',
@@ -42,8 +43,9 @@ const en = {
   save: 'Save photo',
   saved: 'Photo saved',
   ownSize: 'Fill in your own size',
-  estimate: 'Estimate',
+  withGst: 'With GST',
   photoTitle: 'Boundary wall estimate',
+  photoColour: (name: string) => `Colour: ${name} (paint is not in the price)`,
   message: {
     hello: 'Hi, I want a boundary wall.',
     familyTitle: 'Our boundary wall estimate:',
@@ -53,7 +55,7 @@ const en = {
     gate: (width: number) => `Gate: ${width ? `${width} ft` : 'none'}`,
     district: (name: string) => `District: ${name}`,
     colour: (name: string) => `Colour: ${name}`,
-    estimate: (rate: string, amount: string) => `Estimate at ${rate} per sq ft: ${amount}`,
+    estimate: (rate: string, amount: string) => `Estimate at ${rate} per sq ft + ${GST_LABEL}: ${amount}`,
     ask: 'Please tell me the final price with freight.',
     contact: (line: string) => `To ask for the price: ${line}`
   }
@@ -93,9 +95,8 @@ const hi: DaamContent = {
   colours: { bare: 'सादा', teal: 'मोर', pink: 'रानी', indigo: 'नील', brick: 'ईंट', leaf: 'पत्ता' },
   caption: 'नींव की गहराई मिट्टी पर है। आदमी साढ़े पाँच फीट का है।',
   summary: (length: string, height: number, area: string) => `${length} फीट लंबी × ${height} फीट ऊँची = ${area} वर्ग फीट`,
-  perFoot: (amount: string) => `यानी लंबाई के हर फीट पर ${amount}।`,
-  note: (rate: string) =>
-    `${rate} प्रति वर्ग फीट के हिसाब से, जो हमारा दर्ज रेट है। भाड़ा, गेट और कमज़ोर ज़मीन का ख़र्च अलग। पक्का दाम लिखित में लीजिए।`,
+  perFoot: (amount: string) => `यानी लंबाई के हर फीट पर करीब ${amount}।`,
+  note: 'भाड़ा, गेट और कमज़ोर ज़मीन का ख़र्च अलग। पक्का दाम लिखित में लीजिए।',
   empty: 'एक तरफ़ चुनिए या लंबाई भरिए',
   whatsapp: 'WhatsApp पर पक्का दाम',
   family: 'घरवालों को भेजिए',
@@ -104,8 +105,9 @@ const hi: DaamContent = {
   save: 'फ़ोटो सेव',
   saved: 'फ़ोटो सेव हो गई',
   ownSize: 'अपनी नाप भरिए',
-  estimate: 'अंदाज़',
+  withGst: 'GST के साथ',
   photoTitle: 'बाउंड्री वॉल का अंदाज़ा',
+  photoColour: (name: string) => `रंग: ${name} (रंग का ख़र्च दाम में नहीं है)`,
   message: {
     hello: 'नमस्ते, मुझे बाउंड्री वॉल चाहिए।',
     familyTitle: 'हमारी बाउंड्री वॉल का अंदाज़ा:',
@@ -116,7 +118,7 @@ const hi: DaamContent = {
     gate: (width: number) => `गेट: ${width ? `${width} फीट` : 'नहीं'}`,
     district: (name: string) => `ज़िला: ${name}`,
     colour: (name: string) => `रंग: ${name}`,
-    estimate: (rate: string, amount: string) => `${rate} प्रति वर्ग फीट पर अंदाज़: ${amount}`,
+    estimate: (rate: string, amount: string) => `${rate} प्रति वर्ग फीट + ${GST_LABEL} के हिसाब से अंदाज़: ${amount}`,
     ask: 'भाड़े के साथ पक्का दाम बताइए।',
     contact: (line: string) => `दाम पूछने के लिए: ${line}`
   }

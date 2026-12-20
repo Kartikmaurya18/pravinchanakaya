@@ -9,13 +9,13 @@ import { WhatsAppIcon } from './WhatsAppIcon';
 /** Call and WhatsApp bar fixed to the bottom of the screen on phones. */
 export function MobileContactBar() {
   const t = useStrings();
-  const estimate = daam[useLang()].estimate;
+  const { withGst } = daam[useLang()];
   const quote = useLiveQuote();
   if (quote) {
     return (
       <nav className="contact-bar" data-track="mobile_bar" aria-label={t.callOrWhatsapp}>
         <a href="#daam-price" className="contact-bar-price">
-          <small>{estimate}</small>
+          <small>{withGst}</small>
           {quote.price}
         </a>
         <a

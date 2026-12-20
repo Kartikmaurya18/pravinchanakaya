@@ -1,5 +1,5 @@
-// The only place prices are set. The product cards and the quote calculator both read this file.
-// null means the owner has not confirmed the price, and the site shows "Ask for price".
+// The only place prices and the GST percent are set. Every page and both calculators read this file.
+// Prices are without GST. null means the owner has not confirmed the price, and the site shows "Ask for price".
 export interface PricedProduct {
   name: { en: string; hi: string };
   unit: 'sq ft' | 'unit';
@@ -10,7 +10,7 @@ export const products = {
   'boundary-wall': {
     name: { en: 'Precast RCC boundary wall', hi: 'प्रीकास्ट आरसीसी बाउंड्री वॉल' },
     unit: 'sq ft',
-    // Confirmed by the owner on 18 December 2026, for every height from 5 to 8 ft
+    // Confirmed by the owner on 18 December 2026. One rate for every height in WALL_HEIGHTS
     price: 120
   },
   'industrial-wall': {
@@ -40,4 +40,29 @@ export type ProductKey = keyof typeof products;
 /** Rupees per square foot of boundary wall. The दाम calculator, the price page and the Google data all read it. */
 export const WALL_RATE: number = products['boundary-wall'].price;
 
-export const formatRupees = (amount: number) => `₹${amount.toLocaleString('en-IN')}`;
+/**
+ * The wall heights offered at that rate, in feet. Set by the owner on 20 December 2026.
+ * The calculator's buttons, the price chart and "6 to 10 ft" in the text all come from this list.
+ */
+export const WALL_HEIGHTS = [6, 7, 8, 9, 10];
+export const LOWEST_WALL = Math.min(...WALL_HEIGHTS);
+export const HIGHEST_WALL = Math.max(...WALL_HEIGHTS);
+
+/** Added on top of every price above. Set by the owner on 20 December 2026. */
+const GST_PERCENT = 18;
+/** "18% GST", the same in English and Hindi. */
+export const GST_LABEL = `${GST_PERCENT}% GST`;
+
+/** The wall rate with GST in it, in rupees and paise. */
+export const WALL_RATE_WITH_GST = (WALL_RATE * (100 + GST_PERCENT)) / 100;
+
+/** Adds GST to an amount. Whole rupees, so the three figures always add up on screen. */
+export const addGst = (amount: number) => {
+  const base = Math.round(amount);
+  const gst = Math.round((base * GST_PERCENT) / 100);
+  return { base, gst, total: base + gst };
+};
+
+/** ₹1,10,448, or ₹141.60 when there are paise. */
+export const formatRupees = (amount: number) =>
+  `₹${amount.toLocaleString('en-IN', { minimumFractionDigits: Number.isInteger(amount) ? 0 : 2, maximumFractionDigits: 2 })}`;

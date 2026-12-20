@@ -4,18 +4,18 @@ import { ArrowRight, Copy, Download, House, Minus, Plus, School, Sprout, Users, 
 import { BUSINESS_NAME } from '../config/business';
 import { PHONE_MAIN, whatsappUrl } from '../config/contact';
 import { districts, NEARBY_DISTRICTS } from '../config/districts';
-import { formatRupees, WALL_RATE } from '../config/prices';
+import { addGst, formatRupees, GST_LABEL, WALL_HEIGHTS, WALL_RATE } from '../config/prices';
 import { daam } from '../content/daam';
-import { localPath, useLang } from '../i18n';
+import { localPath, useLang, useStrings } from '../i18n';
 import { track } from '../utils/analytics';
 import { setLiveQuote } from '../utils/liveQuote';
-import { useCountUp } from '../utils/useCountUp';
+import { Bill } from './Bill';
 import { WALL_COLOURS, WallColour, WallDrawing } from './Drawings';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 const PRESETS = {
   home: { front: 30, depth: 40, height: 6, Icon: House },
-  farm: { front: 200, depth: 200, height: 5, Icon: Sprout },
+  farm: { front: 200, depth: 200, height: 6, Icon: Sprout },
   godown: { front: 100, depth: 150, height: 8, Icon: Warehouse },
   school: { front: 150, depth: 200, height: 7, Icon: School }
 };
@@ -26,7 +26,6 @@ type Side = (typeof SIDES)[number];
 const MESSAGE_ORDER: Side[] = ['front', 'back', 'left', 'right'];
 const ALL_SIDES: Record<Side, boolean> = { front: true, back: true, left: true, right: true };
 
-const HEIGHTS = [5, 6, 7, 8];
 const GATES = [0, 4, 10, 12];
 const DEFAULT_GATE = 10;
 const MIN = 5;
@@ -91,6 +90,7 @@ interface DaamCalculatorProps {
 export function DaamCalculator({ compact = false, raised = false }: DaamCalculatorProps) {
   const lang = useLang();
   const t = daam[lang];
+  const s = useStrings();
   const id = useId();
   const [mode, setMode] = useState<'plot' | 'length'>('plot');
   const [front, setFront] = useState('30');
@@ -114,7 +114,8 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
     (sides.front ? frontFt : 0) + (sides.back ? frontFt : 0) + (sides.left ? depthFt : 0) + (sides.right ? depthFt : 0);
   const wall = Math.max(0, round(plotMode ? sideTotal - gateWidth : toFeet(length)));
   const area = round(wall * height);
-  const price = Math.round(area * WALL_RATE);
+  /** What the visitor pays for the wall. Every price shown here has GST in it. */
+  const { base, gst, total: price } = addGst(area * WALL_RATE);
   const empty = wall <= 0;
   const allSides = SIDES.every((side) => sides[side]);
   const removedSides = SIDES.filter((side) => !sides[side]).length;
@@ -123,7 +124,6 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
     return plotMode && allSides && frontFt === p.front && depthFt === p.depth && height === p.height && gateWidth === DEFAULT_GATE;
   });
   const districtName = districts.flatMap((group) => group.names).find(([en]) => en === district)?.[lang === 'en' ? 0 : 1];
-  const shownPrice = useCountUp(price);
   const summary = empty ? t.empty : t.summary(figure(wall), height, figure(area));
 
   const choosePreset = (key: Preset) => {
@@ -169,7 +169,7 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
 
   // On phones, the fixed bar shows the price while the choices fill the screen and the price itself does not
   const choicesRef = useRef<HTMLDivElement>(null);
-  const priceRef = useRef<HTMLParagraphElement>(null);
+  const priceRef = useRef<HTMLDivElement>(null);
   const [choosing, setChoosing] = useState(false);
   const [priceSeen, setPriceSeen] = useState(false);
   useEffect(() => {
@@ -221,7 +221,8 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
     await Promise.all([picture.decode(), document.fonts.load('700 40px Mukta'), document.fonts.load('400 30px Mukta')]);
 
     const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = 1080;
+    canvas.width = 1080;
+    canvas.height = 1124;
     const pen = canvas.getContext('2d')!;
     const write = (text: string, y: number, font: string, colour: string) => {
       pen.font = `${font} Mukta, sans-serif`;
@@ -233,14 +234,16 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
     write(t.photoTitle, 92, '700 48px', '#1b1f24');
     pen.drawImage(picture, 60, 124, 960, 591);
     pen.fillStyle = '#ffffff';
-    pen.fillRect(0, 720, 1080, 280);
+    pen.fillRect(0, 720, 1080, 324);
     write(empty ? t.empty : summary, 790, '700 40px', '#1b1f24');
     write(formatRupees(price), 892, '700 104px', '#a83a1c');
-    write(t.note(formatRupees(WALL_RATE)), 942, '400 26px', '#4b525a');
-    if (colour !== 'bare') write(t.message.colour(t.colours[colour]) + `. ${t.colourLabel}`, 982, '400 26px', '#4b525a');
+    const wallLine = `${formatRupees(WALL_RATE)} × ${figure(area)} ${s.units['sq ft']}`;
+    write(`${wallLine} = ${formatRupees(base)} + ${GST_LABEL} ${formatRupees(gst)}`, 942, '700 30px', '#1b1f24');
+    write(t.note, 984, '400 26px', '#4b525a');
+    if (colour !== 'bare') write(t.photoColour(t.colours[colour]), 1022, '400 26px', '#4b525a');
     pen.fillStyle = '#1b1f24';
-    pen.fillRect(0, 1000, 1080, 80);
-    write(`${BUSINESS_NAME}  ·  ${PHONE_MAIN.label}`, 1052, '700 38px', '#ffffff');
+    pen.fillRect(0, 1044, 1080, 80);
+    write(`${BUSINESS_NAME}  ·  ${PHONE_MAIN.label}`, 1096, '700 38px', '#ffffff');
 
     const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/png'));
     if (!blob) return;
@@ -366,8 +369,8 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
             <fieldset className={compact ? 'daam-heights' : 'daam-heights daam-step'}>
               <legend>{t.height}</legend>
               <div className="choice-row">
-                {HEIGHTS.map((h) =>
-                  radio('height', h, height === h, setHeight, t.feet(h), formatRupees(Math.round(wall * h * WALL_RATE)))
+                {WALL_HEIGHTS.map((h) =>
+                  radio('height', h, height === h, setHeight, t.feet(h), formatRupees(addGst(wall * h * WALL_RATE).total))
                 )}
               </div>
             </fieldset>
@@ -421,6 +424,7 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
             <div className="daam-drawing" ref={drawingRef}>
               <WallDrawing height={height} length={wall} gate={gateWidth > 0} label={summary} colour={colour} />
             </div>
+            <p className="draw-note">{t.caption}</p>
             {!compact && (
               <fieldset className="swatches">
                 <legend>{t.colourLabel}</legend>
@@ -442,17 +446,16 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
                 </div>
               </fieldset>
             )}
-            <p className="draw-note">{t.caption}</p>
             <div className="calc-result daam-result" id="daam-price">
               <p className="daam-summary">{summary}</p>
-              <p className="daam-price" ref={priceRef} aria-hidden="true">
-                {formatRupees(shownPrice)}
-              </p>
+              <Bill rate={WALL_RATE} quantity={area} unit="sq ft" totalRef={priceRef} />
               <p className="sr-only" aria-live="polite">
-                {`${summary}. ${formatRupees(price)}`}
+                {`${summary}. ${s.total}: ${formatRupees(price)}`}
               </p>
-              {!empty && !compact && <p className="daam-per-foot">{t.perFoot(formatRupees(height * WALL_RATE))}</p>}
-              <p className="daam-note">{t.note(formatRupees(WALL_RATE))}</p>
+              {!empty && !compact && (
+                <p className="daam-per-foot">{t.perFoot(formatRupees(addGst(height * WALL_RATE).total))}</p>
+              )}
+              <p className="daam-note">{t.note}</p>
               {!empty && (
                 <>
                   <a

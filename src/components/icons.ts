@@ -15,7 +15,7 @@ import {
   Layers,
   MapPin,
   Package,
-  Receipt,
+  ReceiptIndianRupee,
   Route,
   Ruler,
   School,
@@ -52,7 +52,7 @@ export const ICONS = {
   services: Zap,
   distance: Route,
   length: Fence,
-  bill: Receipt
+  bill: ReceiptIndianRupee
 };
 
 export type IconName = keyof typeof ICONS;

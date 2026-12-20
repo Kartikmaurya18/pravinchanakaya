@@ -30,20 +30,22 @@ To restore a removed item, send the fact and the document that supports it.
 
 ## 1. Prices
 
-Confirmed on 18 December 2026: **boundary wall, ₹120 per sq ft, for every height from 5 to 8 ft.** It is live on the product card, the price page, the price calculator and the data Google reads. The other products still show "Ask for price". Prices go in one file, `src/config/prices.ts`.
+Confirmed on 18 December 2026: **boundary wall, ₹120 per sq ft.** Changed on 20 December 2026: **18% GST on top**, which makes it ₹141.60 per sq ft with GST, and heights of **6 to 10 ft** instead of 5 to 8 ft. The site shows the rate as "₹120 + 18% GST", and every total includes the GST. The other products still show "Ask for price". Prices, heights and the GST percent go in one file, `src/config/prices.ts`.
 
 | Product | Old card | Old calculator | Confirmed price |
 | --- | --- | --- | --- |
-| RCC Precast Boundary Wall | ₹120 per sq ft | ₹120 per sq ft | ₹120 per sq ft, 5 to 8 ft |
+| RCC Precast Boundary Wall | ₹120 per sq ft | ₹120 per sq ft | ₹120 per sq ft + 18% GST, 6 to 10 ft |
 | RCC Compound Wall (now part of the boundary wall page) | ₹120 per sq ft | ₹150 per sq ft | |
 | Precast Room Units | ₹120 per unit | ₹25,000 per unit | |
 | Folding Compound Wall | ₹120 per sq ft | ₹180 per sq ft | |
 | Decorative Wall Panels | ₹120 per sq ft | ₹200 per sq ft | |
 | Security Wall Systems (now "Industrial and security wall") | ₹120 per sq ft | ₹220 per sq ft | |
 
-- [ ] What the ₹120 includes: posts, footing, fitting, GST. The site says only that freight, the gate and weak ground are extra.
+- [ ] What the ₹120 includes: posts, footing, fitting. The site says only that GST, freight, the gate and weak ground are extra.
+- [ ] Is GST also charged on freight and on the gate? The calculator adds it to the wall only.
 - [ ] Is the industrial and security wall also ₹120? The calculator's Godown and School examples use the boundary wall rate.
-- [ ] Do you make 4 ft walls, or walls above 8 ft? The calculator offers 5 to 8 ft only.
+- [ ] Is ₹120 also right for 9 and 10 ft walls? The site says it is one rate from 6 to 10 ft.
+- [ ] Do you still make walls below 6 ft, or any above 10 ft? The calculator offers 6 to 10 ft only.
 - [ ] Gate prices, if you want them in the calculator.
 - [ ] The yard's exact location (see section 4). With it, the calculator can show the distance to each district and warn when it is over 200 km.
 - [ ] The price of each other product, and what it includes
@@ -105,4 +107,5 @@ Two captions did not match their photos and were corrected: "Manufacturing Proce
 - [ ] Real photos of the factory, finished walls and installation, with the place and date of each
 - [ ] A photo of a decorative panel. There is none, so the product is listed without one.
 - [ ] The photo of the corner wall (`img5.png`) is no longer used, because the Hindi letters on its board are garbled. Please send the original photo.
+- [ ] The signboard photo on the About page (`img13.png`) is still used, but the small Hindi line on the board is garbled. Please send the original photo.
 - [ ] Are the current photos of your own work? Several look computer-generated or heavily retouched.

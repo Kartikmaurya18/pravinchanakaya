@@ -48,6 +48,8 @@ function product(page: Page) {
           '@type': 'UnitPriceSpecification',
           priceCurrency: 'INR',
           price: item.price,
+          // The rate on the site is without GST
+          valueAddedTaxIncluded: false,
           unitText: item.unit
         },
         seller: { '@id': BUSINESS_ID }

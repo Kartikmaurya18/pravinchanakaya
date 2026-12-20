@@ -11,8 +11,13 @@ import { initAnalytics } from './utils/analytics';
 initAnalytics();
 
 const root = document.getElementById('root')!;
-const app = <App page={findPage(window.location.pathname)} />;
+const page = findPage(window.location.pathname);
+const app = <App page={page} />;
 
-// Built pages already contain their HTML. The dev server starts from an empty page.
+// Built pages already contain their HTML, language and title. The dev server starts from an empty page.
 if (root.firstElementChild) hydrateRoot(root, app);
-else createRoot(root).render(app);
+else {
+  document.documentElement.lang = page.lang;
+  document.title = page.title;
+  createRoot(root).render(app);
+}

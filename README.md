@@ -21,7 +21,9 @@ All page text is in `src/content/`, with the English and Hindi side by side. Hin
 
 | To change | Edit |
 | --- | --- |
-| A price | `src/config/prices.ts`. `null` shows "Ask for price" |
+| A price | `src/config/prices.ts`, without GST. `null` shows "Ask for price" |
+| The wall heights offered | `WALL_HEIGHTS` in `src/config/prices.ts`. The calculator, the price chart and the text all use it |
+| The GST percent | `GST_PERCENT` in `src/config/prices.ts`. It is added on top of every price, and every total on the site includes it |
 | Phone or WhatsApp number | `src/config/contact.ts` |
 | Address, hours, email | `src/config/business.ts` |
 | Text of any page, English and Hindi | `src/content/` |

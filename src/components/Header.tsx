@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { Languages, Menu, Phone } from 'lucide-react';
+import { Menu, Phone, X } from 'lucide-react';
 import logo from '../assets/images/logo.webp';
 import { BUSINESS_NAME } from '../config/business';
 import { PHONE_MAIN } from '../config/contact';
@@ -20,7 +20,6 @@ export function Header({ page }: { page: Page }) {
   const { label, short, lang, home } = t.otherLang;
   const langLink = (
     <a href={page.alternate ?? home} lang={lang} hrefLang={lang} className="lang-link" aria-label={short === label ? undefined : `${short}, ${label}`}>
-      <Languages aria-hidden="true" />
       {short}
     </a>
   );
@@ -30,10 +29,7 @@ export function Header({ page }: { page: Page }) {
       <div className="wrap site-header-row">
         <a href={t.homeHref} className="brand">
           <img src={logo} alt="" width={48} height={48} />
-          <span>
-            <span className="brand-name">{BUSINESS_NAME}</span>
-            <span className="brand-tagline">{t.tagline}</span>
-          </span>
+          <span className="brand-name">{BUSINESS_NAME}</span>
         </a>
         <nav className="nav-desktop" aria-label={t.menu}>
           {links}
@@ -49,6 +45,7 @@ export function Header({ page }: { page: Page }) {
           <details className="nav-mobile" ref={menu}>
             <summary aria-label={t.menu}>
               <Menu aria-hidden="true" />
+              <X aria-hidden="true" />
             </summary>
             <nav aria-label={t.menu} onClick={() => menu.current?.removeAttribute('open')}>
               {links}

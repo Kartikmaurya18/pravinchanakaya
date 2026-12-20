@@ -284,20 +284,20 @@ img {
   background: none;
 }
 
-.brand > span > span {
-  display: block;
-}
-
 .brand-name {
+  /* This font's letters sit high in their line; the space brings them level with the logo */
+  padding-top: 0.3em;
   font-family: var(--display);
   font-size: clamp(16px, 4.6vw, 22px);
   font-weight: 800;
   letter-spacing: -0.01em;
 }
 
-.brand-tagline {
-  font-size: 15px;
-  color: var(--muted);
+/* Here the full menu leaves little room, so the name is smaller and stays on one line */
+@media (min-width: 900px) and (max-width: 999.98px) {
+  .brand-name {
+    font-size: 16.5px;
+  }
 }
 
 .nav-desktop {
@@ -355,6 +355,12 @@ img {
 }
 
 .nav-mobile summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Three lines when the menu is closed, a cross when it is open */
+.nav-mobile:not([open]) > summary svg:last-child,
+.nav-mobile[open] > summary svg:first-child {
   display: none;
 }
 
@@ -561,13 +567,6 @@ img {
   font-size: 24px;
   font-weight: 800;
   line-height: 1.3;
-}
-
-.calc-price {
-  font-family: var(--display);
-  font-size: 36px;
-  font-weight: 800;
-  line-height: 1.2;
 }
 
 /* Drawings */
@@ -952,48 +951,21 @@ td {
   margin-bottom: 20px;
 }
 
-/* Price page */
+/* Price page: the price of 100 ft of wall at each height. On a phone, a row each, over a line that grows with the height */
 .heights {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  align-items: end;
-  gap: 10px;
-  margin: 28px 0 0;
+  gap: 8px;
+  margin: 12px 0 0;
   padding: 0;
-  border-bottom: 8px solid var(--ground);
   list-style: none;
 }
 
 .heights li {
-  display: flex;
-  flex-direction: column-reverse;
-  text-align: center;
-}
-
-/* One line for every foot of height */
-.heights-wall {
   display: grid;
-  place-items: center;
-  height: calc(var(--ft) * var(--foot));
-  --foot: 24px;
-  border-inline: 8px solid #c4c1b9;
-  background: repeating-linear-gradient(to top, #e4e2dd 0 calc(var(--foot) - 2px), #b5b2aa calc(var(--foot) - 2px) var(--foot));
-  font-family: var(--display);
-  font-size: clamp(20px, 3vw, 34px);
-  font-weight: 800;
-  line-height: 1;
-}
-
-.heights-wall b {
-  padding: 6px 12px 2px;
-  border-radius: 6px;
-  background: var(--white);
-}
-
-.heights-area {
-  padding-bottom: 8px;
-  font-weight: 700;
-  line-height: 1.25;
+  grid-template-columns: 4em 1fr auto;
+  align-items: baseline;
+  padding: 8px 0;
+  background: linear-gradient(var(--ground) 0 0) no-repeat 0 100% / calc(100% * var(--ft) / var(--highest)) 4px;
 }
 
 .example {
@@ -1419,8 +1391,45 @@ address span {
     border-bottom: 0;
   }
 
+  /* A wide screen has room to draw each wall standing, with one line for every foot */
+  .heights {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    align-items: end;
+    gap: 10px;
+    margin-top: 28px;
+    border-bottom: 8px solid var(--ground);
+  }
+
+  .heights li {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+    background: none;
+    line-height: 1.25;
+    text-align: center;
+  }
+
   .heights-wall {
-    --foot: 34px;
+    --foot: 28px;
+    order: 1;
+    display: grid;
+    place-items: center;
+    height: calc(var(--ft) * var(--foot));
+    margin-top: 8px;
+    border-inline: 8px solid #c4c1b9;
+    background: repeating-linear-gradient(to top, #e4e2dd 0 calc(var(--foot) - 2px), #b5b2aa calc(var(--foot) - 2px) var(--foot));
+    font-family: var(--display);
+    font-size: clamp(20px, 3vw, 34px);
+    line-height: 1;
+  }
+
+  .heights-wall b {
+    padding: 6px 12px 2px;
+    border-radius: 6px;
+    background: var(--white);
+    font-weight: 800;
   }
 
   .footer-grid {
@@ -1765,6 +1774,23 @@ address span {
   border-color: var(--ink);
 }
 
+/* Five heights: three and two, or all five where there is room. A long price moves a tile down instead of running out of it */
+.daam-heights .choice-row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.daam-heights .choice {
+  flex: 1 1 30%;
+  padding-inline: 2px;
+}
+
+@media (min-width: 1200px) {
+  .daam-heights .choice {
+    flex-basis: 0;
+  }
+}
+
 .size-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2044,15 +2070,44 @@ address span {
   line-height: 1.35;
 }
 
-/* Mukta, so that 1 and 9 can never be confused */
-.daam-price {
-  margin: 4px 0 6px !important;
-  color: #ffb51f;
-  font-family: Mukta, sans-serif;
-  font-size: clamp(44px, 6.4vw, 62px);
-  font-weight: 700;
-  line-height: 1.05;
+/* The price as a bill: the amounts line up on the right, the total is largest */
+.bill {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.bill > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 16px;
+}
+
+.bill dd {
+  margin: 0 0 0 auto;
   font-variant-numeric: tabular-nums;
+}
+
+.bill > div:not(.bill-total) dt {
+  font-weight: 400;
+}
+
+.bill > .bill-total:not(:first-child) {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid rgb(255 255 255 / 30%);
+}
+
+/* Mukta, so that 1 and 9 can never be confused */
+.bill-total dd {
+  color: #ffb51f;
+  font-size: clamp(42px, 6.4vw, 62px);
+  font-variant-numeric: normal;
+  line-height: 1.05;
 }
 
 .daam-per-foot {
@@ -2126,7 +2181,6 @@ address span {
   background: var(--ink);
   font-size: 21px;
   line-height: 1.1;
-  font-variant-numeric: tabular-nums;
 }
 
 .contact-bar-price small {
@@ -2173,6 +2227,11 @@ address span {
 @media (min-width: 900px) {
   .daam .panel-main {
     padding-bottom: 40px;
+  }
+
+  /* Shorter than the bill beside it, so it sits in the middle */
+  .daam-compact .panel-main {
+    align-content: center;
   }
 
   .swatches.swatches {
@@ -2422,34 +2481,21 @@ address span {
   height: 20px;
 }
 
-/* Language switch: a pill with an icon, so it does not read as a page */
+/* Language switch: a pill, so it does not read as a page */
 .lang-link {
-  gap: 6px;
   border: 1.5px solid var(--line);
   border-radius: 999px;
   font-weight: 700;
 }
 
-.lang-link svg {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  color: var(--brick);
-}
-
 /* "हिंदी" and "EN" take the same room, so the name fits on one line in both languages */
 .nav-phone .lang-link {
   padding-inline: 8px;
+  text-decoration: none;
 }
 
 .nav-phone .lang-link:hover {
   border-color: var(--ink);
-}
-
-@media (max-width: 379.98px) {
-  .nav-phone .lang-link svg {
-    display: none;
-  }
 }
 
 @media (min-width: 768px) {
@@ -2824,18 +2870,25 @@ address span {
     grid-template-columns: repeat(4, 1fr);
   }
 
-  .features-4 li {
+  .features-4 li:has(.icon-badge) {
     flex-direction: column;
     align-items: flex-start;
   }
 }
 
 /* Homepage first screen: name, rate and WhatsApp all before the first scroll */
-.hero-sub {
-  max-width: 36ch;
-  margin: 10px 0 0;
-  font-size: 18px;
-  line-height: 1.5;
+/* The heading is short, so it is large and still fits on one line */
+.home-hero h1 {
+  font-size: clamp(34px, 10.8vw, 56px);
+}
+
+:lang(hi) .home-hero h1 {
+  font-size: clamp(38px, 12.4vw, 60px);
+}
+
+/* Together the two buttons are as wide as the card above them */
+.home-hero .button {
+  flex: 1 1 auto;
 }
 
 .price-badge {
@@ -2843,7 +2896,7 @@ address span {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 2px 10px;
-  margin: 20px 0 16px;
+  margin: 0 0 16px;
   padding: 12px 16px 14px;
   border-radius: 12px;
   background: var(--white);
@@ -2855,7 +2908,6 @@ address span {
   font-size: 42px;
   font-weight: 700;
   line-height: 1;
-  font-variant-numeric: tabular-nums;
 }
 
 .price-badge-unit {
@@ -2869,23 +2921,6 @@ address span {
   color: var(--muted);
   font-size: 15px;
   line-height: 1.4;
-}
-
-/* Under WhatsApp buttons: a voice message is easier than typing Hindi */
-.voice-hint {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin: 12px 0 0;
-  font-size: 15px;
-  line-height: 1.45;
-}
-
-.voice-hint svg {
-  flex: none;
-  width: 18px;
-  height: 18px;
-  margin-top: 2px;
 }
 
 /* Full calculator: numbered steps, counted by CSS so a hidden step leaves no gap */
@@ -2919,8 +2954,15 @@ address span {
   vertical-align: 1px;
 }
 
+/* Floated, or the line above a step would run through its heading */
 .daam-step > legend {
+  float: left;
+  width: 100%;
   font-size: 18px;
+}
+
+.daam-step > legend + * {
+  clear: both;
 }
 
 .daam-district.daam-step > span:first-child {
@@ -3132,8 +3174,12 @@ address span {
 }
 
 @media (min-width: 900px) {
-  .price-badge {
-    margin-top: 0;
+  .home-hero h1 {
+    font-size: clamp(52px, 5.8vw, 76px);
+  }
+
+  :lang(hi) .home-hero h1 {
+    font-size: clamp(58px, 6.6vw, 88px);
   }
 
   .jumps {

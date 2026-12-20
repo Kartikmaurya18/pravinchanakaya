@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { whatsappUrl } from '../config/contact';
-import { formatRupees, products, PricedProduct, ProductKey } from '../config/prices';
+import { addGst, formatRupees, products, PricedProduct, ProductKey } from '../config/prices';
 import { daam } from '../content/daam';
 import { useLang, useStrings } from '../i18n';
 import { track } from '../utils/analytics';
+import { Bill } from './Bill';
 import { RoomDrawing, WallDrawing } from './Drawings';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
@@ -47,7 +48,7 @@ export function QuoteCalculator({ initialProduct = 'boundary-wall', raised = fal
   const size = isWall
     ? t.wallSize(form.height, form.length, amount.toLocaleString('en-IN'))
     : t.rooms(amount);
-  const total = product.price === null ? null : product.price * amount;
+  const total = product.price === null ? null : addGst(product.price * amount).total;
 
   // Waits until typing stops, so one calculation is one event
   useEffect(() => {
@@ -146,8 +147,12 @@ export function QuoteCalculator({ initialProduct = 'boundary-wall', raised = fal
             {ready ? (
               <>
                 <p className="calc-size">{size}</p>
-                {total !== null && <p className="calc-price">{formatRupees(total)}</p>}
-                {product.price !== null && <p>{daam[lang].note(formatRupees(product.price))}</p>}
+                {product.price !== null && (
+                  <>
+                    <Bill rate={product.price} quantity={amount} unit={product.unit} />
+                    <p className="daam-note">{daam[lang].note}</p>
+                  </>
+                )}
                 <a
                   href={whatsappUrl(`${t.messageTitle}\n${message}`)}
                   target="_blank"

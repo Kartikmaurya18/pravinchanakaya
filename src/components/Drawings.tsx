@@ -137,7 +137,7 @@ export function WallDrawing({ height, length, gate, label, colour = 'bare' }: Wa
       <text {...text} x="121" y={(top + GROUND) / 2 + 6} textAnchor="end">
         {`${height || '?'} ${t.ft}`}
       </text>
-      <path fill="none" stroke={INK} strokeWidth="2" d={`M${LEFT} 294 H${RIGHT} M${LEFT} 288 v12 M${RIGHT} 288 v12`} />
+      <path fill="none" stroke={INK} strokeWidth="2" d={`M${LEFT} 286 H${RIGHT} M${LEFT} 280 v12 M${RIGHT} 280 v12`} />
       <text {...text} x={(LEFT + RIGHT) / 2} y="316" textAnchor="middle">
         {`${length ? length.toLocaleString('en-IN') : '?'} ${t.ft}`}
       </text>

@@ -4,12 +4,13 @@ import { CallToAction } from '../components/ContactButtons';
 import { PlotDrawing } from '../components/Drawings';
 import { DaamCalculator } from '../components/DaamCalculator';
 import { IconCards, SectionHead } from '../components/IconCards';
-import { formatRupees, WALL_RATE } from '../config/prices';
+import { addGst, formatRupees, HIGHEST_WALL, WALL_HEIGHTS, WALL_RATE } from '../config/prices';
 import { price } from '../content/price';
-import { useLang } from '../i18n';
+import { useLang, useStrings } from '../i18n';
 
 export function Price() {
   const t = price[useLang()];
+  const s = useStrings();
   return (
     <>
       <section className="page-head page-head-tall">
@@ -23,20 +24,20 @@ export function Price() {
         <div className="wrap">
           <h2>{t.areaHeading}</h2>
           <p className="lead">{t.areaText}</p>
-          <ul className="heights">
-            {t.areaRows.map(([height, area]) => (
-              // Each block is drawn as tall as its wall, so the four can be compared
-              <li key={height} style={{ '--ft': parseInt(height, 10) } as React.CSSProperties}>
-                <span className="heights-wall">
-                  <b>{height}</b>
-                </span>
-                <span className="heights-area">
-                  {area}
-                  <br />
-                  {formatRupees(parseInt(area.replace(/,/g, ''), 10) * WALL_RATE)}
-                </span>
-              </li>
-            ))}
+          {/* Each wall is drawn to scale, so they can be compared */}
+          <ul className="heights" style={{ '--highest': HIGHEST_WALL } as React.CSSProperties}>
+            {WALL_HEIGHTS.map((feet) => {
+              const area = feet * 100;
+              return (
+                <li key={feet} style={{ '--ft': feet } as React.CSSProperties}>
+                  <span className="heights-wall">
+                    <b>{`${feet} ${s.ft}`}</b>
+                  </span>
+                  <span>{`${area.toLocaleString('en-IN')} ${s.units['sq ft']}`}</span>
+                  <b>{formatRupees(addGst(area * WALL_RATE).total)}</b>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>

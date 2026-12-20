@@ -1,11 +1,11 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
-import { CallToAction, ContactButtons, VoiceHint } from '../components/ContactButtons';
+import { CallToAction, ContactButtons } from '../components/ContactButtons';
 import { Photo } from '../components/Photo';
 import { PhotoGrid } from '../components/PhotoGrid';
 import { DaamCalculator } from '../components/DaamCalculator';
 import { whatsappUrl } from '../config/contact';
-import { formatRupees, products, PricedProduct, ProductKey, WALL_RATE } from '../config/prices';
+import { formatRupees, GST_LABEL, products, PricedProduct, ProductKey, WALL_RATE } from '../config/prices';
 import { PHOTO_SIZES } from '../config/photos';
 import { productPages } from '../config/productPages';
 import { home } from '../content/home';
@@ -28,19 +28,17 @@ export function Home() {
     <>
       <section className="home-hero" data-track="hero">
         <div className="wrap split">
-          <div>
-            <h1>{t.heading}</h1>
-            <p className="hero-sub">{t.intro}</p>
-          </div>
+          <h1>{t.heading}</h1>
           <div>
             {/* The first question is the rate, so it is answered on the first screen */}
             <p className="price-badge">
               <span className="price-badge-amount">{formatRupees(WALL_RATE)}</span>
-              <span className="price-badge-unit">{t.priceUnit}</span>
+              <span className="price-badge-unit">
+                {t.priceUnit} + {GST_LABEL}
+              </span>
               <span className="price-badge-note">{t.priceNote}</span>
             </p>
             <ContactButtons />
-            <VoiceHint />
           </div>
         </div>
         <Photo name="hero" alt={t.heroAlt} sizes="100vw" eager />
@@ -67,7 +65,7 @@ export function Home() {
                     </h3>
                     <p>{card.text}</p>
                     <p className="card-end">
-                      {item.price === null ? t.askForPrice : `${formatRupees(item.price)} / ${s.units[item.unit]}`}
+                      {item.price === null ? t.askForPrice : `${formatRupees(item.price)} / ${s.units[item.unit]} + ${GST_LABEL}`}
                       <ArrowRight aria-hidden="true" />
                     </p>
                   </div>

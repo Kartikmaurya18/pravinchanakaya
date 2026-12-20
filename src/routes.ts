@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import type { ProductKey } from './config/prices';
+import { formatRupees, GST_LABEL, HIGHEST_WALL, LOWEST_WALL, ProductKey, WALL_RATE } from './config/prices';
 import { localPath, type Lang } from './i18n';
 import { About } from './pages/About';
 import { BoundaryWall } from './pages/BoundaryWall';
@@ -49,10 +49,12 @@ interface PageEntry {
   en: PageText;
 }
 
+const rate = formatRupees(WALL_RATE);
+
 const entries: PageEntry[] = [
   {
     path: '/',
-    updated: '2026-12-19',
+    updated: '2026-12-20',
     Component: Home,
     hi: {
       title: 'रेडीमेड बाउंड्री वॉल, वाराणसी | Chanakya Cement Products',
@@ -67,7 +69,7 @@ const entries: PageEntry[] = [
   },
   {
     path: '/products/precast-boundary-wall/',
-    updated: '2026-12-19',
+    updated: '2026-12-20',
     product: { key: 'boundary-wall', photoName: 'img3' },
     Component: BoundaryWall,
     hi: {
@@ -85,7 +87,7 @@ const entries: PageEntry[] = [
   },
   {
     path: '/products/industrial-wall/',
-    updated: '2026-12-19',
+    updated: '2026-12-20',
     product: { key: 'industrial-wall', photoName: 'img9' },
     Component: IndustrialWall,
     hi: {
@@ -103,7 +105,7 @@ const entries: PageEntry[] = [
   },
   {
     path: '/products/precast-room/',
-    updated: '2026-12-19',
+    updated: '2026-12-20',
     product: { key: 'room-units', photoName: 'img10' },
     Component: PrecastRoom,
     hi: {
@@ -121,24 +123,24 @@ const entries: PageEntry[] = [
   },
   {
     path: '/boundary-wall-price/',
-    updated: '2026-12-19',
+    updated: '2026-12-20',
     Component: Price,
     hi: {
-      title: 'रेडीमेड बाउंड्री वॉल रेट: ₹120 प्रति वर्ग फीट | Chanakya Cement',
+      title: `रेडीमेड बाउंड्री वॉल रेट: ${rate} प्रति वर्ग फीट + GST | Chanakya Cement`,
       description:
-        'रेडीमेड बाउंड्री वॉल ₹120 प्रति वर्ग फीट, 5 से 8 फीट ऊँचाई तक। अपनी दीवार का दाम निकालिए, जानिए क्या अलग लगता है, और WhatsApp पर पक्का दाम लीजिए।',
+        `रेडीमेड बाउंड्री वॉल ${rate} प्रति वर्ग फीट + ${GST_LABEL}, ${LOWEST_WALL} से ${HIGHEST_WALL} फीट ऊँचाई तक। GST जोड़कर अपनी दीवार का दाम निकालिए, और WhatsApp पर पक्का दाम लीजिए।`,
       crumb: 'बाउंड्री वॉल का रेट'
     },
     en: {
-      title: 'Boundary Wall Price: ₹120 per sq ft | Chanakya Cement Products',
+      title: `Boundary Wall Price: ${rate} per sq ft + GST | Chanakya Cement`,
       description:
-        'Readymade boundary wall at ₹120 per sq ft, from 5 to 8 ft high. Work out the price of your wall, see what is extra, and get the final price on WhatsApp.',
+        `Readymade boundary wall at ${rate} per sq ft + ${GST_LABEL}, from ${LOWEST_WALL} to ${HIGHEST_WALL} ft high. Work out the price of your wall with GST, and get the final price on WhatsApp.`,
       crumb: 'Boundary wall price'
     }
   },
   {
     path: '/about/',
-    updated: '2026-12-19',
+    updated: '2026-12-20',
     Component: About,
     hi: {
       title: 'Chanakya Cement Products के बारे में | वाराणसी में प्रीकास्ट दीवार',
