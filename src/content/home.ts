@@ -1,13 +1,14 @@
 // Homepage text and photos.
-import { addGst, formatRupees, GST_LABEL, HIGHEST_WALL, LOWEST_WALL, ProductKey, WALL_RATE } from '../config/prices';
+import { addGst, formatRupees, GST_LABEL, HIGHEST_AT_RATE, LOWEST_WALL, ProductKey, TALL_WALL, WALL_RATE } from '../config/prices';
 
 /** The wall in the first question: 130 ft long and 6 ft high */
 const example = addGst(130 * 6 * WALL_RATE);
+const tallRate = formatRupees(TALL_WALL.rate);
 
 const en = {
   heading: 'RCC boundary wall',
   priceUnit: 'per sq ft',
-  priceNote: `One rate from ${LOWEST_WALL} to ${HIGHEST_WALL} ft high. Freight, the gate and weak ground are extra.`,
+  priceNote: `From ${LOWEST_WALL} to ${HIGHEST_AT_RATE} ft high. A ${TALL_WALL.height} ft wall is ${tallRate} + GST. Freight, the gate and weak ground are extra.`,
   heroAlt: 'Precast boundary wall with a wave-shaped top',
   productsHeading: 'What we make',
   products: {
@@ -46,7 +47,7 @@ const en = {
   faq: [
     {
       q: 'How much does a boundary wall cost?',
-      a: `Our listed rate is ${formatRupees(WALL_RATE)} per square foot of wall + ${GST_LABEL}, from ${LOWEST_WALL} to ${HIGHEST_WALL} ft high. A wall 130 ft long and 6 ft high is 780 sq ft. That is ${formatRupees(example.base)} + ${formatRupees(example.gst)} GST = ${formatRupees(example.total)}. Freight, the gate and weak ground are extra, so take the final price in writing.`
+      a: `Our listed rate is ${formatRupees(WALL_RATE)} per square foot of wall + ${GST_LABEL}, from ${LOWEST_WALL} to ${HIGHEST_AT_RATE} ft high. A ${TALL_WALL.height} ft wall is ${tallRate} per square foot + ${GST_LABEL}. A wall 130 ft long and 6 ft high is 780 sq ft. That is ${formatRupees(example.base)} + ${formatRupees(example.gst)} GST = ${formatRupees(example.total)}. Freight, the gate and weak ground are extra, so take the final price in writing.`
     },
     {
       q: 'Do you fit the wall too?',
@@ -78,7 +79,7 @@ export type HomeContent = typeof en;
 const hi: HomeContent = {
   heading: 'RCC बाउंड्री वॉल',
   priceUnit: 'प्रति वर्ग फीट',
-  priceNote: `${LOWEST_WALL} से ${HIGHEST_WALL} फीट तक एक ही रेट। भाड़ा, गेट और कमज़ोर ज़मीन का ख़र्च अलग।`,
+  priceNote: `${LOWEST_WALL} से ${HIGHEST_AT_RATE} फीट तक यही रेट, ${TALL_WALL.height} फीट पर ${tallRate} + GST। भाड़ा, गेट और कमज़ोर ज़मीन का ख़र्च अलग।`,
   heroAlt: 'लहरदार ऊपरी किनारे वाली प्रीकास्ट दीवार',
   productsHeading: 'हम क्या बनाते हैं',
   products: {
@@ -117,7 +118,7 @@ const hi: HomeContent = {
   faq: [
     {
       q: 'बाउंड्री वॉल बनाने में कितना खर्च आएगा?',
-      a: `हमारा दर्ज रेट ${formatRupees(WALL_RATE)} प्रति वर्ग फीट + ${GST_LABEL} है, ${LOWEST_WALL} से ${HIGHEST_WALL} फीट ऊँचाई तक। 130 फीट लंबी और 6 फीट ऊँची दीवार 780 वर्ग फीट की हुई, यानी ${formatRupees(example.base)} + ${formatRupees(example.gst)} GST = ${formatRupees(example.total)}। भाड़ा, गेट और कमज़ोर ज़मीन का ख़र्च अलग है, इसलिए पक्का दाम लिखित में लीजिए।`
+      a: `हमारा दर्ज रेट ${formatRupees(WALL_RATE)} प्रति वर्ग फीट + ${GST_LABEL} है, ${LOWEST_WALL} से ${HIGHEST_AT_RATE} फीट ऊँचाई तक। ${TALL_WALL.height} फीट ऊँची दीवार का रेट ${tallRate} प्रति वर्ग फीट + ${GST_LABEL} है। 130 फीट लंबी और 6 फीट ऊँची दीवार 780 वर्ग फीट की हुई, यानी ${formatRupees(example.base)} + ${formatRupees(example.gst)} GST = ${formatRupees(example.total)}। भाड़ा, गेट और कमज़ोर ज़मीन का ख़र्च अलग है, इसलिए पक्का दाम लिखित में लीजिए।`
     },
     {
       q: 'क्या दीवार आप ही लगाते हैं?',

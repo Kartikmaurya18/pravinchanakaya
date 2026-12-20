@@ -2,11 +2,11 @@ import React, { useEffect, useRef } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
 import logo from '../assets/images/logo.webp';
 import { BUSINESS_NAME } from '../config/business';
-import { PHONE_MAIN, PHONE_SECOND } from '../config/contact';
+import { PHONE_MAIN } from '../config/contact';
 import { useStrings } from '../i18n';
 import type { Page } from '../routes';
 
-export function Header({ page }: { page: Page }) {
+export function Header({ page, phones }: { page: Page; phones: (typeof PHONE_MAIN)[] }) {
   const t = useStrings();
 
   // A tap outside the menu closes it without any script (see .nav-mobile in site.css). This adds the Escape key.
@@ -35,9 +35,9 @@ export function Header({ page }: { page: Page }) {
     </a>
   );
 
-  const phones = (
+  const phoneButtons = (
     <div className="phones">
-      {[PHONE_MAIN, PHONE_SECOND].map((phone) => (
+      {phones.map((phone) => (
         <a key={phone.href} href={phone.href} className={`button ${phone === PHONE_MAIN ? 'button-brick' : 'button-outline'}`}>
           <Phone aria-hidden="true" />
           {phone.label}
@@ -56,7 +56,7 @@ export function Header({ page }: { page: Page }) {
         <nav className="nav-desktop" aria-label={t.menu}>
           {links}
           {langLink}
-          {phones}
+          {phoneButtons}
         </nav>
         {/* details/summary opens without JavaScript */}
         <div className="nav-phone">
@@ -68,7 +68,7 @@ export function Header({ page }: { page: Page }) {
             </summary>
             <nav aria-label={t.menu} onClick={() => menu.current?.removeAttribute('open')}>
               {links}
-              {phones}
+              {phoneButtons}
             </nav>
           </details>
         </div>

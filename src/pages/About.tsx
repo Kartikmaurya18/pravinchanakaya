@@ -86,7 +86,7 @@ export function About() {
                 <p key={line}>{line}</p>
               ))}
             </div>
-            <a href={local('/contact/')} className="visit-more">
+            <a href={local('/contact/')}>
               {t.allContact}
               <ArrowRight aria-hidden="true" />
             </a>

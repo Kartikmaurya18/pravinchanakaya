@@ -4,8 +4,8 @@ import { CallToAction } from '../components/ContactButtons';
 import { PlotDrawing } from '../components/Drawings';
 import { DaamCalculator } from '../components/DaamCalculator';
 import { IconCards, SectionHead } from '../components/IconCards';
-import { addGst, formatRupees, HIGHEST_WALL, WALL_HEIGHTS, WALL_RATE } from '../config/prices';
-import { price } from '../content/price';
+import { addGst, formatRupees, HIGHEST_WALL, WALL_HEIGHTS, wallRate } from '../config/prices';
+import { price, together } from '../content/price';
 import { useLang, useStrings } from '../i18n';
 
 export function Price() {
@@ -28,13 +28,14 @@ export function Price() {
           <ul className="heights" style={{ '--highest': HIGHEST_WALL } as React.CSSProperties}>
             {WALL_HEIGHTS.map((feet) => {
               const area = feet * 100;
+              const rate = wallRate(feet);
               return (
                 <li key={feet} style={{ '--ft': feet } as React.CSSProperties}>
                   <span className="heights-wall">
                     <b>{`${feet} ${s.ft}`}</b>
                   </span>
-                  <span>{`${area.toLocaleString('en-IN')} ${s.units['sq ft']}`}</span>
-                  <b>{formatRupees(addGst(area * WALL_RATE).total)}</b>
+                  <span>{`${formatRupees(rate)} × ${together(`${area.toLocaleString('en-IN')} ${s.units['sq ft']}`)}`}</span>
+                  <b>{formatRupees(addGst(area * rate).total)}</b>
                 </li>
               );
             })}

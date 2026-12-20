@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react';
 import { PHONE_MAIN } from './config/contact';
-import { formatRupees, GST_LABEL, HIGHEST_WALL, LOWEST_WALL, ProductKey, WALL_RATE } from './config/prices';
+import { formatRupees, GST_LABEL, HIGHEST_AT_RATE, LOWEST_WALL, ProductKey, TALL_WALL, WALL_RATE } from './config/prices';
 import { localPath, type Lang } from './i18n';
 import { About } from './pages/About';
 import { BoundaryWall } from './pages/BoundaryWall';
@@ -51,6 +51,7 @@ interface PageEntry {
 }
 
 const rate = formatRupees(WALL_RATE);
+const tallRate = formatRupees(TALL_WALL.rate);
 
 const entries: PageEntry[] = [
   {
@@ -129,13 +130,13 @@ const entries: PageEntry[] = [
     hi: {
       title: `RCC Precast वॉल रेट: ${rate} प्रति वर्ग फीट + GST | Chanakya Cement`,
       description:
-        `रेडीमेड बाउंड्री वॉल ${rate} प्रति वर्ग फीट + ${GST_LABEL}, ${LOWEST_WALL} से ${HIGHEST_WALL} फीट ऊँचाई तक। GST जोड़कर अपनी दीवार का दाम निकालिए, और WhatsApp पर पक्का दाम लीजिए।`,
+        `रेडीमेड बाउंड्री वॉल ${rate} प्रति वर्ग फीट + ${GST_LABEL}, ${LOWEST_WALL} से ${HIGHEST_AT_RATE} फीट ऊँचाई तक, ${TALL_WALL.height} फीट पर ${tallRate}। GST जोड़कर अपनी दीवार का दाम निकालिए, और WhatsApp पर पक्का दाम लीजिए।`,
       crumb: 'बाउंड्री वॉल का रेट'
     },
     en: {
       title: `RCC Precast Wall Price: ${rate} per sq ft + GST | Chanakya Cement`,
       description:
-        `Readymade boundary wall at ${rate} per sq ft + ${GST_LABEL}, from ${LOWEST_WALL} to ${HIGHEST_WALL} ft high. Work out the price of your wall with GST, and get the final price on WhatsApp.`,
+        `Readymade boundary wall at ${rate} per sq ft + ${GST_LABEL}, from ${LOWEST_WALL} to ${HIGHEST_AT_RATE} ft high, ${tallRate} at ${TALL_WALL.height} ft. Work out your price with GST, and get the final price on WhatsApp.`,
       crumb: 'Boundary wall price'
     }
   },

@@ -10,7 +10,7 @@ export const products = {
   'boundary-wall': {
     name: { en: 'Precast RCC boundary wall', hi: 'प्रीकास्ट आरसीसी बाउंड्री वॉल' },
     unit: 'sq ft',
-    // Confirmed by the owner on 18 December 2026. One rate for every height in WALL_HEIGHTS
+    // Confirmed by the owner on 18 December 2026. The 10 ft wall has its own rate, see TALL_WALL
     price: 120
   },
   'industrial-wall': {
@@ -37,24 +37,32 @@ export const products = {
 
 export type ProductKey = keyof typeof products;
 
-/** Rupees per square foot of boundary wall. The दाम calculator, the price page and the Google data all read it. */
+/** Rupees per square foot of boundary wall, for every height below TALL_WALL. */
 export const WALL_RATE: number = products['boundary-wall'].price;
 
+/** Walls from this height up, in feet, cost more per square foot. Set by the owner on 20 December 2026. */
+export const TALL_WALL = { height: 10, rate: 150 };
+
+/** Rupees per square foot for a wall of this height. Every wall price on the site is worked out with it. */
+export const wallRate = (height: number) => (height < TALL_WALL.height ? WALL_RATE : TALL_WALL.rate);
+
 /**
- * The wall heights offered at that rate, in feet. Set by the owner on 20 December 2026.
- * The calculator's buttons, the price chart and "6 to 10 ft" in the text all come from this list.
+ * The wall heights offered, in feet. Set by the owner on 20 December 2026.
+ * The calculator's buttons, the price chart and "6 to 9 ft" in the text all come from this list.
  */
 export const WALL_HEIGHTS = [6, 7, 8, 9, 10];
 export const LOWEST_WALL = Math.min(...WALL_HEIGHTS);
 export const HIGHEST_WALL = Math.max(...WALL_HEIGHTS);
+/** The highest wall that still costs WALL_RATE */
+export const HIGHEST_AT_RATE = Math.max(...WALL_HEIGHTS.filter((height) => height < TALL_WALL.height));
 
 /** Added on top of every price above. Set by the owner on 20 December 2026. */
 const GST_PERCENT = 18;
 /** "18% GST", the same in English and Hindi. */
 export const GST_LABEL = `${GST_PERCENT}% GST`;
 
-/** The wall rate with GST in it, in rupees and paise. */
-export const WALL_RATE_WITH_GST = (WALL_RATE * (100 + GST_PERCENT)) / 100;
+/** A rate with GST in it, in rupees and paise. */
+export const withGst = (rate: number) => (rate * (100 + GST_PERCENT)) / 100;
 
 /** Adds GST to an amount. Whole rupees, so the three figures always add up on screen. */
 export const addGst = (amount: number) => {

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { whatsappUrl } from '../config/contact';
-import { addGst, formatRupees, products, PricedProduct, ProductKey } from '../config/prices';
+import { addGst, formatRupees, products, PricedProduct, ProductKey, wallRate } from '../config/prices';
 import { daam } from '../content/daam';
 import { useLang, useStrings } from '../i18n';
 import { track } from '../utils/analytics';
@@ -36,6 +36,7 @@ export function QuoteCalculator({ initialProduct = 'boundary-wall', raised = fal
 
   const product: PricedProduct = products[form.product];
   const isWall = product.unit === 'sq ft';
+  const rate = form.product === 'boundary-wall' ? wallRate(parseFloat(form.height) || 0) : product.price;
 
   // Walls are measured by height x length, rooms by number
   const amount = Math.max(
@@ -48,7 +49,7 @@ export function QuoteCalculator({ initialProduct = 'boundary-wall', raised = fal
   const size = isWall
     ? t.wallSize(form.height, form.length, amount.toLocaleString('en-IN'))
     : t.rooms(amount);
-  const total = product.price === null ? null : addGst(product.price * amount).total;
+  const total = rate === null ? null : addGst(rate * amount).total;
 
   // Waits until typing stops, so one calculation is one event
   useEffect(() => {
@@ -150,9 +151,9 @@ export function QuoteCalculator({ initialProduct = 'boundary-wall', raised = fal
               {ready ? (
                 <>
                   <p className="calc-size">{size}</p>
-                  {product.price !== null && (
+                  {rate !== null && (
                     <>
-                      <Bill rate={product.price} quantity={amount} unit={product.unit} />
+                      <Bill rate={rate} quantity={amount} unit={product.unit} />
                       <p className="daam-note">{daam[lang].note}</p>
                     </>
                   )}

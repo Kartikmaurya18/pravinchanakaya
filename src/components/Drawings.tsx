@@ -234,26 +234,3 @@ export function PlotDrawing({ label }: { label: string }) {
     </svg>
   );
 }
-
-/** The wall that runs along the foot of every page. One post always stands in the middle of the screen. */
-export function WallEnd() {
-  return (
-    <div className="wall-end" aria-hidden="true">
-      <svg width="100%" height="132">
-        <defs>
-          {/* One post and the panels to its right. The post is 16 wide, so it starts 8 before the middle. */}
-          <pattern id="wall-end" x="-8" width="196" height="132" patternUnits="userSpaceOnUse">
-            <path className="draw-panel" d={`M16 132 V33 ${wave(180, 4, 20)} V132 Z`} />
-            <path className="draw-joint" d="M16 54 H196 M16 80 H196 M16 106 H196" />
-            <path className="draw-groove" d="M17.5 36 V132 M194.5 36 V132" />
-            <path className="draw-post" d="M0.5 133 V13 q0 -5 5 -5 h5 q5 0 5 5 V133 Z" />
-          </pattern>
-        </defs>
-        {/* Inside this one, 0 is the middle of the screen */}
-        <svg x="50%" overflow="visible">
-          <rect x="-50%" width="100%" height="132" fill="url(#wall-end)" />
-        </svg>
-      </svg>
-    </div>
-  );
-}

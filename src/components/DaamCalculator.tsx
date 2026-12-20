@@ -4,7 +4,7 @@ import { ArrowRight, Copy, Download, House, Minus, Plus, School, Sprout, Users, 
 import { BUSINESS_NAME } from '../config/business';
 import { PHONES_TEXT, whatsappUrl } from '../config/contact';
 import { districts, NEARBY_DISTRICTS } from '../config/districts';
-import { addGst, formatRupees, GST_LABEL, WALL_HEIGHTS, WALL_RATE } from '../config/prices';
+import { addGst, formatRupees, GST_LABEL, WALL_HEIGHTS, wallRate } from '../config/prices';
 import { daam } from '../content/daam';
 import { localPath, useLang, useStrings } from '../i18n';
 import { track } from '../utils/analytics';
@@ -158,8 +158,9 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
     (sides.front ? frontFt : 0) + (sides.back ? frontFt : 0) + (sides.left ? depthFt : 0) + (sides.right ? depthFt : 0);
   const wall = Math.max(0, round(plotMode ? sideTotal - gateWidth : toFeet(length)));
   const area = round(wall * height);
+  const rate = wallRate(height);
   /** What the visitor pays for the wall. Every price shown here has GST in it. */
-  const { base, gst, total: price } = addGst(area * WALL_RATE);
+  const { base, gst, total: price } = addGst(area * rate);
   const movingPrice = useCountUp(price);
   const empty = wall <= 0;
   const allSides = SIDES.every((side) => sides[side]);
@@ -194,7 +195,7 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
       gateShown && m.gate(gateWidth),
       districtName && m.district(districtName),
       colour !== 'bare' && m.colour(t.colours[colour]),
-      m.estimate(formatRupees(WALL_RATE), formatRupees(price)),
+      m.estimate(formatRupees(rate), formatRupees(price)),
       forFamily ? m.contact(`${BUSINESS_NAME}, ${PHONES_TEXT}`) : m.ask
     ]
       .filter(Boolean)
@@ -279,7 +280,7 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
     pen.fillRect(0, 620, 1080, 324);
     write(empty ? t.empty : summary, 690, '700 40px', '#1b1f24');
     write(formatRupees(price), 792, '700 104px', '#a83a1c');
-    const wallLine = `${formatRupees(WALL_RATE)} × ${figure(area)} ${s.units['sq ft']}`;
+    const wallLine = `${formatRupees(rate)} × ${figure(area)} ${s.units['sq ft']}`;
     write(`${wallLine} = ${formatRupees(base)} + ${GST_LABEL} ${formatRupees(gst)}`, 842, '700 30px', '#1b1f24');
     write(t.note, 884, '400 26px', '#4b525a');
     if (colour !== 'bare') write(t.photoColour(t.colours[colour]), 922, '400 26px', '#4b525a');
@@ -419,7 +420,7 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
               <legend>{t.height}</legend>
               <div className="choice-row">
                 {WALL_HEIGHTS.map((h) =>
-                  radio('height', h, height === h, setHeight, t.feet(h), formatRupees(addGst(wall * h * WALL_RATE).total))
+                  radio('height', h, height === h, setHeight, t.feet(h), formatRupees(addGst(wall * h * wallRate(h)).total))
                 )}
               </div>
             </fieldset>
@@ -507,12 +508,12 @@ export function DaamCalculator({ compact = false, raised = false }: DaamCalculat
             )}
             <div className="calc-result daam-result">
               <p className="daam-summary">{summary}</p>
-              <Bill rate={WALL_RATE} quantity={area} unit="sq ft" />
+              <Bill rate={rate} quantity={area} unit="sq ft" />
               <p className="sr-only" aria-live="polite">
                 {`${summary}. ${s.total}: ${formatRupees(price)}`}
               </p>
               {!empty && !compact && (
-                <p className="daam-per-foot">{t.perFoot(formatRupees(addGst(height * WALL_RATE).total))}</p>
+                <p className="daam-per-foot">{t.perFoot(formatRupees(addGst(height * rate).total))}</p>
               )}
               <p className="daam-note">{t.note}</p>
               {!empty && (

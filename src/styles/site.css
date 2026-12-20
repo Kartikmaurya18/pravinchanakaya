@@ -672,7 +672,7 @@ html:lang(en) .lang-link {
 
 /* From here both numbers fit beside the menu */
 @media (min-width: 1160px) {
-  .nav-desktop .button-brick {
+  .nav-desktop .button-brick:not(:only-child) {
     padding-inline: 16px;
     border-radius: 12px 0 0 12px;
   }
@@ -2233,13 +2233,6 @@ html:lang(en) .lang-link {
   stroke: #a9a69e;
 }
 
-/* The dark slit where a panel goes into its post */
-.draw-groove {
-  fill: none;
-  stroke: rgb(27 31 36 / 13%);
-  stroke-width: 3;
-}
-
 .draw-label {
   fill: var(--ink);
   font-size: 22px;
@@ -2703,7 +2696,9 @@ html:lang(en) .lang-link {
 
   .work img {
     display: block;
-    height: 100%;
+    /* The text decides the height, so nothing moves when the photo arrives */
+    height: 0;
+    min-height: 100%;
     aspect-ratio: auto;
     object-position: 30% 50%;
   }
@@ -3694,13 +3689,14 @@ html:has(.viewer[open]) {
 
 @media (min-width: 1100px) {
   .visit {
-    grid-template-columns: 1.4fr 0.8fr 1.2fr auto;
+    grid-template-columns: 1.1fr 1.2fr 1fr;
     margin-top: 48px;
     padding: 36px 40px;
   }
 
-  .visit-more {
-    align-self: end;
+  /* The address and the hours stand beside the phone numbers and the link below them */
+  .visit > div:not(.visit-intro) {
+    grid-row: span 2;
   }
 }
 
@@ -3801,10 +3797,19 @@ address span {
   background: var(--sky);
 }
 
+/* The wall of the homepage photo, along the foot of every page. One pillar always stands in the middle of the screen. */
 .wall-end {
-  padding-top: 24px;
+  height: 175px;
   background: var(--sky);
-  line-height: 0;
+  /* The picture below loads only when the visitor comes near it */
+  content-visibility: auto;
+}
+
+.wall-end::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: url("../assets/images/webp/wall-end.webp") 50% 100% / 316px 151px repeat-x;
 }
 
 /* Footer */
@@ -3854,7 +3859,7 @@ address span {
 
 .footer-phones {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 10px;
 }
 

@@ -1,20 +1,19 @@
 import React from 'react';
 import { Phone } from 'lucide-react';
 import { ADDRESS_LINES, BUSINESS_NAME, EMAILS } from '../config/business';
-import { PHONE_MAIN, PHONE_SECOND } from '../config/contact';
+import type { PHONE_MAIN } from '../config/contact';
 import { products, ProductKey } from '../config/prices';
 import { productPages } from '../config/productPages';
 import { useLang, useLocalPath, useStrings } from '../i18n';
-import { WallEnd } from './Drawings';
 
-export function Footer() {
+export function Footer({ phones }: { phones: (typeof PHONE_MAIN)[] }) {
   const t = useStrings();
   const lang = useLang();
   const local = useLocalPath();
 
   return (
     <footer className="site-footer" data-track="footer">
-      <WallEnd />
+      <div className="wall-end" aria-hidden="true" />
       <div className="wrap footer-grid">
         <div>
           <p className="footer-name">{BUSINESS_NAME}</p>
@@ -24,7 +23,7 @@ export function Footer() {
         <div>
           <h2>{t.contactHeading}</h2>
           <ul className="footer-phones">
-            {[PHONE_MAIN, PHONE_SECOND].map(({ href, label }) => (
+            {phones.map(({ href, label }) => (
               <li key={href}>
                 <a href={href}>
                   <Phone aria-hidden="true" />

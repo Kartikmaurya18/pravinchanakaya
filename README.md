@@ -23,8 +23,9 @@ All page text is in `src/content/`, with the English and Hindi side by side. Hin
 | --- | --- |
 | A price | `src/config/prices.ts`, without GST. `null` shows "Ask for price" |
 | The wall heights offered | `WALL_HEIGHTS` in `src/config/prices.ts`. The calculator, the price chart and the text all use it |
+| The rate of the 10 ft wall | `TALL_WALL` in `src/config/prices.ts`. Lower walls cost the normal rate |
 | The GST percent | `GST_PERCENT` in `src/config/prices.ts`. It is added on top of every price, and every total on the site includes it |
-| Phone or WhatsApp number | `src/config/contact.ts`. `PHONE_MAIN` comes first everywhere, and every Call button dials it. WhatsApp has its own line |
+| Phone or WhatsApp number | `src/config/contact.ts`. `PHONE_MAIN` comes first everywhere, and every Call button dials it. The homepage shows only that one. WhatsApp has its own line |
 | Address, hours, email | `src/config/business.ts` |
 | Text of any page, English and Hindi | `src/content/` |
 | Menu, footer, form and calculator text | `src/content/strings.ts` |
@@ -52,7 +53,7 @@ Add a city page only for a place with a finished project (see `OWNER-TODO.md`).
 
 Put WebP copies in `src/assets/images/webp/`, named `name-400.webp`, `name-800.webp` and `name-1200.webp`, each under 150 KB. Then use `<Photo name="name" ... />`.
 
-The photo on the homepage's first screen is the `hero-*.webp` set. Its plain blue sky blends into `--sky` in `src/styles/site.css`, so change both together.
+The photo on the homepage's first screen is the `hero-*.webp` set. Its plain blue sky blends into `--sky` in `src/styles/site.css`, so change both together. `wall-end.webp`, the wall above the footer, is cut from the same photo: one pillar in the middle, made straight so that it repeats.
 
 ## Settings
 
